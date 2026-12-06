@@ -8,13 +8,14 @@
 .topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
 .topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
 .topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
 .pnav-item:hover{border-color:var(--accent-hover);color:#fff}
 .pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
 .group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
 .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
@@ -44,7 +45,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
 .entry>p{margin:0 0 4px}
 .entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
 .doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
 .doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
@@ -81,8 +82,48 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid{grid-template-columns:1fr}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{padding:10px 16px}.pnav{margin-left:0}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
 .article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
 .doc-meta a{color:var(--accent)}
@@ -96,7 +137,15 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .article a{color:var(--accent)}
 .article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
 .article pre.mermaid svg{max-width:100%;height:auto}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}}</style></head><body>
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
 <div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../rk3588-adapter.html">← 返回RK3588 Adapter</a>
@@ -104,8 +153,8 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/Platform-Development使用指南.md</code>
 <a href="../../../rk3588/Platform-Development使用指南.md">Markdown 源文件</a></p>
 <h1>RK3588 Platform Development 使用指南</h1></header>
-<main class="article"><h1 id="rk3588-platform-development-使用指南">RK3588 Platform Development 使用指南</h1>
-<blockquote>
+<main class="article"><p class="reading-summary">统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-客户获得什么">1. 客户获得什么</a><a class="toc-level-2" href="#2-workbench-在线路径">2. Workbench 在线路径</a><a class="toc-level-3" href="#2-1-deliver-交付旅程">2.1 Deliver 交付旅程</a><a class="toc-level-3" href="#2-2-soc-应用能力-profile-矩阵">2.2 SoC 应用能力 Profile 矩阵</a><a class="toc-level-3" href="#2-3-能力包导入-capability-pack">2.3 能力包导入（capability pack）</a><a class="toc-level-2" href="#4-手动和离线路径">4. 手动和离线路径</a><a class="toc-level-2" href="#5-ai-模型路径">5. AI 模型路径</a><a class="toc-level-2" href="#6-常见阻断">6. 常见阻断</a><a class="toc-level-2" href="#7-客户不需要的内容">7. 客户不需要的内容</a></aside><div class="reading-content"><blockquote>
+<p><strong>本页用途</strong>：统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。</p>
 <p>适用 EvoVerse SDK v1.0.1 · 2026-11-28</p>
 <p>v1.0.1 VSIX 已提供下述选板卡入口与 <strong>Deliver</strong> 交付旅程（2.1 节）。第 4 节保留手动部署路径。</p>
 <p>应用工具链增量（新 App Builder、能力 profile 清单、zlib 能力包）经独立签名、不可变的 <strong>Application Toolchain Add-on</strong> 发布（<a href="https://github.com/butonlyif/evoverse-rockchip-platform-release/releases/tag/application-toolchain-2026.11.27-candidate.1">application-toolchain-2026.11.27-candidate.1</a>），绑定已发布 Platform/sysroot 摘要；SDK 侧在平台准备时经信封摘要钉扎 + Ed25519 验签 + 全绑定核对后自动选用。GitHub 为主通道（完整二进制），Gitee 仅提供签名索引与 SHA256SUMS（与 Platform 候选同约定）。</p>
@@ -122,14 +171,18 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li>源码合规包（含 SBOM、许可证及对应源码）；</li>
 <li>软件、启动和硬件资格状态。</li>
 </ul>
-<p>工程中的 <code>.evoverse/platform-lock.json</code> 固定平台版本和描述符摘要。再次打开工程时复用该锁；不同版本不会静默覆盖。</p>
+<p>开发环境是主机全局的（与工程目录无关）：SDK 在本机维护一份环境登记表，每个环境对应一次「Catalog 板卡 × 平台发布」的部署（板卡身份、平台版本、描述符摘要、已下载物料与固件、容器验收回执）。工程通过自己的 <code>.evoverse/environment-binding.json</code> 绑定到其中一个环境——绑定是安装时的快照，重开工程自动复用；绑定指向的环境被移除时按 <code>ENV_BINDING_DANGLING</code> 明确报错，不会静默换环境。多块板卡的环境并存，激活其中一个作为新工程的默认绑定；移除环境按引用计数清理不再被其他环境共享的缓存字节。</p>
 <h2 id="2-workbench-在线路径">2. Workbench 在线路径</h2>
 <h3 id="2-1-deliver-交付旅程">2.1 Deliver 交付旅程</h3>
-<p>RK3588 Workbench 默认只呈现一个“创建并交付 RK3588 应用”页面，把从选板到交付的链路呈现为连续六步。页面始终给出当前步骤、下一步和一个主操作；原先的内部状态、摘要和 Project Explorer 收入页底默认关闭的 <strong>高级详情</strong>，客户无需理解内部 Tab。重开 Workbench 不丢失已完成的步骤与回执：</p>
+<p>RK3588 Workbench 首个标签页是「环境部署」——环境安装与工程目录解耦，未打开任何工程也能完成部署；第二个标签页「应用交付」把从绑定环境到交付的链路呈现为连续步骤。页面始终给出当前步骤、下一步和一个主操作；原先的内部状态、摘要和 Project Explorer 收入页底默认关闭的 <strong>高级详情</strong>。重开 Workbench 不丢失已完成的步骤与回执：</p>
+<blockquote>
+<p>与 <a href="../adapters/RK3588-Adapter使用指南.html">Adapter 使用指南</a> §2 的关系：那是同一 Workbench 的完整九 Tab 清单（Overview/Board/Build/Firmware/Boot/Device Tree/Software/Deliver/Debug）；本文的两标签「环境部署 + 应用交付」是对其中 Deliver 交付旅程一侧的展开叙述，两者是同一界面的不同粒度，不是两套 Workbench。</p>
+</blockquote>
 <ol>
-<li><strong>Board</strong> — 选择 Catalog 板卡（module + carrier + revision）。工程已锁定其他目标时该步 BLOCKED 并指明锁定的平台；未提供 platform-development 条目的板卡不继承任何平台资产。</li>
+<li><strong>Environment（环境部署页）</strong> — 选择 Catalog 板卡（module + carrier + revision）、勾选是否使用 AI Model Builder，一键安装：SDK 获取签名描述符、下载物料（含固件备用）并登记环境；容器验收按钮实际运行构建镜像（需要 Docker，不可用时如实标记 USER_ACTION_REQUIRED）。多环境列表支持激活与移除。</li>
+<li><strong>Environment（应用交付页第 1 步）</strong> — 把工程绑定到激活环境（快照写入工程，不重新下载）；绑定后显示环境身份，绑定环境被移除时该步 BLOCKED 并指引重绑。</li>
 <li><strong>Profile</strong> — 从 SoC 能力矩阵（2.2 节）选择应用能力 Profile；非 READY Profile 精确列出缺口与下一步，Generate 按钮不启用。</li>
-<li><strong>Materials</strong> — 平台物料准备。进度显示命名文件、已收/总字节数、续传偏移、重试次数与缓存命中标记；可取消并续传。</li>
+<li><strong>Materials</strong> — 物料补全（绑定环境已有物料时直接完成）。进度显示命名文件、已收/总字节数、续传偏移、重试次数与缓存命中标记；可取消并续传。</li>
 <li><strong>Model</strong>（仅 AI Profile 出现）— ONNX→RKNN 转换；非 AI 旅程不出现该步，也不出现任何模型转换或 Rockchip 许可提示。</li>
 <li><strong>Build &amp; package</strong> — 通用旅程一键执行封闭的 <code>generic.app.pipeline</code>（生成 → <code>app.build</code> → <code>package.assemble</code> → <code>package.verify</code>），显示精确产物路径与摘要；AI 旅程走 <code>ai.pipeline.run</code> 七步流水线（需要 Linux Environment Manager 环境锁）。</li>
 <li>
@@ -138,9 +191,9 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li>
 <p>安装 SDK、RK3588 Adapter，并同步 Catalog。</p>
 </li>
-<li>创建或打开工程，然后打开 RK3588 Workbench。</li>
-<li>在同一交付页选择 Catalog 板卡/载板/修订版与应用类型，填写应用名称，点击当前高亮的 <strong>继续</strong>。SDK 根据 Catalog 的公开地址获取签名描述符，核对摘要、签名和目标身份，并写入工程锁；不需要下载或选择描述符文件。</li>
-<li>普通应用自动准备 <code>sysroot + App Builder</code>；AI 应用还会准备 Model Builder，并在需要时取得与 Platform 锁定版本匹配的 RKNN Toolkit2 wheel、rknpu2 头文件和 AArch64 运行库。首次获取前显示许可确认，从官方来源逐项下载并核对大小与 SHA-256。三项厂商材料不进入 EvoVerse 公开包或 Builder 镜像。仅准备非 AI 平台资产时不会获取 RKNN。固件可单独预下载，但不能记为已烧录。
+<li>打开 RK3588 Workbench（无需先创建工程），在「环境部署」页选择板卡与应用类型并安装环境；完成后可关闭 IDE，之后在任意工程目录继续开发。</li>
+<li>打开（或创建）工程，在「应用交付」页点击 <strong>绑定环境</strong>，再选择应用类型，点击当前高亮的 <strong>继续</strong>。绑定零下载；后续步骤使用绑定环境的工具链。</li>
+<li>普通应用自动准备 <code>sysroot + App Builder</code>；AI 应用还会准备 Model Builder，并在需要时取得与平台锁定版本匹配的 RKNN Toolkit2 wheel、rknpu2 头文件和 AArch64 运行库。首次获取前显示许可确认，从官方来源逐项下载并核对大小与 SHA-256。三项厂商材料不进入 EvoVerse 公开包或 Builder 镜像。仅准备非 AI 平台资产时不会获取 RKNN。固件随环境安装一并下载备用，但烧录是独立步骤，不能记为已烧录。
    下载期间 Workbench 显示工作状态，IDE 通知逐文件显示已下载 MiB 和总大小；App Builder 约 486 MiB。可在通知中取消；若网络持续无数据，下载会超时并从暂存字节续传重试。只有校验通过才写入正式缓存和工程锁。</li>
 <li>页面根据所选 Profile 继续生成并构建。AI 应用只要求应用名称和工作区内 ONNX 路径；前置代码生成把已确认的应用/模型要求冻结到 <code>.evoverse/specifications/application-ai-freeze.json</code>，Workbench 从固定位置读取并通过 Platform Model Builder 执行 <code>model.prepare</code>、<code>model.convert</code>、应用构建和组包。客户页面不要求手工填写 App Source、平台摘要或兼容集；旧手工流水线只保留在 <strong>高级详情</strong> 中用于诊断。
    通用 C/C++ 工程选择 <strong>generic-cli (CMake)</strong> 模式：<code>app.source</code> 指向含 <code>CMakeLists.txt</code> 的目录，App Builder 在 Linux 容器内用平台锁定的 sysroot 交叉编译，不获取、不挂载、不链接任何 RKNN 材料；产物 ELF 的依赖白名单同样禁止 <code>librknnrt.so</code>。构建请求绑定源码树摘要（<code>sourceDigest</code>）：源码变化后再用同一请求会得到 <code>INPUT_INVALID</code>，必须重新构建。CMake 报错时会点名缺失的目标库（例如 <code>cannot find -l&lt;库&gt;</code> 被解析为结构化 <code>missingDependencies</code>）。能力域 Profile 由 2.2 节矩阵精确门控：<code>network-service</code> 自动选择 POSIX socket 模板；已签名 Add-on 中的 zlib 包准备完成后，<code>compression</code> 自动选择 zlib 模板并以应用私有库构建；<code>cryptography</code> 在 OpenSSL 包发布前保持 <code>NEEDS_PACK</code>；摄像头/ISP、音频、媒体编解码处于 <code>NEEDS_CUSTOM_PLATFORM</code>；ROS 2 与实时 Linux 为 <code>NOT_INSTALLED</code> 集成候选。非 READY Profile 的生成请求按状态拒绝并携带精确缺口，不会静默生成。</li>
@@ -255,8 +308,10 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <h2 id="6-常见阻断">6. 常见阻断</h2>
 <ul>
 <li><code>PLATFORM_DESCRIPTOR_UNREADABLE</code>：描述符缺失、不是合法 JSON 或无法读取。</li>
-<li><code>PLATFORM_UPGRADE_CONFIRMATION_REQUIRED</code>：工程已有不同平台锁；先审查升级，不要删除锁来绕过。</li>
-<li><code>PLATFORM_MATERIALS_MISSING</code>：缓存资产不完整；重新执行准备平台或重新导入离线资产。</li>
+<li><code>ENV_BINDING_MISSING</code>：工程尚未绑定环境；在「应用交付」页点击 <strong>绑定环境</strong>（绑定激活环境，零下载）。</li>
+<li><code>ENV_BINDING_DANGLING</code>：绑定的环境已从登记表移除或不匹配；重新绑定其他环境，或到「环境部署」页重装。</li>
+<li><code>PLATFORM_ENV_NOT_INSTALLED</code>：请求的环境 envId 不存在；以「环境部署」页列表为准。</li>
+<li><code>PLATFORM_MATERIALS_MISSING</code>：缓存资产不完整；重新安装环境或重新导入离线资产。</li>
 <li><code>PLATFORM_VENDOR_DIGEST_MISMATCH</code>：本机 RKNN 文件与锁定摘要不符；检查来源和版本后移走损坏缓存，再重新准备。</li>
 <li><code>PLATFORM_RESTRICTED_MATERIALS_REQUIRED</code>：App/Model Builder 需要三项 RKNN 材料；在 <strong>本地准备平台</strong> 中勾选 <strong>AI Model Builder</strong> 后重试。</li>
 <li><code>NEEDS_CUSTOM_PLATFORM:&lt;profile&gt;</code>：该能力域（摄像头/ISP、音频、媒体编解码）需要平台定制构建——内核驱动、设备树或设备证据，当前发布未携带；需平台方逐项验证后开放。</li>
@@ -269,7 +324,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li><code>UNQUALIFIED_NO_BOOT</code>：固件尚无真实启动资格，不得声明烧录/启动 PASS。</li>
 </ul>
 <h2 id="7-客户不需要的内容">7. 客户不需要的内容</h2>
-<p>客户不需要 Platform 私有仓库、内部 CI/CD、构建凭证、未发布 BSP 分支或实验室自动化。Kernel、U-Boot、Buildroot 等开源义务通过与 Release 摘要绑定的 source-compliance 资产履行。</p></main>
+<p>客户不需要 Platform 私有仓库、内部 CI/CD、构建凭证、未发布 BSP 分支或实验室自动化。Kernel、U-Boot、Buildroot 等开源义务通过与 Release 摘要绑定的 source-compliance 资产履行。</p><nav class="next-reading"><small>按当前任务顺序继续</small><a href="RK3588-开发全流程指南.html"><span>接下来读</span><b>RK3588 开发全流程指南</b><em>→</em></a></nav></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 
 

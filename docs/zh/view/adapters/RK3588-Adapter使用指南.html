@@ -8,13 +8,14 @@
 .topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
 .topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
 .topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
 .pnav-item:hover{border-color:var(--accent-hover);color:#fff}
 .pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
 .group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
 .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
@@ -44,7 +45,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
 .entry>p{margin:0 0 4px}
 .entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
 .doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
 .doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
@@ -81,8 +82,48 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid{grid-template-columns:1fr}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{padding:10px 16px}.pnav{margin-left:0}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
 .article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
 .doc-meta a{color:var(--accent)}
@@ -96,23 +137,28 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .article a{color:var(--accent)}
 .article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
 .article pre.mermaid svg{max-width:100%;height:auto}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}}</style></head><body>
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
 <div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../rk3588-adapter.html">← 返回RK3588 Adapter</a>
-<span>BSP Profile、Workbench 九 Tab（含 Deliver 交付旅程）、四阶段交叉编译、固件打包与当前边界。</span>
+<span>BSP Profile、Workbench、四阶段交叉编译、固件打包与当前边界。</span>
 <code>adapters/RK3588-Adapter使用指南.md</code>
 <a href="../../../adapters/RK3588-Adapter使用指南.md">Markdown 源文件</a></p>
 <h1>RK3588 Adapter 使用指南</h1></header>
-<main class="article"><h1 id="rk3588-adapter-使用指南">RK3588 Adapter 使用指南</h1>
-<blockquote>
-<p>适用 EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p><strong>版本</strong>：v1.1　<strong>适用 SDK 版本</strong>: v1.0.1
-<strong>更新日期</strong>：2026-11-12</p>
+<main class="article"><p class="reading-summary">BSP Profile、Workbench、四阶段交叉编译、固件打包与当前边界。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-环境要求">1. 环境要求</a><a class="toc-level-2" href="#2-workbench-九-tab">2. Workbench 九 Tab</a><a class="toc-level-2" href="#3-bsp-profile">3. BSP Profile</a><a class="toc-level-2" href="#4-构建流程">4. 构建流程</a><a class="toc-level-2" href="#5-与-fpga-工程的关系">5. 与 FPGA 工程的关系</a><a class="toc-level-2" href="#6-命令清单">6. 命令清单</a><a class="toc-level-2" href="#7-已知边界">7. 已知边界</a><a class="toc-level-2" href="#8-通用生命周期动作面-v1-0-0-协议-1-1">8. 通用生命周期动作面（v1.0.0，协议 1.1）</a><a class="toc-level-2" href="#9-linux-environment-manager-直连-2026-11-12-起">9. Linux Environment Manager 直连（2026-11-12 起）</a><a class="toc-level-2" href="#10-场景驱动固件链-2026-12-03-起-cli-驱动">10. 场景驱动固件链（2026-12-03 起，CLI 驱动）</a><a class="toc-level-2" href="#11-解析计划-recipe-选择与分层就绪-2026-12-03-起">11. 解析计划、Recipe 选择与分层就绪（2026-12-03 起）</a><a class="toc-level-3" href="#11-1-recipe-选择-应用生成不再固定人脸识别">11.1 Recipe 选择（应用生成不再固定人脸识别）</a><a class="toc-level-3" href="#11-2-未解决绑定如实报告-不猜-dev-video0">11.2 未解决绑定如实报告（不猜 /dev/video0）</a><a class="toc-level-3" href="#11-3-模型契约-必需资产-摘要验证">11.3 模型契约（必需资产 + 摘要验证）</a><a class="toc-level-3" href="#11-4-环境三闭包">11.4 环境三闭包</a><a class="toc-level-3" href="#11-5-分层就绪-五阶梯-硬件-not_run">11.5 分层就绪（五阶梯 + 硬件 NOT_RUN）</a><a class="toc-level-3" href="#11-6-证据可搬迁与-legacy-兼容">11.6 证据可搬迁与 legacy 兼容</a><a class="toc-level-3" href="#11-7-交付形态-无新增-vsix">11.7 交付形态（无新增 VSIX）</a><a class="toc-level-2" href="#rknn-官方物料按需获取">RKNN 官方物料按需获取</a></aside><div class="reading-content"><blockquote>
+<p>适用 EvoVerse SDK v1.0.1 · 2026-12-04</p>
 </blockquote>
-<p>RK3588 Adapter 为 Rockchip RK3588 SoC 提供软件构建能力：BSP Profile 校验、U-Boot / Kernel / Rootfs 四阶段交叉编译、固件打包与产物校验。安装方式见 <a href="../sdk/SDK详细说明.html">SDK 详细说明</a>。</p>
+<p>RK3588 Adapter 为 Rockchip RK3588 SoC 提供软件构建能力：BSP Profile 校验、U-Boot / Kernel / Rootfs 四阶段交叉编译、固件打包与产物校验、场景驱动固件链与解析计划。安装方式见 <a href="../sdk/SDK详细说明.html">SDK 详细说明</a>；方法与契约背景见 <a href="../rk3588/SoC应用系统三循环方法.html">SoC 应用系统三循环方法</a>，能力分级见 <a href="../rk3588/RK3588-能力与软件闭包参考.html">RK3588 能力与软件闭包参考</a>。</p>
 <blockquote>
-<p><strong>当前状态</strong>：构建与打包流程已完成并通过集成测试，首个 <strong>BUILD_READY</strong> 固件基线已于 2026-09-24 发布到 Catalog（<code>boards/ws-e2/carriers/rk3588j-evm/baselines/ws-e2-rk3588j-minimal</code>，catalog v0.9.3）。尚未在真实目标板上完成验证，烧录（Flash）与设备调试（Debug）暂不支持，界面会明确显示原因，不提供不可用按钮。</p>
+<p><strong>当前状态</strong>：构建、打包与场景驱动链（§10–§11）已完成并通过测试，首个 <strong>BUILD_READY</strong> 固件基线已于 2026-09-24 发布到 Catalog（<code>boards/ws-e2/carriers/rk3588j-evm/baselines/ws-e2-rk3588j-minimal</code>，catalog v0.9.3，历史基线）。尚未在真实目标板上完成验证，烧录（Flash）与设备调试（Debug）暂不支持，界面会明确显示原因，不提供不可用按钮。</p>
 </blockquote>
 <h2 id="1-环境要求">1. 环境要求</h2>
 <table>
@@ -197,7 +243,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tbody>
 </table>
 <h2 id="3-bsp-profile">3. BSP Profile</h2>
-<p>RK3588 Adapter 不使用 VS Code settings 配置；全部配置载体是工作区内的 <strong>BSP Profile JSON</strong>（schema：<code>catalog/soc/rk3588/profiles/bsp-profile.schema.json</code>）。</p>
+<p>RK3588 Adapter 不使用 VS Code settings 配置；全部配置载体是工作区内的 <strong>BSP Profile JSON</strong>（schema：<code>products/rk3588-adapter/extension/catalog/soc/rk3588/profiles/bsp-profile.schema.json</code>）。</p>
 <p>查找顺序（取第一个命中）：</p>
 <ol>
 <li><code>&lt;workspace&gt;/evoverse-rk3588-profile.json</code></li>
@@ -237,7 +283,7 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 <tbody>
 <tr>
 <td><code>RK3588: Open Workbench</code></td>
-<td>打开 RK3588 八 Tab 工作台</td>
+<td>打开 RK3588 工作台（§2 的九个 Tab）</td>
 </tr>
 </tbody>
 </table>
@@ -250,6 +296,13 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 <li>已在真实目标板验证、量产烧录、Android/Yocto 支持不在当前版本范围</li>
 </ul>
 <h2 id="8-通用生命周期动作面-v1-0-0-协议-1-1">8. 通用生命周期动作面（v1.0.0，协议 1.1）</h2>
+<blockquote>
+<p><strong>新旧动作面关系（2026-12-04 注）</strong>：本节描述的 <code>project.*</code> / <code>build.native</code> /
+<code>target.deploy</code> 是 v1 生命周期动作面，仍是 Adapter headless 面的一部分并被测试覆盖；
+当前推荐的应用系统入口是 Workbench <code>system</code> 投影与场景驱动链（§10–§11）对应的
+<code>platform.*</code> / <code>generic.app.pipeline</code> / <code>ai.pipeline.run</code> / <code>device.*</code> 动作面。两者并存，
+关系以 <code>ResolvedSocPlan</code> 为事实源，新链为准。</p>
+</blockquote>
 <p>RK3588 Adapter 以<strong>薄映射</strong>接入 SDK 的领域中立生命周期动作面（生成物永远落在候选区 <code>.evoverse/candidates/&lt;id&gt;/</code>，legacy 状态 <code>.evoverse/active-project.json</code> 只读不动）：</p>
 <table>
 <thead>
@@ -331,7 +384,213 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 </table>
 <p><strong>Adapter-owned 确认</strong>：环境安装确认在 RK3588 Workbench 内完成——页面发送审查后的选择（动作绑定的 planDigest + 接受的许可集），Adapter 铸造<strong>单次</strong>确认 token 并立即消费；重放、计划/动作/范围/许可漂移或过期一律在 Manager 调用前拒绝（零 Manager spawn）。token 只是 Adapter 本地记账，不替代 Manager 自身的许可校验；catalog / status 等只读动作无需确认。</p>
 <p><strong>目标操作员工件</strong>：target 动作需要操作员批准的 baseline 与 policy 工件（<code>evoverse.rk3588.targetBaselinePath</code> / <code>targetPolicyPath</code>，无隐式默认）；可选回执对 <code>evoverse.rk3588.targetReceiptPath</code> / <code>targetReceiptKeyPath</code> 必须成对提供。回执摘要绑定与 Ed25519 签名在 Adapter 侧 fail-closed 校验；回执缺席不改变执行判定。</p>
-<p><strong>证据边界</strong>：编译成功 ≠ 功能正确，烧录成功 ≠ 板上 PASS——Manager 通道的 Flash / Debug / 板上验证未真实执行时，各自保持诚实 <code>NOT_RUN</code>。</p></main>
+<p><strong>证据边界</strong>：编译成功 ≠ 功能正确，烧录成功 ≠ 板上 PASS——Manager 通道的 Flash / Debug / 板上验证未真实执行时，各自保持诚实 <code>NOT_RUN</code>。</p>
+<h2 id="10-场景驱动固件链-2026-12-03-起-cli-驱动">10. 场景驱动固件链（2026-12-03 起，CLI 驱动）</h2>
+<p>从应用清单 + 板卡接口出发的自动化链（<code>evoverse rk3588</code> 子命令），产出<strong>刷机即含可运行应用</strong>的固件。</p>
+<p><strong>工作区目录分类约定（2026-12-03 起，与交付库 <code>catalog/</code> 同构）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>根目录</th>
+<th>归属</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog/boards/&lt;board-id&gt;/</code></td>
+<td><strong>硬件物料</strong>（归 Catalog，可直接发布对齐交付库 <code>catalog/boards/</code>）</td>
+<td>board.yaml / hardware.yaml / sources.yaml / 接口拓扑 / pinout / docs 生成手册；<code>platforms/&lt;target&gt;/</code> 内是板物料契约的平台边界工件（platform.yaml、构建请求、发布候选、profile 模板、DTS）——与交付库 carrier 内 <code>platforms/</code> 同构</td>
+</tr>
+<tr>
+<td><code>platform/&lt;target-id&gt;/</code></td>
+<td><strong>软件平台物料</strong>（可执行/可构建）</td>
+<td>可执行 BSP profile（<code>evoverse-rk3588-profile.json</code>）、BSP 工作树 <code>bsp/</code>（kernel/u-boot/rkbin/tools/rootfs/overlays）、固件 <code>bsp/release/</code>（update.img 等）、部署脚本 <code>bsp/deploy/</code></td>
+</tr>
+<tr>
+<td><code>apps/&lt;app-id&gt;/</code></td>
+<td>应用（客户项目代码）</td>
+<td>源码 / Makefile / 编译证据 / vendored runtime</td>
+</tr>
+<tr>
+<td><code>.evoverse/</code></td>
+<td>运行回执（不属 catalog/platform）</td>
+<td>scene 环境、bootstrap/build 回执、构建输出与日志</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>命令</th>
+<th>产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景环境</td>
+<td><code>rk3588 env-derive</code></td>
+<td>场景镜像 <code>rk3588-scene-env:&lt;plan8&gt;</code>（ISP/NPU/RGA/OpenCV sysroot + 交叉工具链，探针自检）</td>
+</tr>
+<tr>
+<td>应用生成/编译</td>
+<td><code>rk3588 app-generate</code> → <code>rk3588 app-build</code></td>
+<td>按 recipe 选择生成（§11）：CPU 控制台 / 文件输入 NPU / 相机 RKISP→RGA→RKNN→OpenCV→DRM 硬件管线，ELF64 AArch64 + 编译证据</td>
+</tr>
+<tr>
+<td>固件引导</td>
+<td><code>rk3588 firmware-bootstrap [--device-toolchain]</code></td>
+<td>可执行 BSP profile（<code>platform/&lt;target&gt;/</code>，vendor 基线复用如实记录）+ 部署脚本 <code>platform/&lt;target&gt;/bsp/deploy/</code></td>
+</tr>
+<tr>
+<td>固件构建</td>
+<td><code>rk3588 firmware-build</code></td>
+<td>update.img（RKAF）+ <code>rootfs-content.txt</code>（debugfs 内容证据）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>rootfs 内容</strong>（2026-12-03 起）：</p>
+<ul>
+<li>应用 ELF 装入 <code>/usr/bin/&lt;app&gt;</code>，场景 sysroot 的 <code>/usr/lib</code> 运行时库闭包（OpenCV/librga/librknnrt/libc/libstdc++ 等）整体打入镜像；<code>/root/run-app.sh</code> 以正确的 <code>LD_LIBRARY_PATH</code> 启动应用。</li>
+<li><code>--device-toolchain</code> 额外打入：Ubuntu jammy arm64 原生 <code>gcc-11/g++-11/make/binutils</code> 依赖闭包、编译头文件（libdrm/opencv4/rga/rknn_api/libc）、应用源码与设备端 Makefile（<code>/root/app</code>，<code>/root/build-app.sh</code> 板上重编译）。rootfs 镜像相应增大（工具链变体约 1.5GB）。</li>
+<li>package 段以 <code>debugfs</code> 程序化列出已打包 ext4 的 <code>/usr/bin</code>、<code>/usr/lib</code>、<code>/root</code> 内容，作为固件内容证据（不 mount、不触碰设备），构建回执附带摘要。</li>
+</ul>
+<p><strong>部署脚本</strong>（bootstrap 生成于 <code>platform/&lt;target&gt;/bsp/deploy/</code>，均标注 NOT RUN）：</p>
+<ul>
+<li><code>deploy-image.sh</code> —— 宿主刷机入口：优先 <code>upgrade_tool uf update.img</code>，无工具时给出 RKDevTool/rkdeveloptool 指引后退出码 2。</li>
+<li><code>device-run-app.sh</code> / <code>device-build-app.sh</code> —— 镜像内 <code>/root/run-app.sh</code>、<code>/root/build-app.sh</code> 的同源副本。</li>
+</ul>
+<p><strong>诚实边界</strong>：固件四段构建是宿主侧产物证据（BUILD_READY）；烧录、板上启动、板上应用运行与板上重编译均需真实板卡，未执行时一律 <code>NOT_RUN</code>。</p>
+<h2 id="11-解析计划-recipe-选择与分层就绪-2026-12-03-起">11. 解析计划、Recipe 选择与分层就绪（2026-12-03 起）</h2>
+<p>场景驱动链（§10）内部以一份确定性 <strong>ResolvedSocPlan</strong>（<code>.evoverse/engineering/resolved-soc-plan.json</code>，含 <code>planDigest</code>）为唯一事实来源：环境推导、应用生成、固件引导三路消费同一计划，不再各自猜测硬件能力。</p>
+<h3 id="11-1-recipe-选择-应用生成不再固定人脸识别">11.1 Recipe 选择（应用生成不再固定人脸识别）</h3>
+<p><code>rk3588 app-generate</code> 经 recipe 注册表确定性选择应用模板，绝不静默回退到固定人脸识别：</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>manifest 显式声明 <code>application.recipe</code> id</td>
+<td>直接使用该 recipe</td>
+</tr>
+<tr>
+<td>无显式 id，仅一个 recipe 需求被计划满足</td>
+<td>唯一匹配，自动选中</td>
+</tr>
+<tr>
+<td>无显式 id，多个候选都满足</td>
+<td><code>RECIPE_AMBIGUOUS</code>（携带 matchedIds），不静默二选一</td>
+</tr>
+<tr>
+<td>无显式 id，零候选</td>
+<td><code>RECIPE_NOT_SELECTED</code></td>
+</tr>
+<tr>
+<td>显式 id 未知</td>
+<td><code>RECIPE_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>候选存在但需求（能力/绑定）未满足</td>
+<td><code>RECIPE_REQUIREMENT_UNMET</code>（basis 串联 recipe 引用与绑定证据）</td>
+</tr>
+</tbody>
+</table>
+<p>内置四个可执行/可判定 recipe：<code>generic.cpu.console.v1</code>（纯 C 控制台，零 RKNN/RGA/DRM/OpenCV/media 依赖）、<code>vision.file-rknn-output.v1</code>（离线 NPU 文件输入，无摄像头设备节点）、<code>vision.camera-rknn-display.v1</code>（RKISP→RGA→RKNN→OpenCV→DRM 硬件管线）和 <code>video.file-transcode.v1</code>（MPP/FFmpeg/GStreamer 最小闭包，生成可交叉编译的 AArch64 启动程序）。<code>ros.camera-bridge.v1</code> 在 ROS 2 profile 未安装时保持类型化阻塞。</p>
+<p>客户已知的应用合同写入 <code>application.json</code> 的 <code>recipeInputs</code>，不由生成器猜测：相机合同包含 capture 宽高和 ISP/mainpath media entity，转码合同包含输入/输出媒体路径。生成器同时把 scene image 与原始 base image 写回生成 manifest，后续编译和 firmware bootstrap 因而读取同一环境身份。缺少这些字段分别返回 <code>CAMERA_PARAMETERS_MISSING</code> / <code>TRANSCODE_CONTRACT_MISSING</code>；缺少 scene receipt 返回 <code>SCENE_ENVIRONMENT_REQUIRED</code>。</p>
+<h3 id="11-2-未解决绑定如实报告-不猜-dev-video0">11.2 未解决绑定如实报告（不猜 /dev/video0）</h3>
+<p>计划只接受已确认（CONFIRMED）的板卡端点；未确认的绑定如实列为 issue，绝不伪造设备节点、传感器或固定参数：</p>
+<ul>
+<li>摄像头端点未确认 → <code>CAMERA_ENDPOINT_UNRESOLVED</code>，相机 recipe 被拒，不生成 <code>/dev/video0</code> 或 RKISP media 拓扑；</li>
+<li>板卡绑定无法应答 → <code>BOARD_BINDING_UNRESOLVED</code>；</li>
+<li>平台缺失/不匹配 → <code>PLATFORM_GAP</code>。</li>
+</ul>
+<h3 id="11-3-模型契约-必需资产-摘要验证">11.3 模型契约（必需资产 + 摘要验证）</h3>
+<p>模型是显式必需资产（<code>required: true</code>）：契约含 logicalId、格式（<code>rknn</code>）、<code>expectedDigest</code>（sha256）、输入/输出张量语义与前后处理 id。生成器按契约派生代码，不假设 RetinaFace 语义：</p>
+<ul>
+<li>模型缺失/未解析 → <code>MODEL_ASSET_MISSING</code> / <code>MODEL_ASSET_UNRESOLVED</code>：允许生成源码候选，但候选保持 <code>CANDIDATE</code>，不得宣称 READY；</li>
+<li>摘要不符 / 输出语义未知 / 前后处理不兼容 → <code>MODEL_CONTRACT_MISMATCH</code>（fatal），拒绝生成。</li>
+</ul>
+<h3 id="11-4-环境三闭包">11.4 环境三闭包</h3>
+<p><code>environment.derive</code> 从计划软件清单派生三个闭包，每个组件由结构化知识记录（role / 架构 / 版本 / probe）驱动：</p>
+<table>
+<thead>
+<tr>
+<th>闭包</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>development</td>
+<td>宿主构建工具与交叉编译器</td>
+</tr>
+<tr>
+<td>sysroot</td>
+<td>交叉编译头文件与链接库（libdrm / librga / librknnrt / OpenCV 等）</td>
+</tr>
+<tr>
+<td>targetRuntime</td>
+<td>运行库 + 运行时工具（media-ctl / v4l2-ctl）进 rootfs，带安装规则与 probe</td>
+</tr>
+</tbody>
+</table>
+<p>未知软件 id 即 <code>SOFTWARE_COMPONENT_UNKNOWN</code>（fail-closed）；<code>target-runtime-tool</code> 必须有 rootfs 安装规则与 probe，否则拒绝。</p>
+<h3 id="11-5-分层就绪-五阶梯-硬件-not_run">11.5 分层就绪（五阶梯 + 硬件 NOT_RUN）</h3>
+<table>
+<thead>
+<tr>
+<th>阶梯</th>
+<th>最低证据</th>
+<th>明确不代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PLAN_READY</code></td>
+<td>必需绑定/软件/资产都有可执行解析</td>
+<td>已构建</td>
+</tr>
+<tr>
+<td><code>BUILD_READY</code></td>
+<td>对应源码/固件阶段构建成功，产物 digest 有效</td>
+<td>镜像内容闭包或启动</td>
+</tr>
+<tr>
+<td><code>IMAGE_READY</code></td>
+<td>boot chain/DTS/rootfs runtime 闭包/必需资产/包清单静态闭合通过</td>
+<td>板上启动</td>
+</tr>
+<tr>
+<td><code>DEVICE_READY</code></td>
+<td>目标板身份匹配，刷写/启动/设备节点/基础探针通过</td>
+<td>应用功能通过</td>
+</tr>
+<tr>
+<td><code>APPLICATION_READY</code></td>
+<td>应用在目标设备运行，I/O 与关键功能探针通过</td>
+<td>全面硬件资格化</td>
+</tr>
+</tbody>
+</table>
+<p>并行记录 <code>hardwareStatus: NOT_RUN | PASS | FAIL | BLOCKED</code>。没有真实板卡时最高只能到 <code>IMAGE_READY</code>，且 <code>hardwareStatus</code> 恒为 <code>NOT_RUN</code>——<strong>编译/打包成功绝不代表可启动、摄像头可用或板上功能通过</strong>。</p>
+<h3 id="11-6-证据可搬迁与-legacy-兼容">11.6 证据可搬迁与 legacy 兼容</h3>
+<ul>
+<li>产物证据用 <code>ArtifactRef</code>（logicalId + root + relativePath + sha256）作身份，绝对路径仅诊断、不进身份；工作区搬迁后 digest 相同即证据仍有效。</li>
+<li>legacy 绝对路径回执 → <code>LEGACY_EVIDENCE</code>（只读，须重校验，不得用于 <code>IMAGE_READY</code>）；缺失 <code>planDigest</code> 的历史回执同理。</li>
+<li>旧 manifest 不带 <code>application.recipe</code> / <code>modelContract</code> / <code>inputFile</code> / <code>recipeInputs</code> 仍照常解析（legacy 兼容）。</li>
+</ul>
+<h3 id="11-7-交付形态-无新增-vsix">11.7 交付形态（无新增 VSIX）</h3>
+<p>本次工具闭环不新增独立 Engineering / SoC Adapter，交付仍为三个 VSIX（SDK + Efinity Adapter + RK3588 Adapter）；能力经既有 RK3588 Adapter 的 headless/CLI 面暴露。</p>
+<h2 id="rknn-官方物料按需获取">RKNN 官方物料按需获取</h2>
+<p>当解析后的应用闭包包含 <code>librknnrt</code> 时，RK3588 Provider 会选择固定的 RKNN SDK 需求；普通 CPU/VPU 应用不会触发 RKNN 下载。当前注册项固定到 Rockchip 官方 <code>airockchip/rknn-toolkit2</code> v2.5.0 commit <code>2c723177a94fac65cbc036d722907ddbc91980cf</code>，公共 SDK 只携带来源、版本、路径与许可标识，不携带 Rockchip wheel、header 或 runtime。</p>
+<p>首次准备需要明确接受 <code>rockchip-rknn-sdk-license</code>。工具随后按 Manager 风格流程（需求预览 → 许可确认 → 安装 → 回执复验）从官方 HTTPS Git 仓库检出固定 commit，选择宿主 Python 对应的 <code>cp310</code>、<code>cp311</code> 或 <code>cp312</code> Toolkit2 wheel，并将 <code>rknn_api.h</code>、AArch64 <code>librknnrt.so</code> 与 wheel 投影到本地内容校验缓存。</p>
+<p>调用 <code>environment.derive</code> 时，NPU 闭包需同时传入 <code>acceptedLicenseIds: ["rockchip-rknn-sdk-license"]</code> 与宿主 Python ABI（<code>rknnPythonTag: "cp310" | "cp311" | "cp312"</code>）；工具检测到 <code>librknnrt</code> 后按 Manager 风格流程获取、复验并把 material root 交给 Scene Builder，场景回执会记录绑定整个材料回执集合的环境摘要（<code>materialEnvironmentDigest</code>）。若许可尚未接受，<code>environment.derive</code> 不会开始任何下载，而是返回带材料计划预览（materialIds、所需许可、材料计划摘要）的 <code>MATERIAL_LICENSE_REQUIRED</code> 门禁响应，供调用方做出评审后的选择。离线回放复用已回执化的本地缓存（不依赖开发机 checkout 路径）；非 NPU 闭包无需这些字段，也不会访问 RKNN 来源。</p>
+<p>生成的 <code>receipt.json</code> 是 Scene Builder 的强制入口：每次使用前重新核验来源身份和三个材料的大小、摘要；任一文件缺失或被修改即拒绝。完成获取只证明 NPU 开发环境材料就绪，不证明板端驱动兼容或 NPU 硬件运行，后两项仍需 Platform Release 与真实板卡回执。</p><nav class="next-reading"><small>按当前任务顺序继续</small><a href="../rk3588/Platform-Development使用指南.html"><span>接下来读</span><b>RK3588 Platform Development 使用指南</b><em>→</em></a></nav></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 
 

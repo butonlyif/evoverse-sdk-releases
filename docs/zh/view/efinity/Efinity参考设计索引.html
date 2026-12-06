@@ -8,13 +8,14 @@
 .topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
 .topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
 .topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
 .pnav-item:hover{border-color:var(--accent-hover);color:#fff}
 .pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
 .group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
 .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
@@ -44,7 +45,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
 .entry>p{margin:0 0 4px}
 .entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
 .doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
 .doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
@@ -81,8 +82,48 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid{grid-template-columns:1fr}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{padding:10px 16px}.pnav{margin-left:0}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
 .article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
 .doc-meta a{color:var(--accent)}
@@ -96,7 +137,15 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .article a{color:var(--accent)}
 .article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
 .article pre.mermaid svg{max-width:100%;height:auto}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}}</style></head><body>
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
 <div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item on" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../efinity-adapter.html">← 返回Efinity Adapter</a>
@@ -104,8 +153,8 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>efinity/Efinity参考设计索引.md</code>
 <a href="../../../efinity/Efinity参考设计索引.md">Markdown 源文件</a></p>
 <h1>Efinity 参考设计索引</h1></header>
-<main class="article"><h1 id="efinity-参考设计索引">Efinity 参考设计索引</h1>
-<blockquote>
+<main class="article"><p class="reading-summary">按用途查找官方参考设计。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#0-速查索引">0. 速查索引</a><a class="toc-level-2" href="#a-efinity-安装包内置-examples-10-个-全量实测">A. Efinity 安装包内置 examples（10 个，全量实测）</a><a class="toc-level-3" href="#a-1-总表">A.1 总表</a><a class="toc-level-3" href="#a-2-helloworld-经典-pt-flow-素材库">A.2 helloworld/ — 经典 PT flow 素材库</a><a class="toc-level-3" href="#a-3-helloworld-dbg-系列-4-个-efinity-debugger">A.3 helloworld-dbg 系列（4 个）— Efinity Debugger</a><a class="toc-level-3" href="#a-4-helloworld-ru-remote-update-多镜像">A.4 helloworld-ru/ — Remote Update 多镜像</a><a class="toc-level-3" href="#a-5-helloworld-unified-黄金样板-深读指南见-a-9">A.5 helloworld-unified/ — 黄金样板（深读指南见 A.9）</a><a class="toc-level-3" href="#a-6-r4000-系列-3-个-高级流程">A.6 r4000 系列（3 个）— 高级流程</a><a class="toc-level-3" href="#a-7-结论专节-官方示例不覆盖-ddr-lvds-独立-pll">A.7 结论专节：官方示例不覆盖 DDR / LVDS / 独立 PLL</a><a class="toc-level-3" href="#a-8-通用移植要点-m-2-详表的前提">A.8 通用移植要点（M.2 详表的前提）</a><a class="toc-level-2" href="#a-9-helloworld-unified-黄金样板深读指南">A.9 helloworld-unified 黄金样板深读指南</a><a class="toc-level-3" href="#a-9-1-三类文件的角色与关系">A.9.1 三类文件的角色与关系</a><a class="toc-level-3" href="#a-9-2-双-isf-分工-9-块板-2-18-个-isf-实测">A.9.2 双 ISF 分工（9 块板 × 2 = 18 个 ISF，实测）</a><a class="toc-level-3" href="#a-9-3-peri-xml-里有什么-实测要点">A.9.3 peri.xml 里有什么（实测要点）</a><a class="toc-level-3" href="#a-9-4-已知陷阱实物-空的-efx-inter_file-name">A.9.4 已知陷阱实物：空的 &lt;efx:inter_file name=&quot;&quot;/&gt;</a><a class="toc-level-3" href="#a-9-5-引导-ritual-对齐-agents-md-15">A.9.5 引导 ritual（对齐 AGENTS.md §15）</a><a class="toc-level-2" href="#b-官方-ip-catalog-47-个-ipxact-组件">B. 官方 IP Catalog（47 个 IPXACT 组件）</a><a class="toc-level-2" href="#c-官网-support-ed-example-design">C. 官网 support/ed/ Example Design</a><a class="toc-level-3" href="#c-1-活跃">C.1 活跃</a><a class="toc-level-3" href="#c-2-eol-仍可下载-不再维护">C.2 EOL（仍可下载，不再维护）</a><a class="toc-level-2" href="#d-github-embeddedsystem-solution">D. GitHub: EmbeddedSystem-Solution</a><a class="toc-level-2" href="#e-github-evsoc-edge-vision-soc-framework">E. GitHub: EVSoC（Edge Vision SoC Framework）</a><a class="toc-level-2" href="#f-github-tinyml">F. GitHub: TinyML</a><a class="toc-level-2" href="#g-github-br2-efinix">G. GitHub: br2-efinix</a><a class="toc-level-2" href="#h-github-xyloni">H. GitHub: xyloni</a><a class="toc-level-2" href="#i-github-zephyr-efinix">I. GitHub: zephyr-efinix</a><a class="toc-level-2" href="#j-github-调试-usb-工具链">J. GitHub: 调试 / USB 工具链</a><a class="toc-level-2" href="#k-application-notes">K. Application Notes</a><a class="toc-level-2" href="#l-sapphire-soc-example-software">L. Sapphire SoC example software</a><a class="toc-level-2" href="#m-sdk-evoverse-工程如何选择入口">M. SDK / EvoVerse 工程如何选择入口</a><a class="toc-level-3" href="#m-1-决策表">M.1 决策表</a><a class="toc-level-3" href="#m-2-移植到本仓库的注意事项">M.2 移植到本仓库的注意事项</a><a class="toc-level-2" href="#n-获取流程-备忘">N. 获取流程（备忘）</a><a class="toc-level-2" href="#o-引用与更新规则">O. 引用与更新规则</a><a class="toc-level-2" href="#p-版本与日期历史">P. 版本与日期历史</a></aside><div class="reading-content"><blockquote>
+<p><strong>本页用途</strong>：按用途查找官方参考设计。</p>
 <p>适用 EvoVerse SDK v1.0.1 · 2026-11-28</p>
 <p>单一事实来源：本文件汇总 <strong>Efinity 工具自带</strong> 与 <strong>Efinix 官方发布</strong> 的全部参考设计入口。
 所有"非本仓库代码"的资料均以<strong>链接</strong>形式给出；需要时按链接去 <code>git clone</code> 或下载。</p>
@@ -1130,7 +1179,7 @@ git log -1   # 确认 commit
 - <a href="FPGA-时序例外Cookbook.html">FPGA-时序例外Cookbook.md</a> — false_path/MCP/clock_groups（Q4）
 - <a href="FPGA-IO时序约束.html">FPGA-IO时序约束.md</a> — set_input_delay/set_output_delay（Q5）
 - <a href="FPGA-Retiming与Pipelining.html">FPGA-Retiming与Pipelining.md</a> — Leiserson/Efinity --retiming（Q6）
-- <a href="FPGA-MTBF与Metastability.html">FPGA-MTBF与Metastability.md</a> — MTBF 方程与异步寄存器（Q7）</p></main>
+- <a href="FPGA-MTBF与Metastability.html">FPGA-MTBF与Metastability.md</a> — MTBF 方程与异步寄存器（Q7）</p></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 
 

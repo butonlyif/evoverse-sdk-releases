@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Workbench 使用指南</title>
+<style>:root{--bg:#F2F5F8;--panel:#fff;--ink:#1C2437;--ink-2:#3E4A62;--muted:#69748A;--line:#D4DAE2;--accent:#E8580C;--accent-hover:#F58444;--soft:#FFF0E8;--faint:#FED7BE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;background:var(--ink);box-shadow:0 4px 18px rgba(28,36,55,.18)}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
+.topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
+.topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
+.pnav-item:hover{border-color:var(--accent-hover);color:#fff}
+.pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
+header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
+.group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
+.pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
+.overview p{color:var(--muted)}
+.arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.arch-tier b,.arch-box b{font-size:14px}.arch-tier b{color:var(--accent)}
+.arch-tier span,.arch-box small{color:var(--muted);font-size:13px}
+.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:28px}
+.arch-box{margin-left:28px}.arch-box:hover{border-color:var(--accent)}
+.arch-more{font-size:13px}.arch-more a{color:var(--accent)}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.pipeline-stage{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px}.pipeline-stage b{font-size:14px}.pipeline-stage small,.evidence{color:var(--muted);font-size:13px}.evidence{display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 8px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.tool-card code{color:var(--accent);font-weight:700}.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
+.hidden{display:none}footer{color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:22px 24px;margin:26px 0 6px}
+.hero-copy p{margin:6px 0}.hero-copy .lead{color:var(--ink-2);font-size:15px}
+.quickstart{display:flex;flex-direction:column;gap:8px;margin:0}
+.quickstart a{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1px solid var(--faint);border-radius:10px;padding:10px 14px}
+.quickstart a:hover{border-color:var(--accent)}
+.quickstart b{color:var(--accent);font-size:14px}
+.quickstart span{color:var(--muted);font-size:13px}
+.book{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.book-toc{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px}
+.book-toc h4{margin:12px 0 4px;font-size:12px;color:var(--accent);letter-spacing:.06em}
+.book-toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--ink-2)}
+.book-toc a:hover{background:var(--soft);color:var(--accent)}
+.book-main h2.entry-group{margin:26px 0 12px;font-size:20px;border-bottom:2px solid var(--faint);padding-bottom:6px}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 14px;scroll-margin-top:84px}
+.entry h3{margin:0 0 8px;font-size:17px}
+.entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
+.entry>p{margin:0 0 4px}
+.entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
+.doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+.doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--soft)}
+.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:0 5px;font-family:Consolas,"Courier New",monospace;font-size:13px}
+.doc-body pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto}
+.doc-body pre code{background:none;border:none;color:inherit;padding:0}
+.doc-body blockquote{border-left:4px solid var(--accent);margin:10px 0;padding:4px 14px;background:var(--soft);border-radius:0 8px 8px 0}
+.doc-body ul,.doc-body ol{padding-left:22px;margin:8px 0}
+.doc-body li{display:list-item;border-top:none;padding:2px 0}
+.doc-body a{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
+.stat span{color:var(--muted);font-size:12.5px}
+.sect{margin:34px 0 10px}
+.sect .eyebrow2{margin:0 0 2px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em}
+.sect h2{margin:0}
+.arch-svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-top:14px}
+.flagship{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.flag{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:20px 22px}
+.flag h3{margin:0;font-size:19px}
+.flag p{margin:0;color:var(--muted)}
+.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
+.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink-2)}
+.flag .cta{margin-top:auto;align-self:flex-start;color:#fff;background:var(--accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}
+.flag .cta:hover{background:var(--accent-hover)}
+.journey{margin-top:14px}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.phase:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--faint)}
+.phase-num{width:44px;height:44px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.phase-body h3{margin:2px 0 4px;font-size:16px}
+.phase-body p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
+.article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
+.doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
+.doc-meta a{color:var(--accent)}
+.article h1{font-size:26px;margin:10px 0 18px}.article h2{font-size:20px;font-weight:800;margin:30px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}.article h3{font-size:16px;margin:22px 0 8px}.article h4{font-size:15px;margin:18px 0 6px}
+.article p{margin:10px 0}.article ul,.article ol{padding-left:26px;margin:10px 0}.article li{display:list-item;border:0;padding:3px 0;color:var(--ink)}.article li::marker{color:var(--accent)}
+.article code{font-family:Consolas,"Courier New",monospace;font-size:13px;border-radius:4px;padding:1px 6px;background:rgba(232,88,12,.08);color:#C4480A;border:1px solid rgba(232,88,12,.12)}
+.article pre{background:var(--ink);color:#F2F5F8;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.5px;line-height:1.6}
+.article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto;border:1px solid var(--line)}.article th,.article td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.article th{background:#EFF2F7}.article tr:nth-child(even) td{background:#F8FAFD}
+.article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--ink-2)}.article blockquote p{color:inherit;margin:4px 0}
+.article img{max-width:100%;border:1px solid var(--line);border-radius:8px}.article hr{border:0;height:1px;background:var(--line);margin:24px 0}
+.article a{color:var(--accent)}
+.article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+.article pre.mermaid svg{max-width:100%;height:auto}
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
+<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item on" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
+<header><p class="tag">EvoVerse SDK v1.0.1</p>
+<p class="doc-meta"><a href="../../customer-portal.html">← 返回EvoVerse SDK</a>
+<span>三循环工程工具链（PDF 原理图→环境→应用）的 Workbench 接入：状态投影、显式动作、CLI 命令与诚实性边界。</span>
+<code>sdk/Engineering-Workbench使用指南.md</code>
+<a href="../../../sdk/Engineering-Workbench使用指南.md">Markdown 源文件</a></p>
+<h1>Engineering Workbench 使用指南</h1></header>
+<main class="article"><p class="reading-summary">三循环工程工具链（PDF 原理图→环境→应用）的 Workbench 接入：状态投影、显式动作、CLI 命令与诚实性边界。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#它是什么-不是什么">它是什么、不是什么</a><a class="toc-level-2" href="#前置条件">前置条件</a><a class="toc-level-2" href="#实际-workbench-旅程">实际 Workbench 旅程</a><a class="toc-level-2" href="#环境设计与编辑格式">环境设计与编辑格式</a><a class="toc-level-2" href="#客户内容集成">客户内容集成</a><a class="toc-level-2" href="#工具可见性规则">工具可见性规则</a><a class="toc-level-2" href="#报告与恢复">报告与恢复</a><a class="toc-level-2" href="#软件证据与硬件资格的精确边界">软件证据与硬件资格的精确边界</a><a class="toc-level-2" href="#诚实性边界-当前版本如实标注">诚实性边界（当前版本如实标注）</a><a class="toc-level-2" href="#cli-命令速查">CLI 命令速查</a><a class="toc-level-2" href="#常见问题">常见问题</a></aside><div class="reading-content"><blockquote>
+<p><strong>本页用途</strong>：三循环工程工具链（PDF 原理图→环境→应用）的 Workbench 接入：状态投影、显式动作、CLI 命令与诚实性边界。</p>
+<p>Board-to-Environment-to-Application 三循环工程工具链的 Workbench 接入面。适配器把工具链的三份冻结快照（板卡物料 / 环境 / 应用）投影进 Workbench，并提供显式客户动作；权威事实始终在工具目录（tool home）的 JSON 文件与内容寻址工件库里。</p>
+</blockquote>
+<h2 id="它是什么-不是什么">它是什么、不是什么</h2>
+<ul>
+<li><strong>是</strong>：EvoVerse SDK 内置的 Engineering Workbench，通过 HTTP service 调用与 CLI <strong>同一个实现</strong>（<code>evoverse_engineering.service.api</code>）。两个入口行为逐位一致，<code>status()</code> 的「下一个合法动作」是服务端真值，任何界面不得自行推断生命周期。</li>
+<li><strong>不是</strong>：一个独立实现，也不拥有任何派生状态。页面每次渲染都从工具目录的实时状态刷新；未测的循环如实显示「未完成」，绝不会被总结成 PASS。</li>
+</ul>
+<h2 id="前置条件">前置条件</h2>
+<ol>
+<li>安装 EvoVerse SDK；Engineering Workbench 已内置，不需要额外安装 VSIX。</li>
+<li>Python 3.11+ 在 PATH 上，且已安装 <code>pymupdf</code>（核心依赖，随 <code>pip install</code> 或 SDK 交付运行时提供）。Python 包随 SDK 交付（<code>&lt;EVOVERSE_HOME&gt;/engineering</code> + <code>&lt;EVOVERSE_HOME&gt;/knowledge</code> 知识种子）；你也可以 <code>pip install -e products/engineering-toolchain</code> 获得独立安装。</li>
+<li>一个工具目录（tool home）：默认 <code>&lt;工作区&gt;/.evoverse</code>，也可用任意目录（<code>--home</code>）。</li>
+</ol>
+<h2 id="实际-workbench-旅程">实际 Workbench 旅程</h2>
+<p>三循环按固定的生命周期阶梯推进；每一步只有一个「下一个合法动作」，由 <code>status().nextAction</code> 给出，需要客户确认的边界带 <code>requires_confirmation</code> 标记。</p>
+<p><strong>Loop 1 板卡物料（PDF → 冻结板图）</strong></p>
+<ol>
+<li><code>material ingest --pdf 原理图.pdf</code>：多页原理图经矢量/光栅双通道识别为组件、引脚、网络、跨页引用、电源/时钟/复位观察；无法识别的页面如实报 <code>RECOGNITION_GAPS</code>，绝不静默变成空板。</li>
+<li><code>material questions</code>：真实原理图会产生数百个真实问题——未解析器件（UNRESOLVED_PART，需给出料号）、跨页同名网络冲突（SCOPE_CONFLICT，需确认合并或保持分离）。<strong>回答会改变冻结的板图</strong>：合并网络改变拓扑，料号选择成为组件事实。</li>
+<li><code>material freeze</code>：问题全部闭合后冻结 <code>board_material</code> 快照（图 / BOM / 器件决议 / 能力事实，全部 digest 绑定）。物料重新冻结会使依赖它的研究与后续快照如实标记过期。</li>
+</ol>
+<p><strong>Loop 2 环境（意图 → 研究的、客户可改的环境）</strong></p>
+<ol>
+<li><code>environment intent --goal "..."</code>：自然语言意图（例如「为主机侧 C/C++ 应用构建验证环境」）。</li>
+<li><code>environment research</code>：先查版本化知识库（RK3588 场景与资源、板级器件知识），再对缺口/过期观测做主动网络研究；每个入选资源带来源、版本、许可与证据。离线/确定性运行用 <code>--replay-file</code> 回放固定响应；真实网络研究是独立的 harness 层。</li>
+<li><code>environment design-propose</code>：<strong>模型生成</strong>环境设计（design Markdown + 结构化安装步骤）。生成结果经结构化校验——步骤只能引用研究工作区的候选、客户资源不得被丢弃、每个带来源的安装步骤必须声明可见性投影与验证探针。</li>
+<li><code>environment design-revise</code>：客户修订（ACCEPT / DELETE / REPLACE / ADD，附客户自己的话），修订进入 digest 链，每次修订后需重新批准。</li>
+<li><code>environment approve</code>（确认边界）→ <code>environment execute</code>：安装步骤经<strong>显式环境执行器</strong>真实执行 → <code>environment probe</code>：工具探测（<code>--tools gcc python</code>）→ <code>environment freeze</code>：只冻结<strong>实际观察到</strong>的事实——每项能力按 PRESENT / DISCOVERABLE / INVOKABLE / SMOKE_VERIFIED / WORKLOAD_VERIFIED 阶梯、各需自己的证据；目标侧状态无板卡时恒为 <code>NOT_RUN (NO_BOARD)</code>。</li>
+</ol>
+<p><strong>Loop 3 应用（批准设计 → 生成 → 构建 → 归因 → 冻结）</strong></p>
+<ol>
+<li><code>application design-propose</code>：模型基于冻结物料 + 环境生成应用设计（必需章节：需求与非目标、软硬件职责边界、板级资源映射、依赖与环境可用性、分阶段实施计划、测试计划、风险与客户问题、验证边界）；依赖会对照环境快照，不可用的依赖成为阻塞而非虚构事实。</li>
+<li><code>application design-revise</code> + <code>application approve</code>（确认边界）。</li>
+<li><code>application generate-model</code>（或专家 <code>application generate --files</code>，显式标注非生成）：模型产出文件清单 + 构建/测试命令；命令必须引用环境快照里可见的工具，越界即拒绝生成。</li>
+<li><code>application build</code>：在冻结环境内真实构建（如 <code>gcc hello.c -o hello.exe</code>），随后可运行产物作为测试。</li>
+<li>注入故障后 <code>application diagnose</code>：<strong>归因只来自存储证据</strong>——源码/环境 digest 对比 + 实测健康探针 + 必要时受控重放实验。源码变了环境没变且探针健康 → <code>CODE_DEFECT</code>；环境变了源码没变且探针失败 → <code>ENVIRONMENT_DEFECT</code>；证据混合且无受控实验可用 → <code>UNDETERMINED</code>（合法状态，冻结被拒绝直到归因解决）。</li>
+<li><code>application freeze</code>：绑定批准设计、源码、环境、构建证据与归因的 <code>application</code> 快照；已归因的失败也如实冻结（不是只冻结成功）。</li>
+</ol>
+<h2 id="环境设计与编辑格式">环境设计与编辑格式</h2>
+<ul>
+<li><strong>设计文档</strong>是自由 Markdown（研究笔记、风险、许可、手动步骤），只有<strong>有序步骤列表</strong>是结构化的（顺序即执行语义）。每步：<code>run</code>（argv，可用 <code>&lt;envhome&gt;</code> 占位符）、<code>creates</code>（声明产物）、<code>note</code>、<code>source</code>（研究候选 id）、<code>capabilities</code>、<code>visibility</code>、<code>probe</code>。</li>
+<li><strong>修订格式</strong>：<code>design-revise --kind ACCEPT|DELETE|REPLACE|ADD --note "客户原话"</code>，内容性修订需提供新的 <code>--design-md-file</code> / <code>--steps-file</code>；任何修订都会清空批准标记（保守策略：修订后重新批准）。</li>
+<li><strong>专家直录</strong>（<code>environment design --design-md-file ... --steps-file ...</code>）保留为显式专家通道，产物标注 <code>origin=expert_import</code>，任何界面不得把它当成模型生成结果。</li>
+</ul>
+<h2 id="客户内容集成">客户内容集成</h2>
+<ul>
+<li>客户私有工具链/SDK/安装器（如本机已装的 MSYS2 GCC）可以作为<strong>无来源步骤</strong>进入设计：在步骤 <code>note</code> 里如实标注「客户主机私有资源」，执行器照样运行它，但环境快照会把它列入 <code>manual_steps</code>（来源标注），不会被当成有来源的公开资源。</li>
+<li>客户私有资源也可以走研究通道注入（private resource），此时设计校验强制步骤 argv 里保留客户 URL 原样。</li>
+<li>客户回答的物料问题直接改变冻结板图（合并/拆分网络、选择料号），从不只是「记录一下」。</li>
+</ul>
+<h2 id="工具可见性规则">工具可见性规则</h2>
+<ul>
+<li>「装了」不等于「可见」：工具只有通过批准设计里声明的 <strong>可见性投影</strong>（<code>PATH += &lt;envhome&gt;/toolchain/bin</code>、INCLUDE / LIBRARY / RUNTIME 同理）才会被环境发现。</li>
+<li>所有安装、探测、构建、诊断命令都经同一<strong>显式环境执行器</strong>运行：裸工具名只在环境的投影路径里解析，<strong>宿主 PATH 永远不被查询</strong>——宿主上有但未投影的工具如实报「未找到」。</li>
+<li>投影路径不得逃出环境根（<code>..</code> 拒绝）；执行 cwd 同样受包含性约束。</li>
+<li><code>environment probe</code> 的每次探测都留证据工件；探测不到是<strong>事实</strong>（ABSENT），不是错误。</li>
+</ul>
+<h2 id="报告与恢复">报告与恢复</h2>
+<ul>
+<li>三份报告（物料 / 环境 / 应用）从冻结快照权威渲染，内容确定可复现；环境报告含可见性说明、资源来源与许可、问题清单与可复现的重跑命令；应用报告含设计/实施/测试计划、精确环境绑定、构建/测试结果、归因与硬件边界。</li>
+<li>恢复：工具目录是纯文件状态——复制工具目录即可迁移/备份；快照过期（上游物料/环境重冻结）会在 <code>status()</code> 如实显示并挡住冻结，重新跑对应循环即可。</li>
+<li>超时/断线后重新读取 <code>status()</code>，按 <code>nextAction</code> 继续；受管流程没有需要手工绕过的内部状态。</li>
+</ul>
+<h2 id="软件证据与硬件资格的精确边界">软件证据与硬件资格的精确边界</h2>
+<ul>
+<li><strong>软件证据</strong>（编译/构建/测试在本机环境内真实执行并留痕）与<strong>硬件资格</strong>（烧录、上电、板上运行）严格分离：无板卡时目标侧状态<strong>恒为</strong> <code>NOT_RUN (NO_BOARD)</code>，构建成功、安装成功、探针健康都不会把它抬升为通过。</li>
+<li>归因分类只描述软件侧证据链；<code>ENVIRONMENT_DEFECT</code> 指的是开发环境缺陷，与板卡无关。</li>
+<li>硬件资格需要另行发起真实板卡活动（本版本不提供，也绝不伪造回执）。</li>
+</ul>
+<h2 id="诚实性边界-当前版本如实标注">诚实性边界（当前版本如实标注）</h2>
+<ul>
+<li>编译/构建成功 ≠ 安装成功 ≠ 板上成功；未执行的验证一律 <code>NOT_RUN</code>，页面与报告不会显示为 PASS。</li>
+<li>阻塞问题未回答完，Loop 1 无法冻结（<code>MATERIAL_BLOCKED</code>）；设计 digest 不匹配，批准被拒绝（<code>DIGEST_MISMATCH</code>）。</li>
+<li>光栅页没有 OCR provider 时如实报 <code>RASTER_READER_UNAVAILABLE</code>（不是空板）；OCR provider（tesseract）与模型 provider 缺失时报显式 unavailable，确定性回放与真实 provider 资格是分离的测试层。</li>
+<li>归因规则基于证据（见上文 Loop 3 第 5 步）；<code>UNDETERMINED</code> 是合法状态，不强行归因。</li>
+<li>硬件验证（烧录 / 板上运行）当前版本不涉及：<code>NOT_RUN</code>。</li>
+</ul>
+<h2 id="cli-命令速查">CLI 命令速查</h2>
+<pre><code class="language-powershell">evoverse-engineering --home &lt;目录&gt; material ingest --pdf &lt;原理图.pdf&gt; [--ocr tesseract]
+evoverse-engineering --home &lt;目录&gt; material questions
+evoverse-engineering --home &lt;目录&gt; material answer --id &lt;问题ID&gt; --choice confirmed --pdf-digest &lt;digest&gt; [--part-number &lt;料号&gt;]
+evoverse-engineering --home &lt;目录&gt; material freeze
+evoverse-engineering --home &lt;目录&gt; environment intent --goal &quot;...&quot; [--capability ...]
+evoverse-engineering --home &lt;目录&gt; environment research [--replay-file &lt;.json&gt;] [--as-of &lt;ISO日期&gt;]
+evoverse-engineering --home &lt;目录&gt; environment design-propose [--replay-file &lt;模型回放.json&gt;]
+evoverse-engineering --home &lt;目录&gt; environment design-revise --kind REPLACE --note &quot;...&quot; [--design-md-file ...] [--steps-file ...]
+evoverse-engineering --home &lt;目录&gt; environment approve --expected-digest &lt;设计digest&gt;
+evoverse-engineering --home &lt;目录&gt; environment execute
+evoverse-engineering --home &lt;目录&gt; environment probe --tools gcc python
+evoverse-engineering --home &lt;目录&gt; environment freeze
+evoverse-engineering --home &lt;目录&gt; application design-propose [--replay-file &lt;模型回放.json&gt;]
+evoverse-engineering --home &lt;目录&gt; application design-revise --kind REPLACE --note &quot;...&quot; [--design-md-file ...] [--deps-file ...]
+evoverse-engineering --home &lt;目录&gt; application approve --expected-digest &lt;设计digest&gt;
+evoverse-engineering --home &lt;目录&gt; application generate-model [--replay-file &lt;模型回放.json&gt;]
+evoverse-engineering --home &lt;目录&gt; application generate --files &lt;files.json&gt;   # 专家直录（标注非生成）
+evoverse-engineering --home &lt;目录&gt; application build --cmd gcc --cmd-arg hello.c --cmd-arg -o --cmd-arg hello.exe
+evoverse-engineering --home &lt;目录&gt; application diagnose
+evoverse-engineering --home &lt;目录&gt; application freeze
+evoverse-engineering --home &lt;目录&gt; status
+evoverse-engineering --home &lt;目录&gt; serve --host 127.0.0.1 --port 8765   # 本地 HTTP service
+</code></pre>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>页面显示「python interpreter with evoverse_engineering is not available」</strong>
+Python 不在 PATH 或包不可导入。安装 Python 3.11+，或在 <code>evoverse.pythonPath</code> 设置里指定解释器；确认 <code>&lt;EVOVERSE_HOME&gt;/engineering</code> 与 <code>&lt;EVOVERSE_HOME&gt;/knowledge</code> 存在（SDK 首次激活自动部署），或 <code>pip install -e</code> 独立安装（含 <code>pymupdf</code> 核心依赖）。</p>
+<p><strong>Workbench 没有出现 Engineering 工作区</strong>
+确认 EvoVerse SDK 扩展已启用，并检查 <code>evoverse.engineering.serviceUrl</code> 指向的 Engineering service 是否可用。Engineering 页面由 SDK 内置，不依赖额外 adapter。</p>
+<p><strong>扫描页 ingest 报 RECOGNITION_GAPS / RASTER_READER_UNAVAILABLE</strong>
+这是如实行为：光栅页需要 OCR provider。安装 tesseract 后用 <code>material ingest --pdf ... --ocr tesseract</code>（缺失时显式报 <code>NO_OCR_PROVIDER</code>，不会假装读出）。</p>
+<p><strong>CLI / 页面 / Agent 三边状态不一致</strong>
+不存在不一致——三边读同一份工具目录。刷新页面即可；若仍不一致，检查是否 <code>--home</code> 指向了不同目录。</p></div></div></main>
+<footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
+
+
+</body></html>

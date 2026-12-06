@@ -8,13 +8,14 @@
 .topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
 .topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
 .topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
 .pnav-item:hover{border-color:var(--accent-hover);color:#fff}
 .pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
 .group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
 .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
@@ -44,7 +45,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
 .entry>p{margin:0 0 4px}
 .entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
 .doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
 .doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
@@ -81,8 +82,48 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid{grid-template-columns:1fr}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{padding:10px 16px}.pnav{margin-left:0}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
 .article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
 .doc-meta a{color:var(--accent)}
@@ -96,23 +137,28 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .article a{color:var(--accent)}
 .article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
 .article pre.mermaid svg{max-width:100%;height:auto}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}}</style></head><body>
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
 <div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../rk3588-adapter.html">← Back to RK3588 Adapter</a>
-<span>BSP profiles, the nine Workbench tabs (incl. the Deliver journey), four-stage cross-compilation, firmware packaging and current boundaries.</span>
+<span>BSP profiles, the Workbench surface, four-stage cross-compilation, firmware packaging and current boundaries.</span>
 <code>adapters/rk3588-adapter-guide.md</code>
 <a href="../../../adapters/rk3588-adapter-guide.md">Markdown source</a></p>
 <h1>RK3588 Adapter Guide</h1></header>
-<main class="article"><h1 id="rk3588-adapter-guide">RK3588 Adapter Guide</h1>
-<blockquote>
-<p>EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p><strong>Version</strong>: v1.1　<strong>Applies to SDK version</strong>: v1.0.1
-<strong>Updated</strong>: 2026-11-12</p>
+<main class="article"><p class="reading-summary">BSP profiles, the Workbench surface, four-stage cross-compilation, firmware packaging and current boundaries.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#1-requirements">1. Requirements</a><a class="toc-level-2" href="#2-the-nine-workbench-tabs">2. The Nine Workbench Tabs</a><a class="toc-level-2" href="#3-bsp-profile">3. BSP Profile</a><a class="toc-level-2" href="#4-build-flow">4. Build Flow</a><a class="toc-level-2" href="#5-relationship-to-fpga-projects">5. Relationship to FPGA Projects</a><a class="toc-level-2" href="#6-command-list">6. Command List</a><a class="toc-level-2" href="#7-known-boundaries">7. Known Boundaries</a><a class="toc-level-2" href="#8-the-generic-lifecycle-action-surface-v1-0-0-protocol-1-1">8. The generic lifecycle action surface (v1.0.0, protocol 1.1)</a><a class="toc-level-2" href="#9-direct-linux-environment-manager-channel-since-2026-11-12">9. Direct Linux Environment Manager channel (since 2026-11-12)</a><a class="toc-level-2" href="#10-scenario-driven-firmware-chain-since-2026-12-03-cli-driven">10. Scenario-driven firmware chain (since 2026-12-03, CLI-driven)</a><a class="toc-level-2" href="#11-resolved-plan-recipe-selection-and-layered-readiness-since-2026-12-03">11. Resolved plan, recipe selection, and layered readiness (since 2026-12-03)</a><a class="toc-level-3" href="#11-1-recipe-selection-application-generation-no-longer-hard-codes-face-recognition">11.1 Recipe selection (application generation no longer hard-codes face recognition)</a><a class="toc-level-3" href="#11-2-unresolved-bindings-reported-honestly-no-guessing-dev-video0">11.2 Unresolved bindings reported honestly (no guessing /dev/video0)</a><a class="toc-level-3" href="#11-3-model-contract-required-asset-digest-verification">11.3 Model contract (required asset + digest verification)</a><a class="toc-level-3" href="#11-4-three-environment-closures">11.4 Three environment closures</a><a class="toc-level-3" href="#11-5-layered-readiness-five-rungs-hardware-not_run">11.5 Layered readiness (five rungs + hardware NOT_RUN)</a><a class="toc-level-3" href="#11-6-relocatable-evidence-and-legacy-compatibility">11.6 Relocatable evidence and legacy compatibility</a><a class="toc-level-3" href="#11-7-delivery-shape-no-new-vsix">11.7 Delivery shape (no new VSIX)</a><a class="toc-level-2" href="#on-demand-official-rknn-materials">On-demand official RKNN materials</a></aside><div class="reading-content"><blockquote>
+<p>EvoVerse SDK v1.0.1 · 2026-12-04</p>
 </blockquote>
-<p>The RK3588 Adapter provides the software build capabilities for the Rockchip RK3588 SoC: BSP profile validation, four-stage cross-compilation of U-Boot / Kernel / Rootfs, firmware packaging, and artifact verification. For installation instructions, see the <a href="../sdk/sdk-overview.html">SDK Overview</a>.</p>
+<p>The RK3588 Adapter provides the software build capabilities for the Rockchip RK3588 SoC: BSP profile validation, four-stage cross-compilation of U-Boot / Kernel / Rootfs, firmware packaging, artifact verification, the scenario-driven firmware chain and the resolved plan. For installation instructions, see the <a href="../sdk/sdk-overview.html">SDK Overview</a>; for method and contract background see the <a href="../rk3588/soc-three-loops.html">SoC Application System Three-Loop Method</a> and for capability grading the <a href="../rk3588/capability-closure-reference.html">RK3588 Capability and Software Closure Reference</a>.</p>
 <blockquote>
-<p><strong>Current status</strong>: The build and packaging flows are complete and pass integration tests; the first <strong>BUILD_READY</strong> firmware baseline was published to the Catalog on 2026-09-24 (<code>boards/ws-e2/carriers/rk3588j-evm/baselines/ws-e2-rk3588j-minimal</code>, catalog v0.9.3). It has not yet been validated on a real target board. Flashing (Flash) and device debugging (Debug) are not supported for now; the UI states the reason explicitly and never offers buttons for unavailable features.</p>
+<p><strong>Current status</strong>: The build, packaging and scenario-driven flows (§10–§11) are complete and covered by tests; the first <strong>BUILD_READY</strong> firmware baseline was published to the Catalog on 2026-09-24 (<code>boards/ws-e2/carriers/rk3588j-evm/baselines/ws-e2-rk3588j-minimal</code>, catalog v0.9.3, a historical baseline). It has not yet been validated on a real target board. Flashing (Flash) and device debugging (Debug) are not supported for now; the UI states the reason explicitly and never offers buttons for unavailable features.</p>
 </blockquote>
 <h2 id="1-requirements">1. Requirements</h2>
 <table>
@@ -197,7 +243,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tbody>
 </table>
 <h2 id="3-bsp-profile">3. BSP Profile</h2>
-<p>The RK3588 Adapter does not use VS Code settings; all configuration lives in the <strong>BSP profile JSON</strong> inside the workspace (schema: <code>catalog/soc/rk3588/profiles/bsp-profile.schema.json</code>).</p>
+<p>The RK3588 Adapter does not use VS Code settings; all configuration lives in the <strong>BSP profile JSON</strong> inside the workspace (schema: <code>products/rk3588-adapter/extension/catalog/soc/rk3588/profiles/bsp-profile.schema.json</code>).</p>
 <p>Lookup order (first hit wins):</p>
 <ol>
 <li><code>&lt;workspace&gt;/evoverse-rk3588-profile.json</code></li>
@@ -237,7 +283,7 @@ U-Boot → Kernel → Rootfs (Buildroot) → Package (pack update.img)
 <tbody>
 <tr>
 <td><code>RK3588: Open Workbench</code></td>
-<td>Open the eight-tab RK3588 Workbench</td>
+<td>Open the RK3588 Workbench (the nine tabs of §2)</td>
 </tr>
 </tbody>
 </table>
@@ -250,6 +296,15 @@ U-Boot → Kernel → Rootfs (Buildroot) → Package (pack update.img)
 <li>Validation on real target boards, production flashing, and Android/Yocto support are out of scope for the current version</li>
 </ul>
 <h2 id="8-the-generic-lifecycle-action-surface-v1-0-0-protocol-1-1">8. The generic lifecycle action surface (v1.0.0, protocol 1.1)</h2>
+<blockquote>
+<p><strong>Old vs new action surface (note, 2026-12-04)</strong>: the <code>project.*</code> / <code>build.native</code> /
+<code>target.deploy</code> surface in this section is the v1 lifecycle surface, still part of
+the Adapter headless surface and covered by tests; the recommended entry for
+application systems today is the Workbench <code>system</code> projection and the
+scenario-driven chain (§10–§11) with its <code>platform.*</code> / <code>generic.app.pipeline</code> /
+<code>ai.pipeline.run</code> / <code>device.*</code> action surface. Both coexist; the
+<code>ResolvedSocPlan</code> is the single source of truth and the new chain takes precedence.</p>
+</blockquote>
 <p>The RK3588 adapter joins the SDK's domain-neutral lifecycle action surface through a <strong>thin mapping</strong> (generated output always lands in the candidate region <code>.evoverse/candidates/&lt;id&gt;/</code>; the legacy <code>.evoverse/active-project.json</code> state stays read-only):</p>
 <table>
 <thead>
@@ -331,7 +386,213 @@ U-Boot → Kernel → Rootfs (Buildroot) → Package (pack update.img)
 </table>
 <p><strong>Adapter-owned confirmations</strong>: the environment install confirmation happens inside the RK3588 Workbench — the page sends the reviewed choice (the action-bound planDigest plus the accepted license set), the Adapter mints a <strong>single-use</strong> confirmation token and consumes it immediately; replay, plan/action/scope/license drift, or expiry is rejected strictly before the Manager is invoked (zero Manager spawns). The token is adapter-local bookkeeping only — it never substitutes for the Manager's own license enforcement; read-only actions (catalog / status) need no confirmation.</p>
 <p><strong>Target operator artifacts</strong>: target actions require operator-approved baseline and policy artifacts (<code>evoverse.rk3588.targetBaselinePath</code> / <code>targetPolicyPath</code>, no implicit default); the optional receipt pair <code>evoverse.rk3588.targetReceiptPath</code> / <code>targetReceiptKeyPath</code> must be provided together. Receipt digest binding and the Ed25519 signature are verified fail-closed in the Adapter; an absent receipt never flips the verdict.</p>
-<p><strong>Evidence boundary</strong>: a successful compile ≠ correct behavior, a successful flash ≠ an on-board PASS — Flash / Debug / on-board validation over the Manager channel stay honestly <code>NOT_RUN</code> until actually executed.</p></main>
+<p><strong>Evidence boundary</strong>: a successful compile ≠ correct behavior, a successful flash ≠ an on-board PASS — Flash / Debug / on-board validation over the Manager channel stay honestly <code>NOT_RUN</code> until actually executed.</p>
+<h2 id="10-scenario-driven-firmware-chain-since-2026-12-03-cli-driven">10. Scenario-driven firmware chain (since 2026-12-03, CLI-driven)</h2>
+<p>An automated chain driven by the application inventory + board interfaces (the <code>evoverse rk3588</code> subcommands), producing firmware that <strong>contains a runnable application the moment it is flashed</strong>.</p>
+<p><strong>Workspace directory taxonomy (since 2026-12-03, isomorphic to the delivery repository <code>catalog/</code>)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Root</th>
+<th>Ownership</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog/boards/&lt;board-id&gt;/</code></td>
+<td><strong>Hardware material</strong> (owned by Catalog; publishable, aligned with the delivery repository <code>catalog/boards/</code>)</td>
+<td>board.yaml / hardware.yaml / sources.yaml / interface topology / pinout / generated docs manual; <code>platforms/&lt;target&gt;/</code> holds the platform-boundary artifacts of the board material contract (platform.yaml, build requests, release candidates, profile templates, DTS) — isomorphic to <code>platforms/</code> inside the delivery-repo carrier</td>
+</tr>
+<tr>
+<td><code>platform/&lt;target-id&gt;/</code></td>
+<td><strong>Software platform material</strong> (executable/buildable)</td>
+<td>Executable BSP profile (<code>evoverse-rk3588-profile.json</code>), BSP worktree <code>bsp/</code> (kernel/u-boot/rkbin/tools/rootfs/overlays), firmware <code>bsp/release/</code> (update.img etc.), deploy scripts <code>bsp/deploy/</code></td>
+</tr>
+<tr>
+<td><code>apps/&lt;app-id&gt;/</code></td>
+<td>Applications (customer project code)</td>
+<td>Sources / Makefile / compile evidence / vendored runtime</td>
+</tr>
+<tr>
+<td><code>.evoverse/</code></td>
+<td>Run receipts (not part of catalog/platform)</td>
+<td>Scene environment, bootstrap/build receipts, build output and logs</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Command</th>
+<th>Artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene environment</td>
+<td><code>rk3588 env-derive</code></td>
+<td>Scene image <code>rk3588-scene-env:&lt;plan8&gt;</code> (ISP/NPU/RGA/OpenCV sysroot + cross toolchain, probe self-check)</td>
+</tr>
+<tr>
+<td>App generation/build</td>
+<td><code>rk3588 app-generate</code> → <code>rk3588 app-build</code></td>
+<td>Recipe-selected generation (§11): CPU console / file-input NPU / camera RKISP→RGA→RKNN→OpenCV→DRM hardware pipeline, ELF64 AArch64 + compile evidence</td>
+</tr>
+<tr>
+<td>Firmware bootstrap</td>
+<td><code>rk3588 firmware-bootstrap [--device-toolchain]</code></td>
+<td>Executable BSP profile (<code>platform/&lt;target&gt;/</code>, vendor baseline reuse recorded honestly) + deploy scripts <code>platform/&lt;target&gt;/bsp/deploy/</code></td>
+</tr>
+<tr>
+<td>Firmware build</td>
+<td><code>rk3588 firmware-build</code></td>
+<td>update.img (RKAF) + <code>rootfs-content.txt</code> (debugfs content evidence)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>rootfs contents</strong> (since 2026-12-03):</p>
+<ul>
+<li>The application ELF is installed at <code>/usr/bin/&lt;app&gt;</code>; the runtime-library closure of the scene sysroot's <code>/usr/lib</code> (OpenCV/librga/librknnrt/libc/libstdc++ etc.) is packed into the image as a whole; <code>/root/run-app.sh</code> starts the application with the correct <code>LD_LIBRARY_PATH</code>.</li>
+<li><code>--device-toolchain</code> additionally packs the Ubuntu jammy arm64 native <code>gcc-11/g++-11/make/binutils</code> dependency closure, compilation headers (libdrm/opencv4/rga/rknn_api/libc), the application sources and an on-device Makefile (<code>/root/app</code>, <code>/root/build-app.sh</code> rebuilds on the board). The rootfs image grows accordingly (the toolchain variant is roughly 1.5GB).</li>
+<li>The package step programmatically lists the contents of <code>/usr/bin</code>, <code>/usr/lib</code> and <code>/root</code> inside the packed ext4 via <code>debugfs</code>, as firmware content evidence (no mount, no device access); the build receipt carries the digest.</li>
+</ul>
+<p><strong>Deploy scripts</strong> (generated by bootstrap into <code>platform/&lt;target&gt;/bsp/deploy/</code>, all marked NOT RUN):</p>
+<ul>
+<li><code>deploy-image.sh</code> — host-side flashing entry: prefers <code>upgrade_tool uf update.img</code>; without the tool it prints RKDevTool/rkdeveloptool guidance and exits with code 2.</li>
+<li><code>device-run-app.sh</code> / <code>device-build-app.sh</code> — same-source copies of the in-image <code>/root/run-app.sh</code> and <code>/root/build-app.sh</code>.</li>
+</ul>
+<p><strong>Honesty boundary</strong>: the four-stage firmware build is host-side artifact evidence (BUILD_READY); flashing, on-board boot, on-board application runs and on-board rebuilds all require real hardware and stay <code>NOT_RUN</code> until executed.</p>
+<h2 id="11-resolved-plan-recipe-selection-and-layered-readiness-since-2026-12-03">11. Resolved plan, recipe selection, and layered readiness (since 2026-12-03)</h2>
+<p>The scenario-driven firmware chain internally uses a single deterministic <strong>ResolvedSocPlan</strong> (<code>.evoverse/engineering/resolved-soc-plan.json</code>, with <code>planDigest</code>) as the sole source of truth: environment derivation, application generation, and firmware bootstrap all consume the same plan and never re-guess hardware capability.</p>
+<h3 id="11-1-recipe-selection-application-generation-no-longer-hard-codes-face-recognition">11.1 Recipe selection (application generation no longer hard-codes face recognition)</h3>
+<p><code>rk3588 app-generate</code> selects an application template deterministically through a recipe registry; it never silently falls back to a fixed face-recognition pipeline:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manifest declares an explicit <code>application.recipe</code> id</td>
+<td>Uses that recipe directly</td>
+</tr>
+<tr>
+<td>No explicit id, exactly one recipe's requirements are satisfied by the plan</td>
+<td>Unique match, auto-selected</td>
+</tr>
+<tr>
+<td>No explicit id, multiple candidates are satisfied</td>
+<td><code>RECIPE_AMBIGUOUS</code> (carries matchedIds); never picks one silently</td>
+</tr>
+<tr>
+<td>No explicit id, zero candidates</td>
+<td><code>RECIPE_NOT_SELECTED</code></td>
+</tr>
+<tr>
+<td>Explicit id is unknown</td>
+<td><code>RECIPE_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>Candidates exist but requirements (capabilities/bindings) are unmet</td>
+<td><code>RECIPE_REQUIREMENT_UNMET</code> (basis links recipe references to binding evidence)</td>
+</tr>
+</tbody>
+</table>
+<p>Four executable/decidable recipes are built in: <code>generic.cpu.console.v1</code> (pure C console, zero RKNN/RGA/DRM/OpenCV/media dependency), <code>vision.file-rknn-output.v1</code> (offline NPU file input, no camera device node), <code>vision.camera-rknn-display.v1</code> (RKISP→RGA→RKNN→OpenCV→DRM hardware pipeline), and <code>video.file-transcode.v1</code> (minimal MPP/FFmpeg/GStreamer closure with a cross-compilable AArch64 launcher). <code>ros.camera-bridge.v1</code> remains a typed stop while the ROS 2 profile is not installed.</p>
+<p>Customer-known application contracts live under <code>recipeInputs</code> in <code>application.json</code>; generators never guess them. The camera contract carries capture dimensions and ISP/mainpath media entities, while the transcode contract carries input/output media paths. Generated manifests retain the scene image and original base image so compile and firmware bootstrap consume the same environment identity. Missing contracts report <code>CAMERA_PARAMETERS_MISSING</code> / <code>TRANSCODE_CONTRACT_MISSING</code>; a missing scene receipt reports <code>SCENE_ENVIRONMENT_REQUIRED</code>.</p>
+<h3 id="11-2-unresolved-bindings-reported-honestly-no-guessing-dev-video0">11.2 Unresolved bindings reported honestly (no guessing /dev/video0)</h3>
+<p>The plan only accepts confirmed (CONFIRMED) board endpoints; unresolved bindings are reported as issues and never fabricate device nodes, sensors, or fixed parameters:</p>
+<ul>
+<li>Camera endpoint unresolved → <code>CAMERA_ENDPOINT_UNRESOLVED</code>; the camera recipe is rejected and no <code>/dev/video0</code> or RKISP media topology is generated;</li>
+<li>Board binding cannot be answered → <code>BOARD_BINDING_UNRESOLVED</code>;</li>
+<li>Platform missing / mismatched → <code>PLATFORM_GAP</code>.</li>
+</ul>
+<h3 id="11-3-model-contract-required-asset-digest-verification">11.3 Model contract (required asset + digest verification)</h3>
+<p>The model is an explicitly required asset (<code>required: true</code>): the contract carries logicalId, format (<code>rknn</code>), <code>expectedDigest</code> (sha256), input/output tensor semantics and pre/post-processing ids. The generator derives code from the contract and never assumes RetinaFace semantics:</p>
+<ul>
+<li>Model missing / unresolved → <code>MODEL_ASSET_MISSING</code> / <code>MODEL_ASSET_UNRESOLVED</code>: source candidates may still be generated, but the candidate stays <code>CANDIDATE</code> and never claims READY;</li>
+<li>Digest mismatch / unknown output semantics / incompatible pre-post-processing → <code>MODEL_CONTRACT_MISMATCH</code> (fatal), generation is refused.</li>
+</ul>
+<h3 id="11-4-three-environment-closures">11.4 Three environment closures</h3>
+<p><code>environment.derive</code> derives three closures from the plan's software list; each component is driven by a structured knowledge record (role / architecture / version / probe):</p>
+<table>
+<thead>
+<tr>
+<th>Closure</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>development</td>
+<td>Host build tools and cross-compiler</td>
+</tr>
+<tr>
+<td>sysroot</td>
+<td>Cross-compilation headers and link libraries (libdrm / librga / librknnrt / OpenCV, etc.)</td>
+</tr>
+<tr>
+<td>targetRuntime</td>
+<td>Runtime libraries + runtime tools (media-ctl / v4l2-ctl) into rootfs, with install rules and probes</td>
+</tr>
+</tbody>
+</table>
+<p>Unknown software ids raise <code>SOFTWARE_COMPONENT_UNKNOWN</code> (fail-closed); a <code>target-runtime-tool</code> must have a rootfs install rule and probe, otherwise it is refused.</p>
+<h3 id="11-5-layered-readiness-five-rungs-hardware-not_run">11.5 Layered readiness (five rungs + hardware NOT_RUN)</h3>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Minimum evidence</th>
+<th>Explicitly does NOT mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PLAN_READY</code></td>
+<td>All required bindings/software/assets have an executable resolution</td>
+<td>Built</td>
+</tr>
+<tr>
+<td><code>BUILD_READY</code></td>
+<td>The corresponding source/firmware stage built successfully, artifact digests valid</td>
+<td>Image closure or boot</td>
+</tr>
+<tr>
+<td><code>IMAGE_READY</code></td>
+<td>boot chain/DTS/rootfs runtime closure/required assets/package manifest static closure pass</td>
+<td>On-board boot</td>
+</tr>
+<tr>
+<td><code>DEVICE_READY</code></td>
+<td>Target board identity matches, flash/boot/device nodes/basic probes pass</td>
+<td>Application function passes</td>
+</tr>
+<tr>
+<td><code>APPLICATION_READY</code></td>
+<td>Application runs on target, I/O and key-function probes pass</td>
+<td>Full hardware qualification</td>
+</tr>
+</tbody>
+</table>
+<p><code>hardwareStatus: NOT_RUN | PASS | FAIL | BLOCKED</code> is recorded in parallel. Without a real board the highest reachable rung is <code>IMAGE_READY</code> and <code>hardwareStatus</code> stays <code>NOT_RUN</code> — <strong>a successful compile/package never proves boot, camera availability, or on-board function</strong>.</p>
+<h3 id="11-6-relocatable-evidence-and-legacy-compatibility">11.6 Relocatable evidence and legacy compatibility</h3>
+<ul>
+<li>Artifact evidence uses <code>ArtifactRef</code> (logicalId + root + relativePath + sha256) as identity; absolute paths are diagnostic only and never enter identity. After a workspace move, identical digests keep the evidence valid.</li>
+<li>Legacy absolute-path receipts → <code>LEGACY_EVIDENCE</code> (read-only, must be re-verified, not usable for <code>IMAGE_READY</code>); historical receipts without <code>planDigest</code> are treated the same.</li>
+<li>Legacy manifests without <code>application.recipe</code> / <code>modelContract</code> / <code>inputFile</code> / <code>recipeInputs</code> still parse normally (legacy compatible).</li>
+</ul>
+<h3 id="11-7-delivery-shape-no-new-vsix">11.7 Delivery shape (no new VSIX)</h3>
+<p>This tool-closure adds no standalone Engineering / SoC Adapter; delivery remains three VSIXes (SDK + Efinity Adapter + RK3588 Adapter). Capabilities are exposed through the existing RK3588 Adapter headless/CLI surface.</p>
+<h2 id="on-demand-official-rknn-materials">On-demand official RKNN materials</h2>
+<p>When the resolved application closure contains <code>librknnrt</code>, the RK3588 Provider selects a pinned RKNN SDK requirement; CPU and VPU-only applications do not fetch RKNN. The current registry pins Rockchip's official <code>airockchip/rknn-toolkit2</code> v2.5.0 commit <code>2c723177a94fac65cbc036d722907ddbc91980cf</code>. The public SDK ships only source, version, path and license metadata—never Rockchip wheels, headers or runtime binaries.</p>
+<p>First preparation requires explicit acceptance of <code>rockchip-rknn-sdk-license</code>. The tool follows a Manager-style flow (requirement preview → license confirmation → install → receipt re-verification): it checks out the immutable commit from the official HTTPS repository, selects the <code>cp310</code>, <code>cp311</code> or <code>cp312</code> Toolkit2 wheel matching the host Python, and projects <code>rknn_api.h</code>, AArch64 <code>librknnrt.so</code> and the wheel into a locally verified cache.</p>
+<p>For an NPU closure, <code>environment.derive</code> takes <code>acceptedLicenseIds: ["rockchip-rknn-sdk-license"]</code> plus the host Python ABI (<code>rknnPythonTag: "cp310" | "cp311" | "cp312"</code>). Once <code>librknnrt</code> is detected, the tool acquires and revalidates the materials through the Manager-style flow and passes the verified root to the Scene Builder; the scene receipt records the environment digest (<code>materialEnvironmentDigest</code>) binding the whole material receipt set. If the license has not been accepted, <code>environment.derive</code> starts no download and instead returns a <code>MATERIAL_LICENSE_REQUIRED</code> gate response carrying the material plan preview (material ids, required licenses, material plan digest) so the caller can make the reviewed choice. Offline replay re-uses the receipt-verified local cache (it never depends on developer checkout paths). Non-NPU closures require none of these fields and never access the RKNN source.</p>
+<p>The generated <code>receipt.json</code> is mandatory input to the Scene Builder. Source identity, sizes and all three material digests are revalidated before every use; missing or modified bytes fail closed. Acquisition proves only that NPU development materials are ready. Driver compatibility and NPU execution still require a qualified Platform Release and real-board evidence.</p><nav class="next-reading"><small>Continue along this task path</small><a href="../rk3588/platform-development-guide.html"><span>Read next</span><b>RK3588 Platform Development Guide</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

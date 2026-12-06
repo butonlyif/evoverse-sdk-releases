@@ -8,13 +8,14 @@
 .topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
 .topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
 .topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
 .pnav-item:hover{border-color:var(--accent-hover);color:#fff}
 .pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
 .group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
 .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
@@ -44,7 +45,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
 .entry>p{margin:0 0 4px}
 .entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
 .doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
 .doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
@@ -81,8 +82,48 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid{grid-template-columns:1fr}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{padding:10px 16px}.pnav{margin-left:0}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
 .article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
 .doc-meta a{color:var(--accent)}
@@ -96,7 +137,15 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .article a{color:var(--accent)}
 .article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
 .article pre.mermaid svg{max-width:100%;height:auto}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}}</style></head><body>
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
 <div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item on" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../efinity-adapter.html">← 返回Efinity Adapter</a>
@@ -104,8 +153,8 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>efinity/Efinity-XML工程文件Schema参考.md</code>
 <a href="../../../efinity/Efinity-XML工程文件Schema参考.md">Markdown 源文件</a></p>
 <h1>Efinity XML Schema 参考</h1></header>
-<main class="article"><h1 id="efinity-工程文件-xml-schema-参考-enf_proj">Efinity 工程文件 XML Schema 参考（enf_proj）</h1>
-<blockquote>
+<main class="article"><p class="reading-summary">工程 XML 的原生字段和结构。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-定位-命名空间与布局规则">1. 定位、命名空间与布局规则</a><a class="toc-level-3" href="#1-1-工程文件是什么">1.1 工程文件是什么</a><a class="toc-level-3" href="#1-2-布局硬规则-违反即失败">1.2 布局硬规则（违反即失败）</a><a class="toc-level-3" href="#1-3-相对路径解析基准">1.3 相对路径解析基准</a><a class="toc-level-2" href="#2-根元素-efx-project-属性与子元素顺序">2. 根元素 &lt;efx:project&gt;：属性与子元素顺序</a><a class="toc-level-3" href="#2-1-子元素出现顺序-xs-sequence-严格有序">2.1 子元素出现顺序（xs:sequence，严格有序）</a><a class="toc-level-3" href="#2-2-根元素属性表-enf_proj-xsd-l44-59">2.2 根元素属性表（enf_proj.xsd L44-59）</a><a class="toc-level-2" href="#3-efx-device_info-器件与-timing-model">3. &lt;efx:device_info&gt; — 器件与 Timing Model</a><a class="toc-level-2" href="#4-efx-design_info-顶层模块与源文件">4. &lt;efx:design_info&gt; — 顶层模块与源文件</a><a class="toc-level-3" href="#4-1-属性-enf_proj-xsd-l88-103">4.1 属性（enf_proj.xsd L88-103）</a><a class="toc-level-3" href="#4-2-子元素顺序与两类文件元素">4.2 子元素顺序与两类文件元素</a><a class="toc-level-3" href="#4-3-efx-design_file-version-三态语义-核心">4.3 &lt;efx:design_file&gt; — version 三态语义（核心）</a><a class="toc-level-2" href="#5-efx-interface_info-接口设计器文件">5. &lt;efx:interface_info&gt; — 接口设计器文件</a><a class="toc-level-2" href="#6-efx-constraint_info-与-efx-isf_info-约束文件">6. &lt;efx:constraint_info&gt; 与 &lt;efx:isf_info&gt; — 约束文件</a><a class="toc-level-3" href="#6-1-constraint_info-子元素-enf_proj-xsd-l152-183-xs-sequence-有序">6.1 constraint_info 子元素（enf_proj.xsd L152-183，xs:sequence 有序）</a><a class="toc-level-3" href="#6-2-efx_run-py-的-constraint-cli-映射表">6.2 efx_run.py 的 constraint → CLI 映射表</a><a class="toc-level-3" href="#6-3-sdc-的消费方式">6.3 SDC 的消费方式</a><a class="toc-level-3" href="#6-4-interface_script_file-与-isf_file-同义迁移">6.4 interface_script_file 与 isf_file 同义迁移</a><a class="toc-level-3" href="#6-5-isf_file-与-unified-pt-的关系-重放机制">6.5 isf_file 与 unified PT 的关系（重放机制）</a><a class="toc-level-3" href="#6-6-空-efx-isf_file-name-的实证拒绝">6.6 空 &lt;efx:isf_file name=&quot;&quot;/&gt; 的实证拒绝</a><a class="toc-level-2" href="#7-efx-sim_info-efx-misc_info-efx-ooc_info">7. &lt;efx:sim_info&gt; / &lt;efx:misc_info&gt; / &lt;efx:ooc_info&gt;</a><a class="toc-level-3" href="#7-1-sim_info-enf_proj-xsd-l199-211">7.1 sim_info（enf_proj.xsd L199-211）</a><a class="toc-level-3" href="#7-2-misc_info-ooc_info">7.2 misc_info / ooc_info</a><a class="toc-level-2" href="#8-efx-ip_info-ip-实例">8. &lt;efx:ip_info&gt; — IP 实例</a><a class="toc-level-3" href="#8-1-schema-定义-enf_proj-xsd-l245-263">8.1 Schema 定义（enf_proj.xsd L245-263）</a><a class="toc-level-3" href="#8-2-完整合法示例">8.2 完整合法示例</a><a class="toc-level-3" href="#8-3-efx-ip-在编排层的真实行为-关键认知">8.3 &lt;efx:ip&gt; 在编排层的真实行为（关键认知）</a><a class="toc-level-3" href="#8-4-evoverse-的实证决策-不写-efx-ip">8.4 EvoVerse 的实证决策：不写 &lt;efx:ip&gt;</a><a class="toc-level-2" href="#9-编译选项段-synthesis-place_and_route-bitstream_generation-debugger-security">9. 编译选项段：synthesis / place_and_route / bitstream_generation / debugger / security</a><a class="toc-level-3" href="#9-1-efx-param-通用结构">9.1 &lt;efx:param&gt; 通用结构</a><a class="toc-level-3" href="#9-2-synthesis-efx_run-py-l738-795">9.2 synthesis（efx_run.py L738-795）</a><a class="toc-level-3" href="#9-3-place_and_route-efx_run-py-l797-840-efx_run_pnr-py-l168-182">9.3 place_and_route（efx_run.py L797-840 + efx_run_pnr.py L168-182）</a><a class="toc-level-3" href="#9-4-bitstream_generation-efx_run-py-l842-867">9.4 bitstream_generation（efx_run.py L842-867）</a><a class="toc-level-3" href="#9-5-debugger-efx_run-py-l962-981">9.5 debugger（efx_run.py L962-981）</a><a class="toc-level-3" href="#9-6-security-efx_run-py-l877-960">9.6 security（efx_run.py L877-960）</a><a class="toc-level-2" href="#10-param_value_type-深度解析-xml-值类型与消费链">10. param_value_type 深度解析：XML 值类型与消费链</a><a class="toc-level-3" href="#10-1-五种枚举-enf_proj-xsd-l325-333">10.1 五种枚举（enf_proj.xsd L325-333）</a><a class="toc-level-3" href="#10-2-xml-命令行映射举例">10.2 XML → 命令行映射举例</a><a class="toc-level-3" href="#10-3-谁真正消费-value_type-重要澄清">10.3 谁真正消费 value_type？（重要澄清）</a><a class="toc-level-2" href="#11-efx_run-py-解析逻辑全景-编排器视角">11. efx_run.py 解析逻辑全景（编排器视角）</a><a class="toc-level-3" href="#11-1-parse_project_file-各段-cli-总表-efx_run-py-l635-990">11.1 parse_project_file 各段 → CLI 总表（efx_run.py L635-990）</a><a class="toc-level-3" href="#11-2-双通道-模型-编排器-cli-转换-全部参数传递">11.2 「双通道」模型：编排器 CLI 转换 ≠ 全部参数传递</a><a class="toc-level-2" href="#12-官方三示例逐段对照表">12. 官方三示例逐段对照表</a><a class="toc-level-2" href="#13-证据张力裁定-空-efx-inter_file-name">13. 【证据张力裁定】空 &lt;efx:inter_file name=&quot;&quot;/&gt;</a><a class="toc-level-3" href="#13-1-冲突">13.1 冲突</a><a class="toc-level-3" href="#13-2-双方证据的进一步实读">13.2 双方证据的进一步实读</a><a class="toc-level-3" href="#13-3-裁定">13.3 裁定</a><a class="toc-level-2" href="#14-evoverse-侧工程-xml-生成实践">14. EvoVerse 侧工程 XML 生成实践</a><a class="toc-level-3" href="#14-1-sdk-生成器-sdk-cli-evoverse-的-_build_native_project_xml-l1868-1954">14.1 SDK 生成器：sdk\cli\evoverse 的 _build_native_project_xml（L1868-1954）</a><a class="toc-level-3" href="#14-2-adapter-ip-注册-products-efinity-adapter-extension-src-capabilities-ip-ts">14.2 Adapter IP 注册：products\efinity-adapter\extension\src\capabilities\ip.ts</a><a class="toc-level-2" href="#15-最小可工作模板-修订版">15. 最小可工作模板（修订版）</a><a class="toc-level-2" href="#16-自检清单-生成-修改工程-xml-前后">16. 自检清单（生成/修改工程 XML 前后）</a></aside><div class="reading-content"><blockquote>
+<p><strong>本页用途</strong>：工程 XML 的原生字段和结构。</p>
 <p>适用 EvoVerse SDK v1.0.1 · 2026-11-28</p>
 <p><strong>适用版本</strong>：Efinity 2026.1（官方示例携带 <code>sw_version="2025.2.276"</code>，schema 为 <code>enf_proj.xsd</code> 同版本）
 <strong>更新日期</strong>：2026-09-25
@@ -1360,7 +1409,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li>[ ] 布尔 param 用 <code>on</code>/<code>off</code>，<code>value_type</code> 与 GUI 语义一致（§10）</li>
 </ul>
 <hr />
-<p><em>本文由 EvoVerse SDK 知识库维护；证据引用以文中绝对路径为准。若 Efinity 版本升级，请以新版 <code>enf_proj.xsd</code> 与 <code>scripts/</code> 实读复核 §6.2/§11.1 的映射表与 §13 裁定。</em></p></main>
+<p><em>本文由 EvoVerse SDK 知识库维护；证据引用以文中绝对路径为准。若 Efinity 版本升级，请以新版 <code>enf_proj.xsd</code> 与 <code>scripts/</code> 实读复核 §6.2/§11.1 的映射表与 §13 裁定。</em></p><nav class="next-reading"><small>按当前任务顺序继续</small><a href="Efinity文件格式-peri.xml.html"><span>接下来读</span><b>Efinity 文件格式：peri.xml</b><em>→</em></a></nav></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 
 

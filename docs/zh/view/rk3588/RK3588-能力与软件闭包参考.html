@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RK3588 能力与软件闭包参考</title>
+<style>:root{--bg:#F2F5F8;--panel:#fff;--ink:#1C2437;--ink-2:#3E4A62;--muted:#69748A;--line:#D4DAE2;--accent:#E8580C;--accent-hover:#F58444;--soft:#FFF0E8;--faint:#FED7BE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;background:var(--ink);box-shadow:0 4px 18px rgba(28,36,55,.18)}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
+.topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
+.topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
+.pnav-item:hover{border-color:var(--accent-hover);color:#fff}
+.pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
+header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
+.group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
+.pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
+.overview p{color:var(--muted)}
+.arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.arch-tier b,.arch-box b{font-size:14px}.arch-tier b{color:var(--accent)}
+.arch-tier span,.arch-box small{color:var(--muted);font-size:13px}
+.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:28px}
+.arch-box{margin-left:28px}.arch-box:hover{border-color:var(--accent)}
+.arch-more{font-size:13px}.arch-more a{color:var(--accent)}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.pipeline-stage{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px}.pipeline-stage b{font-size:14px}.pipeline-stage small,.evidence{color:var(--muted);font-size:13px}.evidence{display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 8px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.tool-card code{color:var(--accent);font-weight:700}.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
+.hidden{display:none}footer{color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:22px 24px;margin:26px 0 6px}
+.hero-copy p{margin:6px 0}.hero-copy .lead{color:var(--ink-2);font-size:15px}
+.quickstart{display:flex;flex-direction:column;gap:8px;margin:0}
+.quickstart a{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1px solid var(--faint);border-radius:10px;padding:10px 14px}
+.quickstart a:hover{border-color:var(--accent)}
+.quickstart b{color:var(--accent);font-size:14px}
+.quickstart span{color:var(--muted);font-size:13px}
+.book{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.book-toc{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px}
+.book-toc h4{margin:12px 0 4px;font-size:12px;color:var(--accent);letter-spacing:.06em}
+.book-toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--ink-2)}
+.book-toc a:hover{background:var(--soft);color:var(--accent)}
+.book-main h2.entry-group{margin:26px 0 12px;font-size:20px;border-bottom:2px solid var(--faint);padding-bottom:6px}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 14px;scroll-margin-top:84px}
+.entry h3{margin:0 0 8px;font-size:17px}
+.entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
+.entry>p{margin:0 0 4px}
+.entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
+.doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+.doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--soft)}
+.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:0 5px;font-family:Consolas,"Courier New",monospace;font-size:13px}
+.doc-body pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto}
+.doc-body pre code{background:none;border:none;color:inherit;padding:0}
+.doc-body blockquote{border-left:4px solid var(--accent);margin:10px 0;padding:4px 14px;background:var(--soft);border-radius:0 8px 8px 0}
+.doc-body ul,.doc-body ol{padding-left:22px;margin:8px 0}
+.doc-body li{display:list-item;border-top:none;padding:2px 0}
+.doc-body a{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
+.stat span{color:var(--muted);font-size:12.5px}
+.sect{margin:34px 0 10px}
+.sect .eyebrow2{margin:0 0 2px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em}
+.sect h2{margin:0}
+.arch-svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-top:14px}
+.flagship{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.flag{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:20px 22px}
+.flag h3{margin:0;font-size:19px}
+.flag p{margin:0;color:var(--muted)}
+.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
+.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink-2)}
+.flag .cta{margin-top:auto;align-self:flex-start;color:#fff;background:var(--accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}
+.flag .cta:hover{background:var(--accent-hover)}
+.journey{margin-top:14px}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.phase:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--faint)}
+.phase-num{width:44px;height:44px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.phase-body h3{margin:2px 0 4px;font-size:16px}
+.phase-body p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
+.article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
+.doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
+.doc-meta a{color:var(--accent)}
+.article h1{font-size:26px;margin:10px 0 18px}.article h2{font-size:20px;font-weight:800;margin:30px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}.article h3{font-size:16px;margin:22px 0 8px}.article h4{font-size:15px;margin:18px 0 6px}
+.article p{margin:10px 0}.article ul,.article ol{padding-left:26px;margin:10px 0}.article li{display:list-item;border:0;padding:3px 0;color:var(--ink)}.article li::marker{color:var(--accent)}
+.article code{font-family:Consolas,"Courier New",monospace;font-size:13px;border-radius:4px;padding:1px 6px;background:rgba(232,88,12,.08);color:#C4480A;border:1px solid rgba(232,88,12,.12)}
+.article pre{background:var(--ink);color:#F2F5F8;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.5px;line-height:1.6}
+.article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto;border:1px solid var(--line)}.article th,.article td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.article th{background:#EFF2F7}.article tr:nth-child(even) td{background:#F8FAFD}
+.article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--ink-2)}.article blockquote p{color:inherit;margin:4px 0}
+.article img{max-width:100%;border:1px solid var(--line);border-radius:8px}.article hr{border:0;height:1px;background:var(--line);margin:24px 0}
+.article a{color:var(--accent)}
+.article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+.article pre.mermaid svg{max-width:100%;height:auto}
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
+<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
+<header><p class="tag">EvoVerse SDK v1.0.1</p>
+<p class="doc-meta"><a href="../../rk3588-adapter.html">← 返回RK3588 Adapter</a>
+<span>12 条能力链资格矩阵、三条无板旅程的软件闭包构成、镜像 7 件套与五阶梯 readiness 判定规则。</span>
+<code>rk3588/RK3588-能力与软件闭包参考.md</code>
+<a href="../../../rk3588/RK3588-能力与软件闭包参考.md">Markdown 源文件</a></p>
+<h1>RK3588 能力与软件闭包参考</h1></header>
+<main class="article"><p class="reading-summary">12 条能力链资格矩阵、三条无板旅程的软件闭包构成、镜像 7 件套与五阶梯 readiness 判定规则。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-能力链-是什么-属于谁">1. 能力链：是什么、属于谁</a><a class="toc-level-2" href="#2-能力链资格矩阵-12-条">2. 能力链资格矩阵（12 条）</a><a class="toc-level-2" href="#3-资格分级-三级各是什么意思">3. 资格分级：三级各是什么意思</a><a class="toc-level-2" href="#4-设备探针-是什么">4. 设备探针：是什么</a><a class="toc-level-2" href="#5-六条无板旅程与软件闭包">5. 六条无板旅程与软件闭包</a><a class="toc-level-2" href="#6-镜像闭包与五阶梯">6. 镜像闭包与五阶梯</a><a class="toc-level-2" href="#6a-厂商物料闭包-2026-12-05-设计">6a. 厂商物料闭包（2026-12-05 设计）</a><a class="toc-level-2" href="#7-相关文档">7. 相关文档</a></aside><div class="reading-content"><blockquote>
+<p>阅读层级：能力与闭包参考，<strong>面向零基础读者</strong>——每个名词都给解释。
+本文回答四个问题：① 能力链是什么、属于谁；② 12 条能力各自是什么意思；
+③ 资格（NEEDS_CUSTOM_PLATFORM / CANDIDATE / UNVERIFIED）到底在说什么；
+④ 设备探针是什么。最后给出六条无板旅程、镜像闭包、五阶梯 Readiness 与厂商物料闭包。
+状态口径以 <code>products/rk3588-adapter/extension/knowledge/capabilities/*.json</code> 与
+<code>src/runtime/rk3588/**</code> 代码为准；硬件探针一律 <code>NOT_RUN (NO_BOARD)</code>。</p>
+</blockquote>
+<h2 id="1-能力链-是什么-属于谁">1. 能力链：是什么、属于谁</h2>
+<p><strong>能力链（Capability Chain）是一条"翻译规则"</strong>：把你想要的功能名翻译成"走哪个硬件控制器、
+需要哪些软件、要验证什么"。例如 <code>camera.capture</code>（摄像头采集）这条链说：
+走 <code>mipi-csi2-dphy0</code> 控制器（RK3588 芯片里的 MIPI CSI-2 接口），需要 <code>media-ctl</code>/<code>v4l2-ctl</code>
+工具（配置媒体管线）和摄像头驱动，事实（镜头型号、接线、IQ 参数）由板卡/项目提供。</p>
+<p><strong>归属</strong>：承载能力链的<strong>机制</strong>（如何注册、读取、校验、组合）属于 SDK 的 SoC Core——芯片无关；
+12 条链的<strong>内容</strong>属于 <strong>RK3588 Provider</strong>，是 Rockchip 芯片专属知识。换一款 SoC（例如换
+Efinix FPGA 或其它 Rockchip 型号）时机制不变、内容由对应 Provider 注册。Core 代码中不允许
+出现任何芯片厂商字样（<code>providerBoundary.test.js</code> 守护）。</p>
+<p>一条能力链的知识记录（JSON，位于 <code>knowledge/capabilities/*.json</code>）包含：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capability</code></td>
+<td>功能名（见 §2 表）</td>
+</tr>
+<tr>
+<td><code>controller</code></td>
+<td>RK3588 内承担该功能的硬件模块（如 <code>rknpu</code> = NPU、<code>vpu</code> = 视频编解码器、<code>mali-gpu</code> = GPU）</td>
+</tr>
+<tr>
+<td><code>attachment</code></td>
+<td><code>soc-internal</code>（芯片内部固定有）或项目外设（需接在板上的连接器，如摄像头模组）</td>
+</tr>
+<tr>
+<td><code>qualification</code></td>
+<td>资格分级（见 §3）</td>
+</tr>
+<tr>
+<td><code>socChain</code></td>
+<td>芯片侧依赖链（哪一级内核/驱动支持它、版本、许可）</td>
+</tr>
+<tr>
+<td><code>rootfs</code></td>
+<td>该能力需要装进板子文件系统（rootfs）的软件清单及来源</td>
+</tr>
+<tr>
+<td><code>probes</code></td>
+<td>验证命令（见 §4）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-能力链资格矩阵-12-条">2. 能力链资格矩阵（12 条）</h2>
+<p>功能名的白话解释与资格如下。"资格"回答的是：<strong>用标准材料能不能把它做出来</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>白话含义</th>
+<th>控制器</th>
+<th>资格</th>
+<th>设备探针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>camera.capture</code></td>
+<td>从摄像头模组采图</td>
+<td><code>mipi-csi2-dphy0</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>display.output</code></td>
+<td>图像输出到 HDMI 等显示口</td>
+<td><code>vop2-hdmi0</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>npu.inference</code></td>
+<td>在 NPU 上跑神经网络推理</td>
+<td><code>rknpu</code></td>
+<td>CANDIDATE</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>gpu.compute</code></td>
+<td>用 GPU 做通用计算（OpenCL/Vulkan）</td>
+<td><code>mali-gpu</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>gpu.render</code></td>
+<td>用 GPU 做图形渲染</td>
+<td><code>mali-gpu</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>video.decode</code></td>
+<td>硬件解码视频流</td>
+<td><code>vpu</code></td>
+<td>UNVERIFIED</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>video.encode</code></td>
+<td>硬件编码视频流</td>
+<td><code>vpu</code></td>
+<td>UNVERIFIED</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>audio.playback</code></td>
+<td>音频播放</td>
+<td><code>i2s</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>network.interface</code></td>
+<td>以太网口</td>
+<td><code>gmac</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>storage.boot</code></td>
+<td>eMMC 启动存储</td>
+<td><code>sdhci-emmc</code></td>
+<td>CANDIDATE</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>bus.usb</code></td>
+<td>USB 主机/设备口</td>
+<td><code>usbdrd_dwc3_0</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+<tr>
+<td><code>bus.pcie</code></td>
+<td>PCIe 扩展口</td>
+<td><code>pcie3x4</code></td>
+<td>NEEDS_CUSTOM_PLATFORM</td>
+<td>NOT_RUN (NO_BOARD)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-资格分级-三级各是什么意思">3. 资格分级：三级各是什么意思</h2>
+<table>
+<thead>
+<tr>
+<th>资格</th>
+<th>白话含义</th>
+<th>什么时候能升级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NEEDS_CUSTOM_PLATFORM</strong></td>
+<td>芯片支持该功能（硬件在 SoC 里），但<strong>做成它需要定制平台工作</strong>——板级布线/驱动/设备树/厂商物料（如 Mali GPU 的用户空间驱动、摄像头的 IQ 调校）必须由板卡或平台所有者提供，SDK 不猜。</td>
+<td>板卡所有者提供定制平台材料并通过验证后。</td>
+</tr>
+<tr>
+<td><strong>CANDIDATE</strong></td>
+<td>SDK 已按官方身份备齐了可执行材料（如 RKNN SDK v2.5.0 固定官方源、eMMC 启动链），<strong>候选成立</strong>，但尚未在真实板卡上验证。</td>
+<td>板上验证通过后升为已验证状态。</td>
+</tr>
+<tr>
+<td><strong>UNVERIFIED</strong></td>
+<td>只登记了身份（如 MPP 编解码库 v1.1.0 官方源），<strong>内核/BSP 绑定与设备行为尚未核实</strong>——SDK 不宣称它能工作。</td>
+<td>实测（编译进目标系统 + 板上探针）之后。</td>
+</tr>
+</tbody>
+</table>
+<p>注意方向：SDK 从不把"能编译"说成"能运行"，也不把"登记过"说成"验证过"。
+没有一条链会因为文档写了什么而变 READY。</p>
+<h2 id="4-设备探针-是什么">4. 设备探针：是什么</h2>
+<p><strong>设备探针（Device Probe）是在真实板卡上执行的一条验证命令</strong>，用来回答"这个能力在
+这块板、这次烧录里真的工作吗"。例如：</p>
+<ul>
+<li><code>camera.capture</code> 的媒体管线探针：在板上枚举媒体拓扑（media controller 拓扑查询），
+  确认摄像头 → ISP → 采集节点的链路存在。<strong>注意：探针从不假设设备节点号</strong>（不写死
+  <code>/dev/video0</code>，而是先枚举再定），因为节点号在每次开机可能不同。</li>
+<li><code>gpu.compute</code> 的 ELF 探针：读 <code>libmali.so</code> 文件头，确认是 AArch64 架构的合法库。</li>
+<li><code>npu.inference</code> 的运行时探针：查询 NPU 驱动报告的 runtime 版本。</li>
+</ul>
+<p>矩阵中"设备探针"列的 <code>NOT_RUN (NO_BOARD)</code> 意思是：<strong>这些命令需要插上真实板卡才执行</strong>；
+没有板卡时如实记录未运行，静态检查（如 DTS 能否编译）永远不能冒充探针结果。</p>
+<h2 id="5-六条无板旅程与软件闭包">5. 六条无板旅程与软件闭包</h2>
+<p>"无板旅程（no-board journey）"= 没有板卡也能完整走通的软件链路（OS 选择 → 源锁定 →
+平台差异 → 软件闭包 → 计划 → 配方 → 应用身份），全程零网络、双次运行摘要一致：</p>
+<table>
+<thead>
+<tr>
+<th>旅程</th>
+<th>演示什么</th>
+<th>装进板子的闭包（软件）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cpu-console</code></td>
+<td>纯 CPU 应用：<strong>零厂商物料获取</strong>（获取计划自身证明 <code>required=false</code>）</td>
+<td>无（空闭包）</td>
+</tr>
+<tr>
+<td><code>ubuntu-camera-npu</code></td>
+<td>摄像头视觉全链（Ubuntu 22.04）</td>
+<td>libdrm / librga / librknnrt / media-ctl / v4l2-ctl</td>
+</tr>
+<tr>
+<td><code>buildroot-production-vision</code></td>
+<td>生产视觉场景（Buildroot 基线）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>vpu-file-transcode</code></td>
+<td>视频转码</td>
+<td>librockchip-mpp / ffmpeg / gstreamer</td>
+</tr>
+<tr>
+<td><code>gpu-compute</code></td>
+<td>未资格化 GPU：类型化停止（<code>BOARD_BINDING_UNRESOLVED</code>），<strong>不获取任何物料</strong></td>
+<td>无（如实停止）</td>
+</tr>
+<tr>
+<td><code>isp-incomplete</code></td>
+<td>摄像头绑定未确认：类型化停止（<code>CAMERA_ENDPOINT_UNRESOLVED</code>），仅 ISP 用户态闭包含入</td>
+<td>media-ctl / v4l2-ctl</td>
+</tr>
+</tbody>
+</table>
+<p>三闭包（development / sysroot / targetRuntime，见<a href="SoC应用系统三循环方法.html">三循环方法 §0</a>）
+同源；编译器、sysroot、运行时与镜像必须来自同一次构建输出——"闭包"的全部意义就是杜绝
+"在我机器上能跑"。</p>
+<h2 id="6-镜像闭包与五阶梯">6. 镜像闭包与五阶梯</h2>
+<p><strong>镜像 7 件套</strong>（烧进板子的一套完整内容）：boot-chain（引导链）/ dts（设备树）/
+kernel-modules（内核模块）/ rootfs-runtime（根文件系统运行时）/ required-assets（必需资产）/
+app（你的应用）/ package-manifest（打包清单）。它们被 4 类 digest 绑成一个整体
+（OS 源锁、Platform Delta、环境、应用）——任何一件替换过，整体身份即变，旧证据作废。</p>
+<p><strong>五阶梯 Readiness</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>含义</th>
+<th>进入证据</th>
+<th>无板卡时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLAN</td>
+<td>计划就绪</td>
+<td>板卡/OS/外设绑定全部解析</td>
+<td>可达成</td>
+</tr>
+<tr>
+<td>BUILD</td>
+<td>构建就绪</td>
+<td>真实交叉编译通过、产物 digest 有效</td>
+<td>可达成</td>
+</tr>
+<tr>
+<td>IMAGE</td>
+<td>镜像就绪</td>
+<td>7 件套静态闭合 + 4 类绑定一致 + 恢复介质在</td>
+<td>可达成</td>
+</tr>
+<tr>
+<td>DEVICE</td>
+<td>设备就绪</td>
+<td>真板卡烧录 + 开机探针 + 身份一致</td>
+<td>恒 BLOCKED</td>
+</tr>
+<tr>
+<td>APPLICATION</td>
+<td>应用就绪</td>
+<td>应用在板上运行、功能探针通过</td>
+<td>恒 BLOCKED</td>
+</tr>
+</tbody>
+</table>
+<p><code>hardwareStatus</code> 与五阶梯并行独立记账：静态证据不推高硬件状态。</p>
+<h2 id="6a-厂商物料闭包-2026-12-05-设计">6a. 厂商物料闭包（2026-12-05 设计）</h2>
+<p>物料获取走 Manager 风格流程：需求预览（物料计划摘要，冻结需求集合的 sha256）
+→ 许可确认（单次令牌，绑定计划摘要与接受的许可集）→ 安装（Manager 拥有的
+本地缓存，取消后可恢复）→ 回执复验（逐文件 SHA-256）。场景回执记录
+<code>materialEnvironmentDigest</code>，把环境绑定到确切的回执集合；离线回放只复用已
+回执化的缓存，不依赖开发机 checkout 路径。</p>
+<ul>
+<li>源类别：<code>official-git</code>（RKNN v2.5.0、librga v1.10.0 固定 commit）/ <code>os-package</code>
+  （OS 源锁快照）/ <code>customer-material</code>（客户相机模组包）/ <code>platform-release</code> /
+  <code>vendor-release</code>。浮动分支与非官方镜像一律拒绝。</li>
+<li>许可与再分发：RKNN 许可需显式接受且禁止再分发（交付包不含任何厂商字节）；
+  librga 为 Apache-2.0。</li>
+<li>Workbench 物料就绪投影：每个阻塞物料显示一个可见状态与一个合法下一步，
+  展示物料 ID / 源类别 / owner / 许可 / 兼容性；回执证据以可折叠摘要呈现，
+  绝不显示本地缓存路径。</li>
+<li>硬件保持 <code>NOT_RUN (NO_BOARD)</code>：物料获取与环境组装不推高任何设备证据。</li>
+</ul>
+<h2 id="7-相关文档">7. 相关文档</h2>
+<ul>
+<li><a href="SoC应用系统三循环方法.html">SoC 应用系统三循环方法</a>（零基础名词表 + 三循环详解）</li>
+<li><a href="../adapters/RK3588-Adapter使用指南.html">RK3588 Adapter 使用指南</a></li>
+<li>RK3588 Adapter 设计文档（完整设计记录）</li>
+</ul><nav class="next-reading"><small>按当前任务顺序继续</small><a href="../adapters/RK3588-Adapter使用指南.html"><span>接下来读</span><b>RK3588 Adapter 使用指南</b><em>→</em></a></nav></div></div></main>
+<footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
+
+
+</body></html>

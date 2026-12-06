@@ -8,13 +8,14 @@
 .topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
 .topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
 .topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
 .pnav-item:hover{border-color:var(--accent-hover);color:#fff}
 .pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
 header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
 .group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
 .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
@@ -44,7 +45,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
 .entry>p{margin:0 0 4px}
 .entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
+.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
 .doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
 .doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
 .doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
@@ -81,8 +82,48 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
 .pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid{grid-template-columns:1fr}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{padding:10px 16px}.pnav{margin-left:0}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+.flow-track{display:flex;align-items:stretch;gap:0}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
+.flow-done{border-top:4px solid var(--accent)}
+.flow-planned{border-top:4px solid var(--muted)}
+.flow-head{display:flex;align-items:center;gap:8px}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-done .flow-num{background:var(--accent);color:#fff}
+.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-icon{color:var(--muted)}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
+.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
+.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
+.flow-arrow-plan{color:var(--muted)}
+.flow-arrow svg{width:16px;height:16px}
+.flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
+.flow-note span{display:inline-flex;align-items:center;gap:6px}
+.flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
+.flow-swatch-done{background:var(--accent)}
+.flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
+.flow-phase{margin:16px 0 4px}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-branch{display:flex;justify-content:center;margin-bottom:2px}
+.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
+.flow-branch-split .flow-arrow{width:auto;height:18px}
+.flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
+.flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
 .article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
 .doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
 .doc-meta a{color:var(--accent)}
@@ -96,7 +137,15 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .article a{color:var(--accent)}
 .article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
 .article pre.mermaid svg{max-width:100%;height:auto}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}}</style></head><body>
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
 <div class="topbar"><a class="brand" href="../customer-portal.html"><img src="../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item on" href="../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../tutorials.html">Tutorials</a><a class="pnav-item" href="../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../skills.html">Skills</a><a class="pnav-item" href="../video-sim.html">Video Sim</a><a class="pnav-item" href="../boards.html">Boards and Materials</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../customer-portal.html">← Back to EvoVerse SDK</a>
@@ -104,139 +153,71 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>START-HERE.md</code>
 <a href="../../START-HERE.md">Markdown source</a></p>
 <h1>Start Here</h1></header>
-<main class="article"><h1 id="evoverse-sdk-start-here">EvoVerse SDK: Start Here</h1>
-<blockquote>
-<p>EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p>Applicable version: v1.0.1　Default host: Trae</p>
+<main class="article"><p class="reading-summary">A single linear onboarding path (29 steps): from installation to vibe coding + a passing build.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#choose-what-you-want-to-do">Choose what you want to do</a><a class="toc-level-2" href="#first-use-in-four-steps">First use in four steps</a><a class="toc-level-2" href="#understand-the-main-parts">Understand the main parts</a><a class="toc-level-2" href="#know-when-the-work-is-complete">Know when the work is complete</a><a class="toc-level-2" href="#where-to-go-when-something-fails">Where to go when something fails</a></aside><div class="reading-content"><blockquote>
+<p>EvoVerse SDK v1.0.1 · Default host: Trae</p>
 </blockquote>
-<p>Do not read the full documentation from cover to cover. Open the offline portal <a href="../../site-en/customer-portal.html"><code>site/customer-portal.html</code></a> and follow the single linear path <strong>"Get Started · From installation to vibe coding · a passing build"</strong> end to end. It walks you from installing the IDE all the way to your first vibe coding session plus a passing build.</p>
-<h2 id="you-only-need-three-decisions">You only need three decisions</h2>
-<p>The whole journey asks you to decide at exactly three points; the control plane carries everything else forward and shows progress:</p>
-<ol>
-<li><strong>Confirm the plan and executable specification</strong> — simulation profile, IP implementation, module decomposition or chip allocation; every decision that needs your sign-off is gathered into one confirmation.</li>
-<li><strong>Confirm high-cost work or device writes when they are actually needed</strong> — programming, deployment, and expensive builds are authorized once or per scope; read-only checks and low-cost builds do not interrupt you.</li>
-<li><strong>Review the evidence boundary and accept</strong> — at technical completion, review the evidence summary and the not-run levels, then give the acceptance receipt; technical completion is not acceptance.</li>
-</ol>
-<p>The five background stages (Intent, Plan &amp; Approve, Generate &amp; Converge, Integrate &amp; Realize, Accept) explain how the system advances, but you never have to memorize internal actions. <code>project.status → project.next → project.execute</code>, candidates, receipts, and composition scopes stay in advanced reference and troubleshooting.</p>
-<h2 id="three-design-paths">Three design paths</h2>
+<p>Tell the Agent what should run on which board. EvoVerse combines the board material with the matching toolchain and helps create the project, generate code, compile, debug and prepare deployment.</p>
+<h2 id="choose-what-you-want-to-do">Choose what you want to do</h2>
 <table>
 <thead>
 <tr>
-<th>Intent shape</th>
-<th>Default path</th>
-<th>Tutorial</th>
+<th>Goal</th>
+<th>Recommended entry</th>
+<th>What you get</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Simple single chip</td>
-<td><strong>atomic by default</strong>: do not decompose for formal completeness; generate continuously after one plan/spec confirmation</td>
+<td>Understand EvoVerse</td>
+<td><a href="sdk/sdk-overview.html">SDK overview</a></td>
+<td>Product structure, common scenarios and the overall development path</td>
+</tr>
+<tr>
+<td>Complete an FPGA project</td>
+<td><a href="learn/ws-e1-sd-ddr-csi2/README.html">WS-E1 SD → DDR → CSI-2 tutorial</a></td>
+<td>A generated, compiled and verified FPGA video pipeline project</td>
+</tr>
+<tr>
+<td>Complete an RK3588 project</td>
 <td><a href="learn/ws-e2-rk3588-minimal/README.html">WS-E2 RK3588 minimal system</a></td>
+<td>A buildable minimal-system project and its development environment</td>
 </tr>
 <tr>
-<td>Complex but modular single chip</td>
-<td>Decompose into sub-intents, generate and simulate each, then perform on-chip composition</td>
-<td><a href="learn/ws-e1-sd-ddr-csi2/README.html">WS-E1 SD → DDR → CSI-2</a></td>
+<td>Build an FPGA + RK3588 system</td>
+<td><a href="learn/ws-e2-fpga-rk3588-system/README.html">WS-E2 combined-system tutorial</a></td>
+<td>A complete system project with clear FPGA and SoC responsibilities</td>
 </tr>
 <tr>
-<td>FPGA + RK3588 system intent</td>
-<td>Allocate functions to chips first, implement in parallel after your confirmation, then perform CHIP/SYSTEM composition</td>
-<td>FPGA + RK3588 system tutorial</td>
+<td>Install and configure tools</td>
+<td><a href="installation/trae-install-guide.html">Trae installation guide</a></td>
+<td>A local environment that can invoke EvoVerse</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Specification gate</strong>: before any generation, an executable specification must be formed and frozen; the specification is the upgrade gate, and resource selection prefers authoritative, version-pinned material returned by Catalog / Adapter. A specification change invalidates only the affected evidence, so you never start over.</p>
-<h2 id="ownership-boundaries">Ownership boundaries</h2>
-<table>
-<thead>
-<tr>
-<th>Role</th>
-<th>Responsibility</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Catalog</strong></td>
-<td>Provides board facts, reference designs, and IP materials only; materials are read-only and never write the specification for your new project</td>
-</tr>
-<tr>
-<td><strong>Core</strong></td>
-<td>Generates the functional code inside the control plane, the specification, and the evidence chain; orchestrates Intents and composition</td>
-</tr>
-<tr>
-<td><strong>Adapter</strong></td>
-<td>Provides vendor knowledge, vendor project projection, and native build / package / program / deploy / test</td>
-</tr>
-</tbody>
-</table>
-<h2 id="terminal-states-cannot-impersonate-one-another">Terminal states cannot impersonate one another</h2>
-<table>
-<thead>
-<tr>
-<th>Terminal state</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>BUILT</code></td>
-<td>A native or controlled build produced valid artifacts</td>
-</tr>
-<tr>
-<td><code>PACKAGED</code></td>
-<td>Artifacts are packaged in the target format</td>
-</tr>
-<tr>
-<td><code>PROGRAMMED</code></td>
-<td>Written to the target device</td>
-</tr>
-<tr>
-<td><code>HARDWARE_VERIFIED</code></td>
-<td>The agreed behavior was observed on real hardware</td>
-</tr>
-<tr>
-<td><code>SYSTEM_VERIFIED</code></td>
-<td>Multi-chip/multi-component system-level evidence is complete</td>
-</tr>
-<tr>
-<td><code>READY_FOR_ACCEPTANCE</code></td>
-<td>Technically complete, waiting for your acceptance receipt</td>
-</tr>
-<tr>
-<td><code>ACCEPTED</code></td>
-<td>You have given the acceptance receipt</td>
-</tr>
-<tr>
-<td><code>NOT_RUN</code></td>
-<td>Not actually executed; the honest state</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Generation ≠ build ≠ package ≠ programming ≠ hardware verification</strong>: passing one layer never promotes you to the next. Without real hardware, hardware and system-level evidence stay <code>NOT_RUN</code>, and the docs never report simulation or build success as a hardware PASS.</p>
-<h2 id="recommended-path">Recommended path</h2>
+<h2 id="first-use-in-four-steps">First use in four steps</h2>
 <ol>
-<li><strong>Installation and configuration</strong> — <a href="installation/trae-install-guide.html">Trae installation guide</a> / <a href="installation/deployment-guide.html">Customer installation and deployment</a> / <a href="sdk/sdk-overview.html">Detailed SDK guide</a></li>
-<li><strong>Health check and Catalog</strong> — <a href="adapters/efinity-adapter-guide.html">Efinity Adapter Guide</a> / <a href="adapters/rk3588-adapter-guide.html">RK3588 Adapter Guide</a></li>
-<li><strong>Choose one path and complete its tutorial</strong> — atomic, complex single FPGA, or FPGA + RK3588 system from the table above</li>
-<li><strong>The controlled vibe coding flow</strong> — <a href="sdk/rtl-baseline-bootstrap.html">Working-tree assets and the RTL baseline</a> / <a href="efinity/vibe-coding-harness.html">Vibe Coding Harness</a> / <a href="skills/design-spec-skill.html">Design Spec Skill</a> / <a href="skills/rtl-skill.html">RTL Skill</a> / <a href="guides/spec-driven-simulation.html">Spec-driven layered simulation</a> / <a href="design-assurance/README.html">Design Assurance</a></li>
-<li><strong>Build / program / debug</strong> — <a href="skills/efinity-project-skill.html">Configure an Efinity project in natural language</a> / <a href="efinity/toolchain-reference.html">Efinity toolchain reference</a> / <a href="efinity/common-build-errors.html">Build error troubleshooting</a> / <a href="efinity/timing-analysis-guide.html">Timing guide</a> / <a href="efinity/optimization-guide.html">Design optimization</a> / <a href="efinity/programming-and-flash.html">Programming and flashing</a> / <a href="efinity/on-chip-debug-guide.html">On-chip debug</a></li>
+<li><strong>Install the extensions</strong> in Trae or VS Code and complete first-time setup.</li>
+<li><strong>Choose the board</strong>, such as WS-E1, WS-E2 or another board in Catalog.</li>
+<li><strong>Describe the goal</strong>. In Trae, type <code>@evoverse</code> and state the input, processing and expected output in natural language.</li>
+<li><strong>Follow the result</strong>. The Agent presents decisions that need confirmation and leads into generation, compilation, debug or deployment.</li>
 </ol>
-<p>Advanced Efinity, timing, CDC, DesignAPI, register, and IP references stay in the portal's "on-demand reference" area. They are not prerequisite onboarding reading.</p>
-<h2 id="start-vibe-coding-in-each-host">Start vibe coding in each host</h2>
-<p>After completing stages 1–4, start according to the host: <strong>Trae:</strong> type <code>@evoverse</code> in Chat and describe the goal. <strong>VS Code:</strong> describe the goal directly in native Chat Agent mode, without <code>@evoverse</code>; the Agent offers free/reliable and reads the control plane through EvoVerse MCP. In VS Code, <code>@evoverse</code> remains only a compatibility navigation entry that opens Project Control and does not continue the native Agent conversation. Neither entry may create an Intent or choose a flow on the user's behalf. Two must-reads:</p>
+<h2 id="understand-the-main-parts">Understand the main parts</h2>
 <ul>
-<li><a href="efinity/vibe-coding-harness.html">Efinity Vibe Coding Harness</a> — the L1–L4 risk levels, protected assets, evidence receipts, and the difference between blocked and passed</li>
-<li><a href="sdk/rtl-baseline-bootstrap.html">Working-tree assets and the RTL baseline</a> — the Agent observes the working tree with <code>asset.observe</code> and brings free-form code under management as a candidate via <code>asset.adopt</code>; catalog materials remain a read-only baseline, and no bootstrap script needs to be run</li>
+<li><strong>Core</strong> is the common EvoVerse entry that understands the goal and organizes the task.</li>
+<li><strong>Adapter</strong> connects a platform: Efinity Adapter handles the FPGA toolchain, while RK3588 Adapter handles the SoC environment and project execution.</li>
+<li><strong>Catalog</strong> holds organized board facts and reference material so each project does not have to rediscover interfaces and pins.</li>
+<li><strong>Platform</strong> holds reusable system software, base firmware and components for SoC development.</li>
+<li><strong>Workbench</strong> is the editor view for environments, projects, builds, debug and results.</li>
 </ul>
-<h2 id="success-criteria">Success criteria</h2>
-<p>After completing the path, you should be able to point to: where the current intent and project live, which board it targets, whether the specification is frozen, whether simulation or the build succeeded, where the reports are, what the current evidence terminal state is, and which troubleshooting document to consult when something fails.</p>
-<h2 id="troubleshooting">Troubleshooting</h2>
+<h2 id="know-when-the-work-is-complete">Know when the work is complete</h2>
+<p>A deliverable is more than generated files. You should be able to identify the project, target board, build method, output artifacts and whether the result has run on real hardware. Each tutorial gives concrete completion checks.</p>
+<h2 id="where-to-go-when-something-fails">Where to go when something fails</h2>
 <ul>
-<li>Installation or first-time setup fails: see the <a href="installation/trae-install-guide.html">Trae install guide</a>.</li>
-<li>An Efinity build fails: see <a href="efinity/common-build-errors.html">Common build errors</a>.</li>
-<li>Not sure where a feature lives: search the offline portal by task name instead of walking the directory tree and guessing.</li>
-<li>A specification change or evidence invalidation: return to the failure-recovery and specification-upgrade section of the matching tutorial and rerun only the affected nodes.</li>
-</ul></main>
+<li>Installation: <a href="installation/trae-install-guide.html">Trae installation guide</a> or <a href="installation/deployment-guide.html">deployment guide</a>.</li>
+<li>FPGA build: <a href="efinity/common-build-errors.html">common Efinity build errors</a>.</li>
+<li>RK3588 environment or build: <a href="rk3588/development-flow.html">RK3588 development flow</a>.</li>
+<li>Exact commands and parameters: use the CLI, MCP or Efinity reference sections in the portal.</li>
+</ul><nav class="next-reading"><small>Continue along this task path</small><a href="README.html"><span>Read next</span><b>Customer Documentation Guide</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 
