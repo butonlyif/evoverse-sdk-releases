@@ -1,2 +1,2 @@
-2492ed2a10e887ec416decf35e80d3f17092ce5c81f0461dde7064381913af37  EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz
-ae592ee84764e0b518e823e5bb100ab0ec27e5360cf9d034eb108809cc88ca30  EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz
+2ceddc4b95ced8126c08ce9506f340a91cb3e93fe2be83358e2cdae3705612a4  EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz
+2708ba99d582c0e12eaa6cb303f63ef59fc54ae43fbaea5bf3103f6e0ef81679  EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz
