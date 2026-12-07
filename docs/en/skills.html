@@ -533,15 +533,40 @@ never invent hashes for bytes that were not downloaded and inspected.</p>
 <li><code>BUILD_READY</code> is reported only by the Adapter after its own binding
   and preflight pass; generated material never claims it.</li>
 </ul>
+<h3 id="3a-container-execution-prerequisites-docker">3a. Container execution prerequisites (Docker)</h3>
+<p>Dev-side BSP assembly and every profile <code>docker</code> stage need a reachable
+Docker daemon. Verify it BEFORE any build step:</p>
+<pre><code class="language-powershell">docker version          # must print BOTH Client and Server sections
+wsl docker version      # the WSL-side fallback channel
+</code></pre>
+<ul>
+<li>If <code>docker version</code> hangs or errors, Docker Desktop is not running yet.
+  Start it and wait for the Server section — do not fire build stages
+  against a half-started daemon.</li>
+<li><strong>Windows startup pitfall (2026-12-06 wec-23588, cost: hours):</strong> a session
+  command wrapper cleans up the child processes it spawned, so starting
+  Docker Desktop with <code>Start-Process</code> from a command dies with the command —
+  no error, no WER log, the process just evaporates. Launch it detached
+  instead (e.g. WMI <code>Win32_Process.Create</code>, parented by WmiPrvSE), or start
+  it manually outside the agent session and re-verify with <code>docker version</code>.
+  Heavy docker steps may also run inside WSL directly (<code>wsl docker …</code>); the
+  Adapter's build channel probe (<code>EVOVERSE_RK3588_BUILD_CHANNEL=auto</code>) makes
+  the same host-vs-WSL decision and reports <code>BUILD_EXECUTION_CHANNEL_UNAVAILABLE</code>
+  with the same guidance when neither channel is reachable.</li>
+<li>The Skill never pulls toolchain or container images itself (§3b); this
+  section is about verifying the daemon the sanctioned channels use.</li>
+</ul>
 <h3 id="3b-assemble-the-bsp-development-material-custom-boards-dev-side">3b. Assemble the BSP development material (custom boards, dev-side)</h3>
 <p>When the selected BSP source is the SoC vendor's public repositories and no
 board-vendor BSP exists, drive a dev-side assembly on a Linux host (WSL is
 acceptable; a Windows PATH with spaces breaks buildroot — pin a clean PATH).
 This produces BSP identity + compile-level evidence; it never claims flash,
 boot, or hardware results, and never performs Adapter-owned installation.
-Reference execution of record: ws-e2 2026-11-11 (superproject root pinned in
+Historical execution of record: ws-e2 2026-11-11 (superproject root pinned in
 <code>boards/ws-e2/carriers/rk3588j-evm/bsp/manifest.json</code>; build contracts in
-SDK docs <code>RK3588-vendor构建契约-u-boot与kernel.md</code>).</p>
+SDK docs <code>RK3588-vendor构建契约-u-boot与kernel.md</code>). That record is evidence
+of a past run only — the generation standard is the contract set in
+"Publication boundary" below, never a legacy board's artifacts.</p>
 <ol>
 <li><strong>Clone pinned sources</strong> (<code>--depth 1</code>, observed commits recorded in
    <code>sources.yaml</code>): vendor kernel branch, vendor u-boot (note: the default
@@ -857,10 +882,103 @@ that gate is what propagates the errata instead of letting stale facts ship.</p>
 </ul>
 <p>Native compile, programming, RK boot, and hardware validation are separate
 evidence boundaries. Report only boundaries actually exercised.</p>
+<h2 id="publication-boundary-rk3588-one-run-both-handoffs">Publication boundary (RK3588): one run, both handoffs</h2>
+<p>The ownership boundary is the ADR
+<code>docs/architecture/adr/rk3588-v2-product-boundaries.md</code> (Catalog = the only
+board inventory; <code>evoverse-rockchip-platform</code> = BSP execution, firmware,
+Target Pack, qualification; the Adapter = environment binding, build, flash).
+No legacy board (ws-e2 is an old generation, not the standard) defines the
+material shape — the contracts below do.</p>
+<p><strong>One-run completeness gate.</strong> A generation run is complete only when, for
+EVERY <code>type: soc</code> target, BOTH sides exist and validate in the same run:</p>
+<ol>
+<li>Catalog side — <code>catalog/boards/&lt;board-id&gt;/</code> passes <code>material-generate</code>
+   (§6), including <code>platforms/&lt;target-id&gt;/</code> (<code>platform.yaml</code>, <code>&lt;board-id&gt;.dts</code>,
+   <code>profile.template.json</code>).</li>
+<li>Platform side — the two handoffs are generated and pass their gates:</li>
+<li><code>platforms/&lt;target-id&gt;/platform-build-request.yaml</code> (§7 <code>soc-request</code>,
+     frozen <code>platform-build-request-v1</code> schema — the Platform repo pins its
+     digest, so never edit that schema file);</li>
+<li><code>&lt;material-root&gt;/platform-material.json</code> (§6 <code>platform-material</code>).
+   Stopping after the catalog side is an <code>INCOMPLETE</code> run, not a finish.</li>
+</ol>
+<p><strong>The app-less materialization entry (P-4).</strong> <code>platform-material.json</code>
+references BSP tree facts (<code>bsp/manifest.json</code>, <code>overlays/parameter.txt</code>)
+that only the Adapter's firmware bootstrap materializes. When the workspace
+has no application yet, bootstrap accepts an app-less mode that skips the
+application ELF gate and binds no rootfs payload:</p>
+<pre><code class="language-powershell">evoverse rk3588 firmware-bootstrap --materialize-only
+</code></pre>
+<p>It materializes the BSP work tree + parameter + board DTS + executable
+profile and records rootfs/package as honestly NOT_RUN in the receipt. The
+platform handoffs can then be generated and validated; the application and
+the four-stage build follow later through the normal app flow.</p>
+<p><strong>The platform firmware flash path (P-7).</strong> When a Platform Release firmware
+image is staged (<code>platform.prepare</code> role <code>firmware</code>), the image's cache path
+is projected by <code>platform.status</code> (<code>firmwareStagedPath</code>). The bootstrap
+accepts it as the deploy script's digest-gated flash target:</p>
+<pre><code class="language-powershell">evoverse rk3588 firmware-bootstrap --platform-firmware &lt;staged-update.img&gt; [--platform-firmware-sha256 &lt;64-hex&gt;]
+</code></pre>
+<p>The deploy script re-verifies sha256 before <code>upgrade_tool uf</code>. Flashing the
+platform image is a separate evidence path: it never substitutes
+IMAGE_READY/BOOT_READY evidence of the self-built image build, and the
+receipt records the image source honestly.</p>
+<p><strong><code>platform-material.json</code> published contract</strong> (closed key sets, mirrored by
+<code>contracts/catalog-platform-material-v1.schema.json</code> and the loader
+<code>pipelines/intake/catalog_material.py</code> in evoverse-rockchip-platform):
+<code>target</code> = exactly <code>boardId</code> + <code>carrierId</code> + <code>moduleId</code> + <code>revision</code>;
+<code>inputs</code> = <code>bspManifest</code> + <code>layout</code> (optional <code>interfaceCoverage</code>);
+<code>build</code> = the ten path/identifier fields plus <code>flashPackage</code> (<code>rkaf</code> format,
+model/manufacturer, entries with <code>role</code> loader/parameter or <code>partition</code>).
+Pre-flight it with the delivered SDK CLI (available on every customer
+machine; no Platform checkout needed) before declaring the run done —
+the authoritative runtime gate remains the Platform intake loader:</p>
+<pre><code class="language-powershell">evoverse platform-precheck `
+  --material &lt;material-root&gt;\platform-material.json `
+  --module-id &lt;module-id&gt; --board-id &lt;board-id&gt; `
+  --carrier-id &lt;carrier-id&gt; --revision &lt;revision&gt; --json
+</code></pre>
+<p>A dev-side equivalent lives in the Platform checkout
+(<code>python scripts/validate_catalog_material.py …</code>) and re-uses the real
+intake loader; the delivered <code>platform-precheck</code> is its contract mirror.</p>
+<p>Import paths after the run (publication is user-driven, never automatic):</p>
+<ul>
+<li><strong>evoverse-catalog</strong>: copy <code>catalog/boards/&lt;board-id&gt;/</code> into <code>boards/</code>,
+  register the item in <code>catalog.yaml</code> (<code>items.boards</code>, with
+  id/path/version/provenance/license/status), keep at least one top-level
+  <code>.md</code> manifest (<code>ITEM_MANIFEST_MISSING</code> otherwise), then the standard
+  release chain: <code>scripts/refresh_digest.py</code> → push → signed tag
+  <code>catalog-v&lt;version&gt;</code> → <code>scripts/publish_catalog.py</code>. The catalog validator
+  re-checks <code>platform-material.json</code> against the same closed contract.</li>
+<li><strong>evoverse-rockchip-platform</strong>: the BSP source lock under
+  <code>bsp/&lt;board-id&gt;/bsp-source-lock.json</code> plus the build request flow through
+  <code>pipelines/intake/</code> (<code>validate_request</code> → <code>catalog_material</code> →
+  <code>capability_profiles</code> → <code>resolve_source_lock</code>) and the qualification gates
+  of <code>scripts/promote_release.py</code>. The Skill produces inputs only; intake,
+  Source Lock, Firmware, Target Pack and promotion are Platform-side.</li>
+</ul>
+<p><strong>Adapter consumption (what the SDK actually reads):</strong> the Adapter binds a
+workspace through <code>platforms/&lt;target-id&gt;/profile.template.json</code>
+(<code>PROFILE_READY</code> + <code>bspBinding: required</code>) and renders the executable
+<code>evoverse-rk3588-profile.json</code> itself into <code>platform/&lt;target-id&gt;/</code> — the
+Skill never writes an executable profile. The signed platform descriptor
+(<code>platform-development.json</code>) is produced by the Platform Release, published
+through the catalog, and consumed by the SDK's catalog platform loader — the
+Skill generates neither. Supported-board discovery on the Adapter is
+data-driven from the deployed catalog's per-board environment declarations
+(<code>catalog/boards/&lt;boardId&gt;/carriers/&lt;carrierId&gt;/platforms/environment/</code>), so a
+new board is a data increment, never an adapter code change.</p>
 <h2 id="completion-gate">Completion gate</h2>
 <p>Do not call material ready unless schemas/paths, major-component evidence,
 exact-device pinouts, any declared package audit, composition, cross-chip links, Stage0 roles, and the
 single generated <code>docs/generated/board-manual.md</code> (whole-board architecture diagram included) all pass.
+For every <code>type: soc</code> target the platform-side handoffs must also exist and
+validate (see "Publication boundary"): <code>platform-build-request.yaml</code> plus a
+<code>platform-material.json</code> that passes <code>evoverse platform-precheck</code> — a run
+that stops at catalog-only material is <code>INCOMPLETE</code>, never done. After the
+board enters a catalog release and the customer syncs, the visibility gate is
+<code>evoverse catalog status --require-board &lt;board-id&gt;</code> (exit 1 with
+<code>CATALOG_BOARD_MISSING</code> until the synced copy carries the board).
 Verify <code>docs/datasheet.md</code>, <code>demos/</code>, <code>ips/</code>, and
 non-Stage0 jackets are byte-for-byte untouched, and report build/program/boot/
 hardware evidence separately.</p></div></section><section class="entry" id="skill-evoverse-design-spec" data-search="evoverse-design-spec Use when a customer asks to turn an FPGA or FPGA+software intent into a professional, directly implementable design specification and a phased implementation plan, grounded in runtime-discovered projects, boards, IP, reference designs, or Efinity evidence."><h3><code>evoverse-design-spec</code></h3><p>Use when a customer asks to turn an FPGA or FPGA+software intent into a professional, directly implementable design specification and a phased implementation plan, grounded in runtime-discovered projects, boards, IP, reference designs, or Efinity evidence.</p><div class="doc-body"><p>Create a reviewable design package from intent and existing evidence. Boards, demo projects, IP, and the Efinity installation are discovered at runtime, but material sources must follow the trusted material source hierarchy (see Boundaries, item 2): the single installed Catalog location is whatever <code>location</code> MCP <code>catalog_status</code> reports (<code>&lt;EVOVERSE_HOME&gt;/catalog</code>, default <code>~/evoverse-sdk/catalog</code>), or read the workspace pointer <code>&lt;workspace&gt;/.evoverse/catalog.json</code> in one step and use its <code>catalogRoot</code> (the SDK writes it automatically on activation and after every sync). Never locate materials by searching the whole disk, and never reference copies living in development trees or arbitrary directories.</p>
