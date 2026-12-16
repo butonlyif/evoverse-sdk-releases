@@ -55,6 +55,12 @@ EvoVerse SDK 是面向 Efinix FPGA（Efinity 工具链）与 RK3588 嵌入式平
 | `Skills/` | 6 个 Agent Skills（RTL / Efinity / RK3588 / Design Spec / Board Create / Project Review） |
 | `scripts/` | 部署脚本（`deploy.ps1` / `deploy.sh`）与工具脚本 |
 
+## 社区
+
+- 官方社区论坛：[GitHub Discussions](https://github.com/butonlyif/evoverse-sdk-releases/discussions) — Announcements · Getting Started · Q&A · FPGA Engineering · SoC & AI Engineering · Hardware & Catalog · Project Showcase · Engineering Retrospectives · Ideas & Development
+- 提问与 Bug 报告发到 Q&A 或对应工程分类（Bug 标题以 `[Bug]` 开头）；参与前请阅读 [行为准则](CODE_OF_CONDUCT.md) 与 [贡献指南](CONTRIBUTING.md)
+- 安全漏洞请勿公开张贴，按 [SECURITY.md](SECURITY.md) 走私密报告渠道
+
 ## 说明
 
 - catalog 板卡物料与 IP 库不随包发布，安装扩展后通过 `EvoVerse: Sync Catalog` 命令获取

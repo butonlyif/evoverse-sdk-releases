@@ -55,6 +55,12 @@ Browse online before downloading (same content as inside the packages):
 | `Skills/` | 6 Agent Skills (RTL / Efinity / RK3588 / Design Spec / Board Create / Project Review) |
 | `scripts/` | Deploy scripts (`deploy.ps1` / `deploy.sh`) and tooling scripts |
 
+## Community
+
+- Official forum: [GitHub Discussions](https://github.com/butonlyif/evoverse-sdk-releases/discussions) — Announcements · Getting Started · Q&A · FPGA Engineering · SoC & AI Engineering · Hardware & Catalog · Project Showcase · Engineering Retrospectives · Ideas & Development
+- Ask questions and report bugs in Q&A or the matching engineering category (prefix bug titles with `[Bug]`); before participating, read the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Contributing Guide](CONTRIBUTING.md)
+- Do not post security vulnerabilities publicly — report privately per [SECURITY.md](SECURITY.md)
+
 ## Notes
 
 - Board catalog material and IP libraries are not shipped in the package; fetch them after installation via the `EvoVerse: Sync Catalog` command
