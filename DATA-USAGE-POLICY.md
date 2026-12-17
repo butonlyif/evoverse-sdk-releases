@@ -41,9 +41,9 @@ Evoverse 维护方承诺：
 - 保留相对目录结构，但清除绝对路径和用户名信息。
 - manifest 只包含包 ID、时间、SDK 版本、Adapter / 工具版本、板卡 ID、项目类型、文件清单、SHA-256 和身份显示模式；不写入本地绝对路径、账号名或访问凭证。
 
-上传代理在服务端再次校验：文件大小、ZIP 路径安全（拒绝路径穿越、符号链接）、压缩炸弹风险、文件类型、SHA-256 和上传速率。单包大小上限 25 MB，为可配置值。
+上传代理在服务端再次校验：文件大小、ZIP 路径安全（拒绝路径穿越、符号链接）、压缩炸弹风险、文件类型、SHA-256 和上传速率。单包大小上限与客户端一致（100 MiB）。
 
-具体参数：密钥扫描采用 GitHub secret scanning 规则加上常见的 API Key / Token / 私钥模式，规则清单随上传代理实现一同公布；单包大小上限 25 MB；文件类型采用黑名单，拦截可执行文件（exe、dll、sh、bat、ps1、jar），允许文档、图片、日志和源码文本文件。
+具体参数：密钥扫描采用 GitHub secret scanning 规则加上常见的 API Key / Token / 私钥模式，规则清单随上传代理实现一同公布；单包大小上限 100 MiB（104,857,600 字节），单个文件上限 10 MiB（超出单文件上限的文件被排除并列出原因，超出整包上限则拒绝打包）；文件类型采用黑名单，拦截可执行文件与二进制库（exe、dll、so、dylib、lnk），脚本（sh、bat、cmd、ps1）按文本处理、经密钥 / 个人信息扫描后允许，允许文档、图片、日志和源码文本文件。
 
 ### 5. 更正与删除
 
@@ -108,9 +108,9 @@ Before packaging, the SDK runs the following checks on the client and shows the 
 - The relative directory structure is preserved, but absolute paths and user names are stripped.
 - The manifest contains only the package id, time, SDK version, Adapter / tool versions, board id, project type, file list, SHA-256 and identity display mode; local absolute paths, account names and access credentials are never written.
 
-The upload proxy validates again on the server: file size, ZIP path safety (path traversal and symbolic links are rejected), compression-bomb risk, file types, SHA-256 and upload rate. The per-package size limit is 25 MB as a configurable value.
+The upload proxy validates again on the server: file size, ZIP path safety (path traversal and symbolic links are rejected), compression-bomb risk, file types, SHA-256 and upload rate. The per-package size limit matches the client (100 MiB).
 
-Parameters: secret scanning follows the GitHub secret scanning rules plus common API key / token / private-key patterns, and the rule list is published together with the upload proxy implementation; the per-package size limit is 25 MB; file types use a denylist that blocks executables (exe, dll, sh, bat, ps1, jar) and allows documents, images, logs and source text files.
+Parameters: secret scanning follows the GitHub secret scanning rules plus common API key / token / private-key patterns, and the rule list is published together with the upload proxy implementation; the per-package size limit is 100 MiB (104,857,600 bytes) and the per-file limit is 10 MiB (files above the per-file limit are excluded with the reason shown; a package above the limit is rejected); file types use a denylist that blocks executables and binary libraries (exe, dll, so, dylib, lnk), treats scripts (sh, bat, cmd, ps1) as text and allows them after the secret / personal-information scan, and allows documents, images, logs and source text files.
 
 ### 5. Correction and removal
 

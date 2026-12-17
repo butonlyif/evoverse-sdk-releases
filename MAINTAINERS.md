@@ -61,6 +61,17 @@
 
 申诉：在被处理决定后的 30 天内联系 `15083908+butonlyif@users.noreply.github.com`，由未参与原决定的维护者复核。
 
+### 6. 操作步骤：删除工程复盘资料
+
+适用于 `DATA-USAGE-POLICY.md` 第 5 节的删除请求。手动在网页上传的资料按请求人提供的链接定位，其余步骤相同。
+
+1. 确认请求：在请求 Issue 中确认请求人与处理依据。以 GitHub 身份发布的 Discussion，作者本人提出即处理；他人提出的删除请求（版权、隐私、法律）按第 5 节升级路径由维护者或仓库所有者决定。
+2. 定位资料：Discussion 标题为 `Engineering retrospective package <包 ID>`，正文含 SHA-256 与下载链接；对应附件是月度预发布 Release（标签 `retro-YYYY-MM`）中名为 `<包 ID>.zip` 的附件。包 ID 形如 `retro-YYYYMMDD-<12 位哈希>`。
+3. 删除：在该 Release 页面删除附件；删除 Discussion（更正请求则编辑正文并注明更正）。删除前核对 Discussion 与附件属于同一包 ID；若其他讨论或页面引用了该链接，一并移除引用。
+4. 留记录：在请求 Issue 中评论处理时间、已删除的附件与 Discussion 链接、操作人，然后关闭 Issue。该评论即政策所述处理记录，随 Issue 历史保留 1 年。
+5. 回复请求人：说明已删除，并提醒第三方已下载的副本无法收回。
+6. 上传代理尚未部署；部署后在此补充临时文件与审计记录的处理步骤。
+
 ## English
 
 ### 1. Roles
@@ -119,3 +130,14 @@ The community is maintained by volunteers; the following are targets, not guaran
 4. GitHub platform-level issues use GitHub's own reporting channels.
 
 Appeals: within 30 days after a decision, contact `15083908+butonlyif@users.noreply.github.com`; a maintainer who was not involved in the original decision reviews the case.
+
+### 6. Procedure: removing engineering retrospective materials
+
+Applies to removal requests under section 5 of `DATA-USAGE-POLICY.md`. For materials uploaded manually on the website, locate them by the link provided by the requester; the remaining steps are the same.
+
+1. Acknowledge the request: confirm the requester and the basis for processing in the request Issue. For a Discussion published under a GitHub identity, a request from its author is processed; removal requests from others (copyright, privacy, legal) are decided by the maintainer or the repository owner through the section 5 escalation path.
+2. Locate the materials: the Discussion title is `Engineering retrospective package <package id>` and its body contains the SHA-256 and the download link; the corresponding asset is `<package id>.zip` in the monthly pre-release Release (tag `retro-YYYY-MM`). A package id looks like `retro-YYYYMMDD-<12-hex hash>`.
+3. Remove: delete the asset on that Release page; delete the Discussion (for a correction request, edit the body and note the correction). Before deleting, confirm the Discussion and the asset belong to the same package id; if other discussions or pages link to it, remove those references as well.
+4. Keep a record: comment on the request Issue with the processing time, the deleted asset and Discussion links and the operator, then close the Issue. That comment is the processing record required by the policy and is kept for 1 year with the Issue history.
+5. Reply to the requester: confirm the removal and remind them that copies already downloaded by third parties cannot be recalled.
+6. The upload proxy is not deployed yet; add the steps for temporary files and audit records here once it is.
