@@ -13,12 +13,10 @@
 - 删除资料不能收回已经被第三方下载的副本。
 - 请勿上传商业秘密、客户隐私、第三方受限资料、专有 RTL 或你无权公开的内容。
 
-### 2. "匿名"的准确含义
+### 2. 发布身份
 
-- 匿名分享指：Discussion 和资料由 Evoverse Community Bot 代为发布，公开页面**不显示**上传者的 GitHub 账号。
-- 匿名**不等于保密，也不等于不可追踪**。上传代理为保证滥用防护和审计，可能保留最少量的记录（例如上传时间、包大小、哈希），具体字段见第 6 节。
-- 以 GitHub 身份公开发布时，页面会显示你的账号。
-- 手动在 GitHub 网页提交的资料不具备匿名选项。
+- 通过 SDK 上传的资料以你自己的 GitHub 身份公开发布，页面会显示你的账号；不提供匿名选项。
+- 上传直接使用 IDE 已登录的 GitHub 会话，不经过 Evoverse 服务端中转。
 
 ### 3. 维护方如何使用资料
 
@@ -41,9 +39,9 @@ Evoverse 维护方承诺：
 - 保留相对目录结构，但清除绝对路径和用户名信息。
 - manifest 只包含包 ID、时间、SDK 版本、Adapter / 工具版本、板卡 ID、项目类型、文件清单、SHA-256 和身份显示模式；不写入本地绝对路径、账号名或访问凭证。
 
-上传代理在服务端再次校验：文件大小、ZIP 路径安全（拒绝路径穿越、符号链接）、压缩炸弹风险、文件类型、SHA-256 和上传速率。单包大小上限与客户端一致（100 MiB）。
+以上检查只在客户端执行：Evoverse 不部署上传代理，没有服务端二次校验。
 
-具体参数：密钥扫描采用常见的 API Key / Token / 私钥模式，规则清单随上传代理实现一同公布；单包大小上限 100 MiB（104,857,600 字节），单个文件上限 10 MiB（超出单文件上限的文件被排除并列出原因，超出整包上限则拒绝打包）；文件类型采用黑名单，拦截可执行文件与二进制库（exe、dll、so、dylib、lnk），脚本（sh、bat、cmd、ps1）按文本处理、经密钥 / 个人信息扫描后允许，允许文档、图片、日志和源码文本文件。
+具体参数：密钥扫描采用常见的 API Key / Token / 私钥模式；单包大小上限 100 MiB（104,857,600 字节），单个文件上限 10 MiB（超出单文件上限的文件被排除并列出原因，超出整包上限则拒绝打包）；文件类型采用黑名单，拦截可执行文件与二进制库（exe、dll、so、dylib、lnk），脚本（sh、bat、cmd、ps1）按文本处理、经密钥 / 个人信息扫描后允许，允许文档、图片、日志和源码文本文件。
 
 ### 5. 更正与删除
 
@@ -51,15 +49,13 @@ Evoverse 维护方承诺：
 
 1. 在本仓库开一个 Issue，或邮件联系维护者：`15083908+butonlyif@users.noreply.github.com`。
 2. 提供 Discussion 链接，或包 ID / SHA-256。
-3. 维护者会处理 Release 附件、Discussion（编辑、关闭或删除）、索引引用和上传代理的临时文件，并留下处理记录。
+3. 维护者会处理 Release 附件、Discussion（编辑、关闭或删除）和索引引用，并留下处理记录。
 4. 我们无法收回第三方已下载的副本；GitHub 页面历史和搜索引擎缓存也可能保留内容。
 5. 处理期限：确认请求后 30 天内完成处理。
 
 ### 6. 保留
 
 - Release 附件：随对应的复盘 Discussion 保留，直到作者申请删除或维护者依据行为准则处理。附件按月或按季度归组到 Release 中。
-- 上传代理临时文件：按最短必要时间清除，具体时长 24 小时。
-- 上传代理审计记录（用于滥用防护，可能含上传时间、包大小、哈希等最少信息）：保留期限 90 天。
 - 维护者的访问和处理记录：保留期限 1 年。
 - 安全事件按 `SECURITY.md` 处理。
 
@@ -80,12 +76,10 @@ Status: draft. The SDK one-click upload feature has not shipped yet; this docume
 - Removing materials cannot recall copies that third parties have already downloaded.
 - Do not upload trade secrets, customer private data, third-party restricted material, proprietary RTL or content you are not allowed to publish.
 
-### 2. What "anonymous" means
+### 2. Publishing identity
 
-- Anonymous sharing means the Discussion and materials are posted by the Evoverse Community Bot and the public page does **not** display the uploader's GitHub account.
-- Anonymous does **not** mean confidential, and does **not** mean untraceable. The upload proxy may keep minimal records for abuse prevention and auditing (for example upload time, package size, hash); see section 6 for details.
-- When you publish under your GitHub identity, the page shows your account.
-- Materials submitted manually on the GitHub website have no anonymous option.
+- Materials uploaded through the SDK are published publicly under your own GitHub identity and the page shows your account; there is no anonymous option.
+- Uploads go directly through the GitHub session signed in to the IDE and are not relayed by an Evoverse server.
 
 ### 3. How the maintainers use the materials
 
@@ -108,9 +102,9 @@ Before packaging, the SDK runs the following checks on the client and shows the 
 - The relative directory structure is preserved, but absolute paths and user names are stripped.
 - The manifest contains only the package id, time, SDK version, Adapter / tool versions, board id, project type, file list, SHA-256 and identity display mode; local absolute paths, account names and access credentials are never written.
 
-The upload proxy validates again on the server: file size, ZIP path safety (path traversal and symbolic links are rejected), compression-bomb risk, file types, SHA-256 and upload rate. The per-package size limit matches the client (100 MiB).
+These checks run on the client only: Evoverse operates no upload proxy and performs no second server-side validation.
 
-Parameters: secret scanning looks for common API key / token / private-key patterns, and the rule list is published together with the upload proxy implementation; the per-package size limit is 100 MiB (104,857,600 bytes) and the per-file limit is 10 MiB (files above the per-file limit are excluded with the reason shown; a package above the limit is rejected); file types use a denylist that blocks executables and binary libraries (exe, dll, so, dylib, lnk), treats scripts (sh, bat, cmd, ps1) as text and allows them after the secret / personal-information scan, and allows documents, images, logs and source text files.
+Parameters: secret scanning looks for common API key / token / private-key patterns; the per-package size limit is 100 MiB (104,857,600 bytes) and the per-file limit is 10 MiB (files above the per-file limit are excluded with the reason shown; a package above the limit is rejected); file types use a denylist that blocks executables and binary libraries (exe, dll, so, dylib, lnk), treats scripts (sh, bat, cmd, ps1) as text and allows them after the secret / personal-information scan, and allows documents, images, logs and source text files.
 
 ### 5. Correction and removal
 
@@ -118,15 +112,13 @@ To request correction or removal of published materials:
 
 1. Open an Issue on this repository, or contact the maintainers by email at `15083908+butonlyif@users.noreply.github.com`.
 2. Provide the Discussion link, or the package id / SHA-256.
-3. The maintainers handle the Release asset, the Discussion (edit, close or delete), index references and the upload proxy's temporary files, and keep a processing record.
+3. The maintainers handle the Release asset, the Discussion (edit, close or delete) and index references, and keep a processing record.
 4. We cannot recall copies that third parties have already downloaded; GitHub page history and search engine caches may also retain content.
 5. Processing time: within 30 days after the request is acknowledged.
 
 ### 6. Retention
 
 - Release assets: kept together with the corresponding retrospective Discussion until the author requests removal or the maintainers act under the Code of Conduct. Assets are grouped into Releases by month or quarter.
-- Upload proxy temporary files: deleted after the shortest necessary time; the exact duration is 24 hours.
-- Upload proxy audit records (used for abuse prevention; may contain minimal information such as upload time, package size and hash): retention period 90 days.
 - Maintainer access and processing records: retention period 1 year.
 - Security incidents are handled per `SECURITY.md`.
 

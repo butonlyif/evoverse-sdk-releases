@@ -70,7 +70,6 @@
 3. 删除：在该 Release 页面删除附件；删除 Discussion（更正请求则编辑正文并注明更正）。删除前核对 Discussion 与附件属于同一包 ID；若其他讨论或页面引用了该链接，一并移除引用。
 4. 留记录：在请求 Issue 中评论处理时间、已删除的附件与 Discussion 链接、操作人，然后关闭 Issue。该评论即政策所述处理记录，随 Issue 历史保留 1 年。
 5. 回复请求人：说明已删除，并提醒第三方已下载的副本无法收回。
-6. 上传代理尚未部署；部署后在此补充临时文件与审计记录的处理步骤。
 
 ## English
 
@@ -140,4 +139,3 @@ Applies to removal requests under section 5 of `DATA-USAGE-POLICY.md`. For mater
 3. Remove: delete the asset on that Release page; delete the Discussion (for a correction request, edit the body and note the correction). Before deleting, confirm the Discussion and the asset belong to the same package id; if other discussions or pages link to it, remove those references as well.
 4. Keep a record: comment on the request Issue with the processing time, the deleted asset and Discussion links and the operator, then close the Issue. That comment is the processing record required by the policy and is kept for 1 year with the Issue history.
 5. Reply to the requester: confirm the removal and remind them that copies already downloaded by third parties cannot be recalled.
-6. The upload proxy is not deployed yet; add the steps for temporary files and audit records here once it is.

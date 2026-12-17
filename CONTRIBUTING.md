@@ -58,7 +58,7 @@ Evoverse 社区论坛位于本仓库的 GitHub Discussions：<https://github.com
 1. 在 IDE 的 Welcome 页面进入 Community，选择提交工程复盘。
 2. SDK 只扫描约定的复盘目录，展示完整文件清单、大小和排除原因；密钥、凭证等高风险文件会被拦截，你可以手动增删文件。
 3. 勾选两项确认：你有权公开这些资料；你已阅读并同意 `DATA-USAGE-POLICY.md`。
-4. 选择身份：以你的 GitHub 身份公开，或匿名分享（由 Evoverse Community Bot 代为发布，公开页面不显示你的 GitHub 账号；匿名不等于不可追踪）。
+4. 资料以你 IDE 已登录的 GitHub 身份公开；不提供匿名选项。
 5. SDK 把 ZIP 发布到本仓库的 GitHub Releases，并在 Engineering Retrospectives 创建一条 Discussion，包含说明、包 ID、SHA-256 和下载链接。
 
 功能发布前，可以手动提交：在 Engineering Retrospectives 发帖，写明背景、环境（SDK 版本、板卡 ID、工具链）、过程、结果与经验，把资料打成 ZIP 作为附件上传。附件过大时请在帖中说明，由维护者通过邮件告知上传方式。上传前请自行删除密钥、凭证、客户数据和专有 RTL。
@@ -136,7 +136,7 @@ One-click upload through the SDK (once the feature is shipped):
 1. Open Community on the Welcome page in your IDE and choose to submit an engineering retrospective.
 2. The SDK scans only the agreed retrospective directories and shows the complete file list, sizes and exclusion reasons; high-risk files such as keys and credentials are blocked, and you can add or remove files manually.
 3. Tick two confirmations: you have the right to publish these materials; you have read and agree to `DATA-USAGE-POLICY.md`.
-4. Choose an identity: publish under your GitHub identity, or share anonymously (posted by the Evoverse Community Bot; the public page does not show your GitHub account. Anonymous does not mean untraceable).
+4. The materials are published under the GitHub identity signed in to your IDE; there is no anonymous option.
 5. The SDK publishes the ZIP to this repository's GitHub Releases and creates a Discussion in Engineering Retrospectives containing the description, package id, SHA-256 and download link.
 
 Until the feature ships, you may submit manually: post in Engineering Retrospectives with the background, environment (SDK version, board id, toolchain), process, outcome and lessons, and attach your materials as a ZIP. If the attachment is too large, say so in the post and the maintainers will tell you how to deliver it by email. Remove keys, credentials, customer data and proprietary RTL before uploading.
