@@ -124,7 +124,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
 @media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}</style></head><body>
-<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">Tutorials</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="skills.html">Skills</a><a class="pnav-item" href="video-sim.html">Video Sim</a><a class="pnav-item on" href="boards.html">Boards and Materials</a></nav></div>
+<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">Tutorials</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="skills.html">Skills</a><a class="pnav-item on" href="boards.html">Boards and Materials</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1 · Trae-first</p><h1>Boards &amp; Materials · Catalog Notes</h1><p>Board/Jacket/Demo/IP materials sync from the private Catalog repository under authorization; this page explains their content and the acquisition flow.</p>
 <label><span class="sr-only">Search docs</span><input id="search" class="search" type="search" placeholder="Search this product's docs…"></label></header>
 <main><div class="doc-body"><h1 id="catalog-materials-and-how-to-get-them">Catalog Materials and How to Get Them</h1>
@@ -227,7 +227,275 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tbody>
 </table>
 <h2 id="design-notes">Design notes</h2>
-<p>Keeping the materials out of the installation package is a deliberate decoupling design: the Catalog version evolves independently from the extension version, and syncing fetches the latest materials (with a treeDigest integrity gate). The Catalog syncs from the official public release repository by default with no GitHub account (switching automatically to the Gitee domestic mirror when GitHub is unreachable over the network); to use a self-hosted mirror or private repository, override it with <code>--repository</code> or the <code>EVOVERSE_CATALOG_REPOSITORY</code> environment variable. Board documents and board data evolve at the same version in the same repository, so the documents sync with the materials instead of being statically shipped in the package.</p></div></main>
+<p>Keeping the materials out of the installation package is a deliberate decoupling design: the Catalog version evolves independently from the extension version, and syncing fetches the latest materials (with a treeDigest integrity gate). The Catalog syncs from the official public release repository by default with no GitHub account (switching automatically to the Gitee domestic mirror when GitHub is unreachable over the network); to use a self-hosted mirror or private repository, override it with <code>--repository</code> or the <code>EVOVERSE_CATALOG_REPOSITORY</code> environment variable. Board documents and board data evolve at the same version in the same repository, so the documents sync with the materials instead of being statically shipped in the package.</p></div><div class="doc-body"><h1 id="custom-board-ingest">Custom Board Ingest</h1>
+<blockquote>
+<p><strong>Purpose</strong>: how a customer-owned board enters the local Catalog and becomes usable by the SDK — two ingest paths, the minimum material, the relaxed-mode boundary, and common states. Sync and location of official material: see "Catalog Materials and How to Get Them" in the same group.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Applies to</th>
+<th>Audience</th>
+<th>Prerequisite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0.1</td>
+<td>FPGA / software engineers who need to create projects on their own board</td>
+<td>EvoVerse SDK installed (Trae or VS Code); <code>evoverse</code> available on the command line</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-this-page-covers">What this page covers</h2>
+<ul>
+<li><strong>Path A (recommended)</strong>: hand-written Board Material (design and hardware description); <code>evoverse new-project</code> creates the project directly. Customer-local material is loaded in <strong>relaxed mode</strong>: quality and provenance findings are warnings and do not block project creation; the official publish gate stays strict.</li>
+<li><strong>Path B</strong>: when all you have is a schematic PDF, a pinout CSV, or a written description, <code>evoverse import-local</code> puts the files into the Catalog first; the Agent then extracts metadata and generates a jacket before a project can be created.</li>
+<li>Boards from both paths live in <code>catalog/boards/&lt;id&gt;/</code> next to the boards delivered by official sync; <code>evoverse catalog sync</code> never deletes them.</li>
+</ul>
+<h2 id="pick-a-path">Pick a path</h2>
+<table>
+<thead>
+<tr>
+<th>What you have</th>
+<th>Path</th>
+<th>Before <code>new-project</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device part number and pinout known; you can write <code>board.yaml</code> / <code>hardware.yaml</code></td>
+<td><strong>Path A</strong></td>
+<td>Nothing — <code>new-project</code> works directly</td>
+</tr>
+<tr>
+<td>Schematics / pinout table / datasheets / a written description</td>
+<td><strong>Path B</strong></td>
+<td>After import, the Agent extracts metadata and generates a jacket (see "Path B")</td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-files-live">Where the files live</h2>
+<p>Board material is placed under the SDK's Catalog directory:</p>
+<pre><code>&lt;evoverse.home&gt;/catalog/boards/&lt;board-id&gt;/
+</code></pre>
+<p><code>evoverse.home</code> defaults to <code>~/evoverse-sdk</code> (override with the <code>EVOVERSE_HOME</code> environment variable). Projects are always created in your workspace, never inside this directory. Check the location the SDK currently uses with:</p>
+<pre><code class="language-powershell">evoverse catalog status --json
+</code></pre>
+<h2 id="path-a-hand-written-board-material-recommended">Path A: hand-written Board Material (recommended)</h2>
+<h3 id="1-scaffold-the-directory">1. Scaffold the directory</h3>
+<pre><code class="language-powershell">evoverse new-board my-board
+</code></pre>
+<p>This creates the empty canonical subdirectories under <code>catalog/boards/my-board/</code>; fill in the material afterwards. <code>--from-board &lt;existing id&gt;</code> copies an already-ingested board verbatim as a starting point (edit the text yourself). Note: <code>--force</code> <strong>deletes</strong> the existing directory of the same name before recreating it.</p>
+<h3 id="2-layout-and-required-files">2. Layout and required files</h3>
+<pre><code>catalog/boards/my-board/
+├── board.yaml              required: design description (target device, artifact list)
+├── hardware.yaml           required: hardware facts (lists may be empty)
+├── sources.yaml            optional: provenance list (missing → warning only)
+├── pinout/fpga.csv         must exist once declared in board.yaml
+└── jackets/stage0/         required and non-empty for an FPGA target: project starting files
+    ├── &lt;any-name&gt;.xml      main project XML containing &lt;efx:project
+    ├── constraints/        pin / timing constraints
+    └── rtl/top.v           minimal top level
+</code></pre>
+<p>The content of <code>jackets/stage0/</code> is copied <strong>verbatim</strong> into the new project; in the main project XML, <code>${PROJECT_NAME}</code> / <code>${PROJECT_DIR}</code> are replaced with the project id / project directory, and the file is renamed to <code>&lt;project id&gt;.xml</code> so Efinity opens it directly.</p>
+<h3 id="3-minimum-board-yaml">3. Minimum <code>board.yaml</code></h3>
+<pre><code class="language-yaml">schema_version: '1.0'
+id: my-board
+kind: standalone            # standalone | module (needs a carrier) | carrier
+display_name: My Board
+revision: A
+material_version: 1.0.0
+status: draft
+development_targets:
+- id: fpga
+  type: fpga                # fpga | soc
+  adapter: efinity
+  device: {manufacturer: Efinix, part: Ti60F225C3, family: Titanium, timing_model: C3}
+  artifacts: {pinout: pinout/fpga.csv, stage0: jackets/stage0}
+  source_refs: []
+  validation_state: CONFIRMED   # CONFIRMED | UNVERIFIED | CONFLICT
+artifacts: {hardware: hardware.yaml}
+</code></pre>
+<ul>
+<li>A <code>module</code> board must declare <code>carriers</code>; project creation then needs <code>--carrier &lt;id&gt;</code>. Passing <code>--carrier</code> for a <code>standalone</code> board is ignored with a notice.</li>
+<li>Every path declared under <code>artifacts</code> must exist (missing → failure, even in relaxed mode); <code>artifacts.hardware</code> is required.</li>
+<li>Extra keys (for example your own annotation fields) are allowed in relaxed mode.</li>
+</ul>
+<h3 id="4-minimum-hardware-yaml">4. Minimum <code>hardware.yaml</code></h3>
+<p>All eight category keys must exist; write <code>[]</code> when there is no content. Within an entry only <code>id</code> is required.</p>
+<pre><code class="language-yaml">schema_version: '1.0'
+components: []
+interfaces: []
+power_domains: []
+clocks: []
+memories: []
+debug_chains: []
+capabilities: []
+cross_chip_links: []
+</code></pre>
+<h3 id="5-pinout-pinout-fpga-csv">5. Pinout <code>pinout/fpga.csv</code></h3>
+<p>The first line must be the 14-column header; one signal per row; <code>device_pin</code> must be unique; <code>direction</code> is <code>IN</code> / <code>OUT</code> / <code>INOUT</code>.</p>
+<pre><code class="language-csv">signal,device_pin,device_bank,io_standard,direction,signal_class,role,interface,endpoint_ref,endpoint_pin,voltage_domain,source_ref,verification_status,notes
+clk,A1,BL0,LVCMOS_1V8,IN,CLOCK,main_clock,CLOCK,osc0,OUT,VCCIO18,schematic,CONFIRMED,
+reset_n,A2,BL0,LVCMOS_1V8,IN,RESET,reset,RESET,button0,1,VCCIO18,schematic,CONFIRMED,
+led,A3,BL0,LVCMOS_1V8,OUT,GPIO,user_led,LED,led0,1,VCCIO18,schematic,CONFIRMED,
+</code></pre>
+<p><code>signal_class</code> values: <code>CLOCK</code> <code>RESET</code> <code>GPIO</code> <code>MIPI</code> <code>DDR</code> <code>PCIE</code> <code>QSE</code> <code>SERDES</code> <code>JTAG</code> <code>UART</code> <code>I2C</code> <code>SPI</code> <code>EMMC</code> <code>USB</code> <code>ETHERNET</code> <code>POWER</code> <code>GROUND</code>. <code>verification_status</code> uses the same values as <code>validation_state</code>.</p>
+<h3 id="6-create-the-project">6. Create the project</h3>
+<pre><code class="language-powershell">evoverse new-project hello-my-board --board my-board [--parent-dir D:\work]
+</code></pre>
+<p>FPGA targets load the material in relaxed mode: quality / provenance findings print a one-line header plus one <code>⚠ &lt;code&gt;</code> per finding and do <strong>not</strong> block generation. A correctness rule (table below) fails with exit code 1 and writes nothing.</p>
+<h3 id="7-the-relaxed-mode-boundary">7. The relaxed-mode boundary</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Rules</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Downgraded to warnings</td>
+<td><code>sources.yaml</code> missing; extra keys on source / target / accelerator / hardware-fact entries; <code>composition</code> omitted; <code>generated_docs</code> missing; unknown <code>source_ref</code>; <code>CONFLICT</code> status; invalid <code>validation_state</code> / <code>signal_class</code> / environment requirement</td>
+<td>Prints <code>⚠ &lt;code&gt;</code>, continues</td>
+</tr>
+<tr>
+<td>Still fails closed</td>
+<td><code>board.yaml</code> / <code>hardware.yaml</code> missing; unsupported <code>schema_version</code>; invalid <code>kind</code>; module without carrier / carrier without parent; duplicate source id; target missing required fields / unresolvable ref / invalid adapter; invalid pinout header, duplicate or unknown device pin, invalid direction; accelerator missing required fields; <code>artifacts</code> not a dict / no <code>hardware</code> / declared file missing or escaping the path; invalid hardware category name; all cross-chip rules</td>
+<td>Exit code 1, nothing generated</td>
+</tr>
+</tbody>
+</table>
+<p>The official Catalog publish gate (<code>build_release.py --publish</code> pre-check, <code>validate_v1_catalog</code>) <strong>stays strict</strong>: local material does not become publishable just because it can create a project. <code>evoverse validate &lt;board dir&gt;</code> classifies local material the same way: warnings go to warnings, correctness failures to errors.</p>
+<h2 id="path-b-import-from-raw-material">Path B: import from raw material</h2>
+<p>When you only have raw documents and cannot write <code>board.yaml</code> yet:</p>
+<pre><code class="language-powershell">evoverse import-local D:\docs\my-board-schematics --id my-board
+evoverse import-local .\my-board.zip --id my-board --force    # overwrite if it exists
+</code></pre>
+<p>Accepts a directory, <code>.zip</code>, <code>.tar.gz</code>, or a single <code>.md</code> / <code>.pdf</code>. Files are routed by type into <code>catalog/boards/my-board/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*.csv</code></td>
+<td><code>pinout/</code></td>
+</tr>
+<tr>
+<td><code>*.isf</code> / <code>*.sdc</code></td>
+<td><code>constraints/</code></td>
+</tr>
+<tr>
+<td><code>*.pdf</code> / <code>*.xml</code> / <code>*.sv</code></td>
+<td><code>docs/</code></td>
+</tr>
+<tr>
+<td><code>*.md</code></td>
+<td>board root, renamed <code>&lt;id&gt;.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Import creates <code>catalog/catalog.yaml</code> automatically (if absent); <code>evoverse tree</code> and <code>evoverse info my-board</code> then show the board. <strong><code>new-project</code> fails at this point</strong> (<code>✗ no jackets found for this board/carrier. Run 'evoverse new-jacket stage0 --board my-board' …</code>, and no project directory is created) — this is expected: import only moves files and does not produce a design description.</p>
+<p>Next comes the jacket, i.e. the project starting files under <code>jackets/stage0/</code>. Run the <code>evoverse-board-create</code> Skill on the board inside Trae (or simply say "generate a jacket for my-board"): the Agent reads <code>&lt;id&gt;.md</code> (<code>evoverse extract</code>) and the imported pinout, caches extracted metadata in the SDK-private directory <code>.cache/board-meta/</code> (<code>evoverse set-meta</code>, originals untouched), and produces the jacket. The command-line equivalent:</p>
+<pre><code class="language-powershell">evoverse new-jacket stage0 --board my-board     # only creates the empty jackets/stage0/ (modules also need --carrier)
+# Run the next line from Skills\evoverse-board-create\ under the SDK root:
+python -m pinout_tool.cli jacket --pin-map my-board.pinmap.csv --board-id my-board --family Titanium --device &lt;device&gt; --timing-model C4 --constraints &lt;isf dir&gt; --out &lt;evoverse home&gt;\catalog\boards\my-board\jackets\stage0 --project-id stage0
+evoverse new-project my-proj --board my-board   # a standalone board needs no --carrier / --jackets; stage0 is picked automatically
+</code></pre>
+<ul>
+<li>The pin map must use the 9-column header <code>pin_name,ball,bank,default_io_std,direction,signal_class,function,notes,interface</code> with the three roles <code>main_clock</code> / <code>reset</code> / <code>user_led</code> and unique balls; the Agent normalizes the imported raw pinout to this schema first.</li>
+<li><code>--constraints</code> must be a <strong>directory</strong> (its <code>*.isf</code> files are read) that declares the IO-bank voltages (<code>design.set_iobank_voltage(...)</code> or <code>design.set_device_property(..., "VOLTAGE", ..., "IOBANK")</code>). On a validation failure the exit code is 1 and <strong>nothing is written</strong>.</li>
+<li><code>new-jacket</code> only creates the empty directory: at that point <code>new-project</code> exits 0 but warns <code>jacket 'stage0' is empty</code> and creates a project containing only the md docs. Generate the jacket before creating the project.</li>
+</ul>
+<blockquote>
+<p><code>import-local</code> is <strong>not</strong> a V1 material importer: it does not parse <code>board.yaml</code> or validate the pinout. Use Path A when you have structured material.</p>
+</blockquote>
+<h2 id="using-it-in-the-ide">Using it in the IDE</h2>
+<p>The Board Catalog view and the Project Wizard list boards from the <code>catalog/boards/</code> directory; once the material is in place, reopen the view to see the board — selecting it creates the project exactly like the command line. Design / hardware facts on a V1 material card come from <code>evoverse info &lt;id&gt; --json</code>; a board whose material fails correctness is shown as <code>INVALID_BOARD_MATERIAL</code>.</p>
+<h2 id="relationship-to-the-official-catalog">Relationship to the official Catalog</h2>
+<ul>
+<li>When the local directory contains <code>catalog.yaml</code>, <code>evoverse catalog status --json</code> reports <code>source: local</code>. Customer boards carry <strong>no official attestation</strong> — no <code>catalog_version</code> / <code>commit</code> proof.</li>
+<li><code>evoverse catalog sync</code> <strong>keeps</strong> every non-official board directory when refreshing official boards; customer material is never deleted.</li>
+</ul>
+<h2 id="common-states-and-errors">Common states and errors</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⚠ 1 material warning(s)</code> after the board name in <code>list boards</code></td>
+<td>Accepted in relaxed mode; quality / provenance warnings exist</td>
+<td><code>evoverse info &lt;id&gt;</code> for each one; project creation works without fixing them</td>
+</tr>
+<tr>
+<td><code>⚠ V1_FILE_MISSING: sources.yaml</code></td>
+<td>No provenance list provided</td>
+<td>Add <code>sources.yaml</code> only if you need to publish; ignore for local use</td>
+</tr>
+<tr>
+<td><code>⚠ V1_PINOUT_SIGNAL_CLASS_INVALID</code></td>
+<td>Pinout <code>signal_class</code> not in the vocabulary</td>
+<td>Use a value from the vocabulary</td>
+</tr>
+<tr>
+<td><code>⚠ V1_PINOUT_EVIDENCE_BLOCKED</code></td>
+<td>Pin status is <code>CONFLICT</code>, or a blocking-class signal (clock / reset / DDR / MIPI, …) is still <code>UNVERIFIED</code></td>
+<td>Verify against the schematic and set <code>CONFIRMED</code></td>
+</tr>
+<tr>
+<td><code>✗ invalid v1 board material: V1_…</code></td>
+<td>A correctness rule failed (see "The relaxed-mode boundary")</td>
+<td>Fix the material per the error code; the board cannot create projects until then</td>
+</tr>
+<tr>
+<td><code>✗ v1 FPGA target requires jackets/stage0</code></td>
+<td><code>jackets/stage0</code> missing or empty</td>
+<td>Add the project starting files (main project XML + minimal <code>rtl/top.v</code>)</td>
+</tr>
+<tr>
+<td><code>✗ module '&lt;id&gt;' requires --carrier</code></td>
+<td>Module board without a carrier</td>
+<td>Add <code>--carrier &lt;carrier-id&gt;</code></td>
+</tr>
+<tr>
+<td><code>✗ project exists: &lt;path&gt;</code></td>
+<td>Target project directory already exists</td>
+<td>Use another project id or change <code>--parent-dir</code></td>
+</tr>
+<tr>
+<td><code>✗ no jackets found for this board/carrier. Run 'evoverse new-jacket stage0 --board &lt;id&gt;'</code> after import (no project directory created)</td>
+<td>Expected: import does not create a jacket</td>
+<td>Produce the jacket per Path B "Next", then create the project</td>
+</tr>
+<tr>
+<td><code>⚠ jacket 'stage0' is empty</code></td>
+<td>Only <code>new-jacket</code> was run; the directory has no project files yet</td>
+<td>Generate the jacket per Path B "Next", or drop the Efinity project files into the project root by hand</td>
+</tr>
+<tr>
+<td>Red <code>✗</code> under a board in <code>evoverse tree</code></td>
+<td>That board fails correctness; <strong>other boards still render</strong></td>
+<td>Fix that board alone; other boards are unaffected</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boundaries-and-limitations">Boundaries and limitations</h2>
+<ul>
+<li>This page describes the <strong>read side</strong> only. The Catalog publish gate and the vocabulary of the <code>evoverse-board-create</code> Skill are not aligned with relaxed mode; hand-written material does not become official material.</li>
+<li>The eight <code>hardware.yaml</code> category keys must still exist in relaxed mode (<code>[]</code> is fine).</li>
+<li>The IDE lists boards by directory; whether a board is usable is still decided by <code>evoverse info</code> / <code>new-project</code>.</li>
+</ul></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 <script>
 const input=document.getElementById('search');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll('[data-search]').forEach(e=>e.classList.toggle('hidden',q&&!e.dataset.search.toLowerCase().includes(q)));});

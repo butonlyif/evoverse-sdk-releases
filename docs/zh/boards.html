@@ -124,7 +124,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
 @media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}</style></head><body>
-<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">教程中心</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="video-sim.html">Video Sim</a><a class="pnav-item" href="skills.html">Skills</a><a class="pnav-item on" href="boards.html">板卡与物料</a><a class="pnav-item" href="cli-reference.html">CLI 参考</a><a class="pnav-item" href="mcp-reference.html">MCP 工具参考</a></nav></div>
+<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">教程中心</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="skills.html">Skills</a><a class="pnav-item on" href="boards.html">板卡与物料</a><a class="pnav-item" href="cli-reference.html">CLI 参考</a><a class="pnav-item" href="mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1 · Trae 优先</p><h1>板卡与物料 · Catalog 说明</h1><p>板卡/Jacket/Demo/IP 物料经私有 Catalog 仓库授权同步；本页说明其内容与获取流程。</p>
 <label><span class="sr-only">搜索文档</span><input id="search" class="search" type="search" placeholder="搜索当前产品文档…"></label></header>
 <main><div class="doc-body"><h1 id="catalog-物料与获取">Catalog 物料与获取</h1>
@@ -227,7 +227,275 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tbody>
 </table>
 <h2 id="设计说明">设计说明</h2>
-<p>物料不打进安装包是刻意的解耦设计：Catalog 版本与扩展版本独立演进，通过同步获取最新物料（含 treeDigest 门禁校验）。Catalog 默认从官方公开发布仓库同步，无需 GitHub 账号（GitHub 网络不可达时自动改用 Gitee 国内镜像）；如需自建镜像或私有仓库，可用 <code>--repository</code> 参数或 <code>EVOVERSE_CATALOG_REPOSITORY</code> 环境变量覆盖。板卡文档与板卡数据在同一仓库中同版本演进，因此文档也随物料同步，而不是随安装包静态分发。</p></div></main>
+<p>物料不打进安装包是刻意的解耦设计：Catalog 版本与扩展版本独立演进，通过同步获取最新物料（含 treeDigest 门禁校验）。Catalog 默认从官方公开发布仓库同步，无需 GitHub 账号（GitHub 网络不可达时自动改用 Gitee 国内镜像）；如需自建镜像或私有仓库，可用 <code>--repository</code> 参数或 <code>EVOVERSE_CATALOG_REPOSITORY</code> 环境变量覆盖。板卡文档与板卡数据在同一仓库中同版本演进，因此文档也随物料同步，而不是随安装包静态分发。</p></div><div class="doc-body"><h1 id="自定义板卡入库">自定义板卡入库</h1>
+<blockquote>
+<p><strong>本页用途</strong>：客户自有板卡如何进入本地 Catalog，并被 SDK 直接用于建项——两条入库路径、最小物料、宽松模式的边界与常见状态。官方物料的同步与位置见本页同组的《Catalog 物料与获取》。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>适用版本</th>
+<th>适用对象</th>
+<th>前置条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0.1</td>
+<td>需要使用自有板卡建项的 FPGA / 软件工程师</td>
+<td>已安装 EvoVerse SDK（Trae 或 VS Code）；命令行可用 <code>evoverse</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="这页讲什么">这页讲什么</h2>
+<ul>
+<li><strong>路径 A（推荐）</strong>：手写 Board Material（设计与硬件描述），<code>evoverse new-project</code> 直接建项。客户本地物料走<strong>宽松模式</strong>：质量与溯源类问题只是警告，不阻断建项；官方发布门仍是 strict。</li>
+<li><strong>路径 B</strong>：只有原理图 PDF、引脚表 CSV、说明文档等原始资料时，<code>evoverse import-local</code> 先把文件入库，再由 Agent 抽取元数据、生成 jacket，之后建项。</li>
+<li>两条路径产出的板卡都在本地 Catalog 目录 <code>catalog/boards/&lt;id&gt;/</code>，与官方同步下来的板卡并列列出；<code>evoverse catalog sync</code> 不会删除它们。</li>
+</ul>
+<h2 id="先选路径">先选路径</h2>
+<table>
+<thead>
+<tr>
+<th>你手头的材料</th>
+<th>走哪条</th>
+<th>建项前还要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已知器件型号、引脚表，能写出 <code>board.yaml</code> / <code>hardware.yaml</code></td>
+<td><strong>路径 A</strong></td>
+<td>无需额外步骤；<code>new-project</code> 直接可用</td>
+</tr>
+<tr>
+<td>原理图 / 引脚表 / 数据手册 / 一段文字说明</td>
+<td><strong>路径 B</strong></td>
+<td>入库后由 Agent 抽取元数据并生成 jacket（见「路径 B」）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="目录在哪">目录在哪</h2>
+<p>板卡物料放在 SDK 的 Catalog 目录下：</p>
+<pre><code>&lt;evoverse.home&gt;/catalog/boards/&lt;board-id&gt;/
+</code></pre>
+<p><code>evoverse.home</code> 默认 <code>~/evoverse-sdk</code>（可用环境变量 <code>EVOVERSE_HOME</code> 覆盖）。工程永远创建在你的工作区，不会写进这个目录。查看 SDK 当前使用的位置：</p>
+<pre><code class="language-powershell">evoverse catalog status --json
+</code></pre>
+<h2 id="路径-a-手写-board-material-推荐">路径 A：手写 Board Material（推荐）</h2>
+<h3 id="1-建目录骨架">1. 建目录骨架</h3>
+<pre><code class="language-powershell">evoverse new-board my-board
+</code></pre>
+<p>在 <code>catalog/boards/my-board/</code> 下创建空的标准子目录；之后把物料填进去。<code>--from-board &lt;现有板 id&gt;</code> 可整目录复制一块已入库的板作为起点（文本内容需自行改）。注意：<code>--force</code> 会<strong>先删除</strong>同名目录再重建。</p>
+<h3 id="2-目录布局与必需文件">2. 目录布局与必需文件</h3>
+<pre><code>catalog/boards/my-board/
+├── board.yaml              必需：设计描述（目标器件、产物清单）
+├── hardware.yaml           必需：硬件事实（可为空列表）
+├── sources.yaml            可选：溯源清单（缺失只产生警告）
+├── pinout/fpga.csv         board.yaml 声明了就必须存在
+└── jackets/stage0/         FPGA 目标必需且不能为空：工程起点文件
+    ├── &lt;任意名&gt;.xml        含 &lt;efx:project 的主工程 XML
+    ├── constraints/        引脚 / 时序约束
+    └── rtl/top.v           最小顶层
+</code></pre>
+<p><code>jackets/stage0/</code> 的内容会<strong>原样复制</strong>到新建工程；其中主工程 XML 的 <code>${PROJECT_NAME}</code> / <code>${PROJECT_DIR}</code> 会被替换为工程 id / 工程目录，并重命名为 <code>&lt;工程 id&gt;.xml</code>，Efinity 可直接打开。</p>
+<h3 id="3-最小-board-yaml">3. 最小 <code>board.yaml</code></h3>
+<pre><code class="language-yaml">schema_version: '1.0'
+id: my-board
+kind: standalone            # standalone（单板）| module（需搭配 carrier）| carrier
+display_name: My Board
+revision: A
+material_version: 1.0.0
+status: draft
+development_targets:
+- id: fpga
+  type: fpga                # fpga | soc
+  adapter: efinity
+  device: {manufacturer: Efinix, part: Ti60F225C3, family: Titanium, timing_model: C3}
+  artifacts: {pinout: pinout/fpga.csv, stage0: jackets/stage0}
+  source_refs: []
+  validation_state: CONFIRMED   # CONFIRMED | UNVERIFIED | CONFLICT
+artifacts: {hardware: hardware.yaml}
+</code></pre>
+<ul>
+<li><code>module</code> 形板卡必须声明 <code>carriers</code>，建项时需传 <code>--carrier &lt;id&gt;</code>；<code>standalone</code> 传 <code>--carrier</code> 会被忽略并提示。</li>
+<li><code>artifacts</code> 里声明的路径必须真实存在（缺失即失败，宽松模式也不例外）；<code>artifacts.hardware</code> 必需。</li>
+<li>额外字段（例如你自己的注释性键）在宽松模式下允许。</li>
+</ul>
+<h3 id="4-最小-hardware-yaml">4. 最小 <code>hardware.yaml</code></h3>
+<p>八个分类键必须都存在，没有内容就写 <code>[]</code>；有条目时仅 <code>id</code> 必填。</p>
+<pre><code class="language-yaml">schema_version: '1.0'
+components: []
+interfaces: []
+power_domains: []
+clocks: []
+memories: []
+debug_chains: []
+capabilities: []
+cross_chip_links: []
+</code></pre>
+<h3 id="5-引脚表-pinout-fpga-csv">5. 引脚表 <code>pinout/fpga.csv</code></h3>
+<p>首行必须是 14 列表头，一行一个信号；<code>device_pin</code> 不得重复，<code>direction</code> 为 <code>IN</code> / <code>OUT</code> / <code>INOUT</code>。</p>
+<pre><code class="language-csv">signal,device_pin,device_bank,io_standard,direction,signal_class,role,interface,endpoint_ref,endpoint_pin,voltage_domain,source_ref,verification_status,notes
+clk,A1,BL0,LVCMOS_1V8,IN,CLOCK,main_clock,CLOCK,osc0,OUT,VCCIO18,schematic,CONFIRMED,
+reset_n,A2,BL0,LVCMOS_1V8,IN,RESET,reset,RESET,button0,1,VCCIO18,schematic,CONFIRMED,
+led,A3,BL0,LVCMOS_1V8,OUT,GPIO,user_led,LED,led0,1,VCCIO18,schematic,CONFIRMED,
+</code></pre>
+<p><code>signal_class</code> 取值：<code>CLOCK</code> <code>RESET</code> <code>GPIO</code> <code>MIPI</code> <code>DDR</code> <code>PCIE</code> <code>QSE</code> <code>SERDES</code> <code>JTAG</code> <code>UART</code> <code>I2C</code> <code>SPI</code> <code>EMMC</code> <code>USB</code> <code>ETHERNET</code> <code>POWER</code> <code>GROUND</code>。<code>verification_status</code> 取值同 <code>validation_state</code>。</p>
+<h3 id="6-建项">6. 建项</h3>
+<pre><code class="language-powershell">evoverse new-project hello-my-board --board my-board [--parent-dir D:\work]
+</code></pre>
+<p>FPGA 目标以宽松模式加载物料：有质量 / 溯源类问题时打印一行头部说明和逐条 <code>⚠ &lt;code&gt;</code>，<strong>不阻断</strong>生成。正确性规则（见下表）失败则退出码 1，不生成任何文件。</p>
+<h3 id="7-宽松模式的边界">7. 宽松模式的边界</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>规则</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>降为警告</td>
+<td><code>sources.yaml</code> 缺失；source / target / accelerator / hardware fact 条目多出额外键；<code>composition</code> 省略；<code>generated_docs</code> 缺失；未知 <code>source_ref</code>；<code>CONFLICT</code> 状态；非法 <code>validation_state</code> / <code>signal_class</code> / environment requirement</td>
+<td>打印 <code>⚠ &lt;code&gt;</code>，继续</td>
+</tr>
+<tr>
+<td>仍失败关闭</td>
+<td><code>board.yaml</code> / <code>hardware.yaml</code> 缺失；<code>schema_version</code> 不支持；<code>kind</code> 非法；module 无 carrier / carrier 无 parent；source id 重复；目标缺必填 / ref 不可解析 / adapter 非法；pinout 表头非法、引脚重复或未知、方向非法；accelerator 缺必填；<code>artifacts</code> 非 dict / 无 <code>hardware</code> / 声明的文件不存在或路径逃逸；hardware 分类名非法；cross-chip 全部</td>
+<td>退出码 1，不生成</td>
+</tr>
+</tbody>
+</table>
+<p>官方 Catalog 发布门（<code>build_release.py --publish</code> 预检、<code>validate_v1_catalog</code>）<strong>仍 strict</strong>：本地物料不会因为能建项就变成可发布物料。<code>evoverse validate &lt;板卡目录&gt;</code> 对本地物料同样按上表分类：警告类进 warnings，正确性类进 errors。</p>
+<h2 id="路径-b-从原始资料导入">路径 B：从原始资料导入</h2>
+<p>只有原始资料、暂时写不出 <code>board.yaml</code> 时：</p>
+<pre><code class="language-powershell">evoverse import-local D:\docs\my-board-schematics --id my-board
+evoverse import-local .\my-board.zip --id my-board --force    # 已存在时覆盖
+</code></pre>
+<p>支持目录、<code>.zip</code>、<code>.tar.gz</code>、单个 <code>.md</code> / <code>.pdf</code>。文件按类型路由到 <code>catalog/boards/my-board/</code> 下：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>落点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*.csv</code></td>
+<td><code>pinout/</code></td>
+</tr>
+<tr>
+<td><code>*.isf</code> / <code>*.sdc</code></td>
+<td><code>constraints/</code></td>
+</tr>
+<tr>
+<td><code>*.pdf</code> / <code>*.xml</code> / <code>*.sv</code></td>
+<td><code>docs/</code></td>
+</tr>
+<tr>
+<td><code>*.md</code></td>
+<td>板卡根目录，改名为 <code>&lt;id&gt;.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>导入会自动创建 <code>catalog/catalog.yaml</code>（若不存在），之后 <code>evoverse tree</code> 与 <code>evoverse info my-board</code> 可见。<strong>此时 <code>new-project</code> 会失败</strong>（<code>✗ no jackets found for this board/carrier. Run 'evoverse new-jacket stage0 --board my-board' …</code>，且不会创建工程目录）——这是预期行为：导入只搬文件，不生成设计描述。</p>
+<p>下一步是产出 jacket，即 <code>jackets/stage0/</code> 下的工程起点文件。在 Trae 中对该板卡运行 <code>evoverse-board-create</code> Skill（或直接说「为 my-board 生成 jacket」）：Agent 读取 <code>&lt;id&gt;.md</code> 正文（<code>evoverse extract</code>）与导入的引脚表，把元数据缓存到 SDK 私有目录 <code>.cache/board-meta/</code>（<code>evoverse set-meta</code>，原文件不改），再产出 jacket。命令行等价步骤：</p>
+<pre><code class="language-powershell">evoverse new-jacket stage0 --board my-board     # 只创建空目录 jackets/stage0/（module 板还需 --carrier）
+# 以下在 SDK 根目录的 Skills\evoverse-board-create\ 下运行：
+python -m pinout_tool.cli jacket --pin-map my-board.pinmap.csv --board-id my-board --family Titanium --device &lt;device&gt; --timing-model C4 --constraints &lt;isf 目录&gt; --out &lt;evoverse home&gt;\catalog\boards\my-board\jackets\stage0 --project-id stage0
+evoverse new-project my-proj --board my-board   # standalone 板无需 --carrier / --jackets，自动选用 stage0
+</code></pre>
+<ul>
+<li>pin map 必须是 9 列表头 <code>pin_name,ball,bank,default_io_std,direction,signal_class,function,notes,interface</code>，并含 <code>main_clock</code> / <code>reset</code> / <code>user_led</code> 三个角色、ball 唯一；导入的原始引脚表需先由 Agent 归一化到这个 schema。</li>
+<li><code>--constraints</code> 必须是<strong>目录</strong>（读取其下 <code>*.isf</code>），且要含 bank 电压声明（<code>design.set_iobank_voltage(...)</code> 或 <code>design.set_device_property(..., "VOLTAGE", ..., "IOBANK")</code>）。校验不通过时退出码 1，<strong>不写任何文件</strong>。</li>
+<li><code>new-jacket</code> 只建空目录：此时 <code>new-project</code> 退出码为 0，但会警告 <code>jacket 'stage0' is empty</code> 并生成仅含 md 文档的工程。请先生成 jacket 再建项。</li>
+</ul>
+<blockquote>
+<p><code>import-local</code> <strong>不是</strong> V1 物料导入器：它不解析 <code>board.yaml</code>，也不校验引脚表。有结构化物料请走路径 A。</p>
+</blockquote>
+<h2 id="在-ide-中使用">在 IDE 中使用</h2>
+<p>Board Catalog 视图与 Project Wizard 按 <code>catalog/boards/</code> 目录列出板卡；物料放进目录后重新打开视图即可看到，选择后建项与命令行等价。V1 物料卡的设计 / 硬件事实来自 <code>evoverse info &lt;id&gt; --json</code>；正确性失败的板卡在视图中标为 <code>INVALID_BOARD_MATERIAL</code>。</p>
+<h2 id="与官方-catalog-的关系">与官方 Catalog 的关系</h2>
+<ul>
+<li>本地目录含 <code>catalog.yaml</code> 时，<code>evoverse catalog status --json</code> 报告 <code>source: local</code>；客户板卡<strong>没有官方凭证</strong>，不携带 <code>catalog_version</code> / <code>commit</code> 证明。</li>
+<li><code>evoverse catalog sync</code> 刷新官方板卡时<strong>保留</strong>所有非官方板卡目录，不会删除客户物料。</li>
+</ul>
+<h2 id="常见状态与错误">常见状态与错误</h2>
+<table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>含义</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list boards</code> 中板卡名后 <code>⚠ 1 material warning(s)</code></td>
+<td>宽松模式接受，存在质量 / 溯源类警告</td>
+<td><code>evoverse info &lt;id&gt;</code> 查看逐条；不处理也能建项</td>
+</tr>
+<tr>
+<td><code>⚠ V1_FILE_MISSING: sources.yaml</code></td>
+<td>未提供溯源清单</td>
+<td>需要官方发布时补 <code>sources.yaml</code>；本地使用可忽略</td>
+</tr>
+<tr>
+<td><code>⚠ V1_PINOUT_SIGNAL_CLASS_INVALID</code></td>
+<td>引脚表 <code>signal_class</code> 不在词表内</td>
+<td>改为词表内取值</td>
+</tr>
+<tr>
+<td><code>⚠ V1_PINOUT_EVIDENCE_BLOCKED</code></td>
+<td>引脚状态为 <code>CONFLICT</code>，或关键类信号（时钟 / 复位 / DDR / MIPI 等）仍为 <code>UNVERIFIED</code></td>
+<td>核对原理图后改为 <code>CONFIRMED</code></td>
+</tr>
+<tr>
+<td><code>✗ invalid v1 board material: V1_…</code></td>
+<td>正确性规则失败（见「宽松模式的边界」）</td>
+<td>按错误码修复物料；修复前该板不可建项</td>
+</tr>
+<tr>
+<td><code>✗ v1 FPGA target requires jackets/stage0</code></td>
+<td><code>jackets/stage0</code> 缺失或为空</td>
+<td>放入工程起点文件（主工程 XML + 最小 <code>rtl/top.v</code>）</td>
+</tr>
+<tr>
+<td><code>✗ module '&lt;id&gt;' requires --carrier</code></td>
+<td>module 形板卡未指定载板</td>
+<td>加 <code>--carrier &lt;carrier-id&gt;</code></td>
+</tr>
+<tr>
+<td><code>✗ project exists: &lt;path&gt;</code></td>
+<td>目标工程目录已存在</td>
+<td>换工程 id 或改 <code>--parent-dir</code></td>
+</tr>
+<tr>
+<td>导入后 <code>✗ no jackets found for this board/carrier. Run 'evoverse new-jacket stage0 --board &lt;id&gt;'</code>（不创建工程目录）</td>
+<td>预期：导入不生成 jacket</td>
+<td>按路径 B「下一步」产出 jacket 后再建项</td>
+</tr>
+<tr>
+<td><code>⚠ jacket 'stage0' is empty</code></td>
+<td>只运行了 <code>new-jacket</code>，目录内还没有工程文件</td>
+<td>先按路径 B「下一步」生成 jacket；或在工程根目录手动放入 Efinity 工程文件</td>
+</tr>
+<tr>
+<td><code>evoverse tree</code> 中板卡下红色 <code>✗</code></td>
+<td>该板正确性失败；<strong>其他板卡仍正常显示</strong></td>
+<td>单独修复该板；不影响其他板建项</td>
+</tr>
+</tbody>
+</table>
+<h2 id="边界与限制">边界与限制</h2>
+<ul>
+<li>本页描述的是<strong>读取侧</strong>宽松；Catalog 发布门、<code>evoverse-board-create</code> Skill 的生成词表未对齐，手写物料不会因此变成官方物料。</li>
+<li><code>hardware.yaml</code> 八个分类键在宽松模式下仍须存在（可写 <code>[]</code>）。</li>
+<li>IDE 入口按目录列板，板卡是否可用仍由 <code>evoverse info</code> / <code>new-project</code> 判定。</li>
+</ul></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 <script>
 const input=document.getElementById('search');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll('[data-search]').forEach(e=>e.classList.toggle('hidden',q&&!e.dataset.search.toLowerCase().includes(q)));});

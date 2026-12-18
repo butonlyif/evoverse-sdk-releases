@@ -1,0 +1,941 @@
+{
+  "schema_version": "1.0",
+  "locale": "zh",
+  "products": [
+    {
+      "id": "sdk",
+      "label": "EvoVerse SDK"
+    },
+    {
+      "id": "tutorials",
+      "label": "教程中心"
+    },
+    {
+      "id": "efinity-adapter",
+      "label": "Efinity Adapter"
+    },
+    {
+      "id": "rk3588-adapter",
+      "label": "RK3588 Adapter"
+    },
+    {
+      "id": "skills",
+      "label": "Skills"
+    },
+    {
+      "id": "boards",
+      "label": "板卡与物料"
+    },
+    {
+      "id": "cli",
+      "label": "CLI 参考"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP 工具参考"
+    }
+  ],
+  "documents": [
+    {
+      "id": "start-here",
+      "title": "从这里开始",
+      "summary": "单一线性入门路径（29 步）：从安装到 vibe coding + 编译通过。",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "start",
+      "order": 0,
+      "page": "view/START-HERE.html"
+    },
+    {
+      "id": "docs-home",
+      "title": "客户文档说明",
+      "summary": "客户文档边界与角色入口。",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "start",
+      "order": 1,
+      "page": "view/README.html"
+    },
+    {
+      "id": "efinity-vibe-harness",
+      "title": "Efinity Vibe Coding Harness",
+      "summary": "EvoVerse Harness 把 Agent 的“完成”声明绑定到真实工程 diff 和确定性工具证据。MCP、CLI、",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 10,
+      "page": "view/efinity/Efinity-Vibe-Coding-Harness.html"
+    },
+    {
+      "id": "install-trae",
+      "title": "Trae 安装与首次配置",
+      "summary": "默认宿主的完整安装流程。",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "install",
+      "order": 10,
+      "page": "view/installation/Trae安装指南.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-0",
+      "title": "WS-E1 SD 到 CSI-2 总览",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 10,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/README.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-stage0",
+      "title": "00 建立 Stage0 物理 Harness",
+      "summary": "从空目录建立 WS-E1 的 C4 物理边界。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 11,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/00-stage0-harness.html"
+    },
+    {
+      "id": "rk3588-nl-panorama",
+      "title": "EvoVerse 与 RK3588：从自然语言意图到板端应用",
+      "summary": "知识总览：Core/Adapter/Catalog 分工、从意图到板端证据的完整链路、当前能力边界与环境部署。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 11,
+      "page": "view/rk3588/EvoVerse-RK3588自然语言开发架构与部署全景.html"
+    },
+    {
+      "id": "install-vscode",
+      "title": "VS Code 安装差异",
+      "summary": "使用 VS Code 时需要调整的宿主步骤。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "install",
+      "order": 11,
+      "page": "view/installation/VSCode安装指南.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-1",
+      "title": "01 物料分析",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 12,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/01-material-analysis.html"
+    },
+    {
+      "id": "rk3588-soc-three-loops",
+      "title": "SoC 应用系统三循环方法",
+      "summary": "架构与方法参考：SoC Core/Provider 分层、三条循环（环境与平台 / 软件与应用 / 镜像与板卡激活）的输入、冻结产物、纠错流与客户决策点。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 12,
+      "page": "view/rk3588/SoC应用系统三循环方法.html"
+    },
+    {
+      "id": "customer-deploy",
+      "title": "客户安装与部署",
+      "summary": "从客户 ZIP 完成安装、首次设置和验收。",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "install",
+      "order": 12,
+      "page": "view/installation/部署指南.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-2",
+      "title": "02 冻结规格",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 13,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/02-system-specification.html"
+    },
+    {
+      "id": "rk3588-capability-closure-reference",
+      "title": "RK3588 能力与软件闭包参考",
+      "summary": "12 条能力链资格矩阵、三条无板旅程的软件闭包构成、镜像 7 件套与五阶梯 readiness 判定规则。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 13,
+      "page": "view/rk3588/RK3588-能力与软件闭包参考.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-3",
+      "title": "03 生成 IP 与受控 RTL",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 14,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/03-hardware-generation.html"
+    },
+    {
+      "id": "efinity-adapter-guide",
+      "title": "Efinity Adapter 使用指南",
+      "summary": "Workbench 六 Tab、编译流程、纯 CLI 调试闭环与命令清单。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 14,
+      "page": "view/adapters/Efinity-Adapter使用指南.html"
+    },
+    {
+      "id": "rk3588-adapter-guide",
+      "title": "RK3588 Adapter 使用指南",
+      "summary": "BSP Profile、Workbench、四阶段交叉编译、固件打包与当前边界。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 14,
+      "page": "view/adapters/RK3588-Adapter使用指南.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-4",
+      "title": "04 Sapphire 固件",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 15,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/04-firmware-generation.html"
+    },
+    {
+      "id": "rk3588-platform-development",
+      "title": "RK3588 Platform Development 使用指南",
+      "summary": "统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。",
+      "product": "rk3588-adapter",
+      "type": "task-guide",
+      "task": "adapter",
+      "order": 15,
+      "page": "view/rk3588/Platform-Development使用指南.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-5",
+      "title": "05 SDK 集成",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 16,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/05-sdk-integration.html"
+    },
+    {
+      "id": "rk3588-flow",
+      "title": "RK3588 开发全流程指南",
+      "summary": "从准备 WS-E2 开发环境，到自然语言生成工程、编译应用并部署到板卡的完整路径。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 16,
+      "page": "view/rk3588/RK3588-开发全流程指南.html"
+    },
+    {
+      "id": "skill-board-create",
+      "title": "Skill：从原理图创建板卡",
+      "summary": "用 evoverse-board-create 技能从 PDF 原理图生成板卡目录数据。",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 16,
+      "page": "view/skills/evoverse-board-create.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-6",
+      "title": "06 编译与显示验证",
+      "summary": "按步骤在 Trae 中完成工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 17,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/06-build-and-display-verification.html"
+    },
+    {
+      "id": "engineering-workbench-guide",
+      "title": "Engineering Workbench 使用指南",
+      "summary": "三循环工程工具链（PDF 原理图→环境→应用）的 Workbench 接入：状态投影、显式动作、CLI 命令与诚实性边界。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk",
+      "order": 17,
+      "page": "view/sdk/Engineering-Workbench使用指南.html"
+    },
+    {
+      "id": "rk3588-offline-environment",
+      "title": "RK3588 离线环境部署指南",
+      "summary": "WS-E2 双离线包的获取、固定目录、一键部署、健康状态、安装位置和故障处理。",
+      "product": "rk3588-adapter",
+      "type": "guide",
+      "task": "adapter",
+      "order": 17,
+      "page": "view/rk3588/RK3588-离线环境部署指南.html"
+    },
+    {
+      "id": "skill-efinity-project",
+      "title": "Skill：自然语言配置 Efinity 工程",
+      "summary": "用自然语言新建或修改 Efinity 原生工程，并用当前工具链编译结果验收。",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 17,
+      "page": "view/skills/efinity-project.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-7",
+      "title": "07 Skills 与 MCP",
+      "summary": "先生成硬件 IP，再逐项完成 RTL 门禁。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 18,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/07-skills-and-mcp.html"
+    },
+    {
+      "id": "skill-netlist-debug",
+      "title": "Skill：自然语言网表调试",
+      "summary": "在 Trae 对话里描述要观察的信号，从编译后网表选点并完成调试编译。",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 18,
+      "page": "view/skills/Efinity-Netlist-Debug-Skill.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-8",
+      "title": "08 整理工程并交付",
+      "summary": "先预览、确认，再安全整理工程。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 19,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/08-project-cleanup.html"
+    },
+    {
+      "id": "rk3588-vendor-build-contract",
+      "title": "RK3588 vendor 构建契约：u-boot 与 kernel",
+      "summary": "vendor 源码树的可复现构建契约：宿主依赖清单、kernel merge_config/O= 契约、u-boot -Werror×gcc13 兼容、bl31.elf/tee.bin 硬编码拷贝、idbloader 手工打包与 Android bootimg 流程；ws-e2 公开源 BSP 组装的工作样例。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 19,
+      "page": "view/rk3588/RK3588-vendor构建契约-u-boot与kernel.html"
+    },
+    {
+      "id": "skill-firmware-builder",
+      "title": "Skill：构建板卡固件镜像（可选）",
+      "summary": "用户明确要求时从 Board Platform Pack 构建板卡固件镜像；构建成功不等于启动资格。",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 19,
+      "page": "view/skills/evoverse-firmware-builder.html"
+    },
+    {
+      "id": "ws-e2-fpga-rk3588-system",
+      "title": "FPGA + RK3588 系统意图教程（WS-E2 双芯片）",
+      "summary": "一个系统意图：功能拆分与芯片分配、接口契约、两芯片并行实现、CHIP/SYSTEM composition 与证据边界。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "system-project",
+      "order": 20,
+      "page": "view/learn/ws-e2-fpga-rk3588-system/README.html"
+    },
+    {
+      "id": "rk3588-dev-env",
+      "title": "RK3588 最小可交叉编译环境（Windows + WSL2）",
+      "summary": "为 vibe coding 而设的 RK3588 AArch64 交叉编译最小基线。**不含** SDK 全量构建/烧录",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 20,
+      "page": "view/rk3588/dev-env/README.html"
+    },
+    {
+      "id": "ws-e2-rk3588-minimal-tutorial",
+      "title": "WS-E2 RK3588J 最小系统自然语言教程",
+      "summary": "从安装扩展、准备离线环境，到用自然语言生成并编译 WS-E2 最小系统。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-minimal-system",
+      "order": 21,
+      "page": "view/learn/ws-e2-rk3588-minimal/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-ubuntu-camera-npu",
+      "title": "WS-E2 教程：Ubuntu 相机 + NPU 旅程",
+      "summary": "自然语言意图驱动的 Ubuntu 22.04 + MIPI 相机 + NPU 推理 + 显示旅程；含相机 Delta 负路径与诚实硬件边界。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-camera-npu",
+      "order": 22,
+      "page": "view/learn/ws-e2-rk3588-ubuntu-camera-npu/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-buildroot-production-vision",
+      "title": "WS-E2 教程：Buildroot 生产视觉旅程",
+      "summary": "vendor Buildroot 基线的生产级视觉固件旅程：最小 rootfs、同源闭包与 recovery 门。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-production-vision",
+      "order": 23,
+      "page": "view/learn/ws-e2-rk3588-buildroot-production-vision/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-vpu-file-transcode",
+      "title": "WS-E2 教程：VPU 文件转码旅程",
+      "summary": "使用 RK3588 VPU 完成文件解码、处理与重新编码，理解 MPP、FFmpeg 和 GStreamer 的组合方式。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-vpu-transcode",
+      "order": 24,
+      "page": "view/learn/ws-e2-rk3588-vpu-file-transcode/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-board-activation",
+      "title": "WS-E2 教程：板卡激活旅程",
+      "summary": "把已构建的镜像安全部署到 WS-E2，完成设备选择、写入、启动检查与失败回滚。",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-board-activation",
+      "order": 25,
+      "page": "view/learn/ws-e2-rk3588-board-activation/README.html"
+    },
+    {
+      "id": "rk3588-board-form-matrix",
+      "title": "RK3588 板卡形态矩阵",
+      "summary": "module+carrier 与 standalone 单板两种 Catalog 目录形态的布局对照、SDK/Catalog 全部消费点锚点与新板形态决策指引。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 26,
+      "page": "view/rk3588/RK3588-板卡形态矩阵.html"
+    },
+    {
+      "id": "rk3588-on-device-dev-access",
+      "title": "RK3588 板端开发接入指南",
+      "summary": "WS-E2 与 WED-23588 的两条开发入口路径（厂商镜像/自研 pack 镜像）、客户网络接入、依赖两种来源与证据分层语义。",
+      "product": "rk3588-adapter",
+      "type": "task-guide",
+      "task": "adapter",
+      "order": 27,
+      "page": "view/rk3588/RK3588-板端开发接入指南.html"
+    },
+    {
+      "id": "rk3588-dev-image-recovery",
+      "title": "RK3588 开发镜像与恢复说明",
+      "summary": "Board Platform Pack Builder 镜像产物、当前候选镜像的如实边界、烧录方式与 loader/maskrom 恢复路径。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 28,
+      "page": "view/rk3588/RK3588-开发镜像与恢复说明.html"
+    },
+    {
+      "id": "rk3588-compat-dependency-list",
+      "title": "RK3588 兼容与依赖清单",
+      "summary": "WS-E2 与 WED-23588 的逐板锁定组件版本、构建工具链、依赖锁约束与如实未验证项。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 29,
+      "page": "view/rk3588/RK3588-兼容与依赖清单.html"
+    },
+    {
+      "id": "rk3588-device-acceptance-log",
+      "title": "RK3588 真机验收记录",
+      "summary": "真机资格判定规则（可交付/单机联调候选）、12 项验收清单模板与两块板当前的真实验证状态。",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 30,
+      "page": "view/rk3588/RK3588-真机验收记录.html"
+    },
+    {
+      "id": "rtl-baseline-bootstrap",
+      "title": "工作树资产与 RTL 基线",
+      "summary": "asset.observe / asset.adopt 如何观察工作树、把自由代码纳入受管候选，以及 catalog 物料的只读基线边界。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 68,
+      "page": "view/sdk/rtl-baseline-bootstrap.html"
+    },
+    {
+      "id": "sdk-overview",
+      "title": "EvoVerse SDK 详细说明",
+      "summary": "SDK 是什么、组件构成、能力总览与典型开发闭环。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk-reference",
+      "order": 69,
+      "page": "view/sdk/SDK详细说明.html"
+    },
+    {
+      "id": "full-manual",
+      "title": "SDK 功能参考手册",
+      "summary": "熟悉主流程后按功能查询，不作为入门必读。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk-reference",
+      "order": 70,
+      "page": "view/sdk/用户使用手册.html"
+    },
+    {
+      "id": "spec-driven-verification",
+      "title": "规格驱动的分层仿真与 Vibe Coding",
+      "summary": "冻结规格、生成候选 RTL、规则检查、仿真和提升的受控流程。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 71,
+      "page": "view/guides/规格驱动分层仿真.html"
+    },
+    {
+      "id": "design-assurance",
+      "title": "Design Assurance 规则与证据",
+      "summary": "确定性 RTL 规则、协议契约与仿真证据的判定边界。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 72,
+      "page": "view/design-assurance/README.html"
+    },
+    {
+      "id": "evoverse-design-spec-skill",
+      "title": "EvoVerse Design Spec Skill",
+      "summary": "从物料证据到可冻结规格和实施计划的受控 Skill。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk-reference",
+      "order": 73,
+      "page": "view/skills/EvoVerse-Design-Spec-Skill.html"
+    },
+    {
+      "id": "evoverse-rtl-skill",
+      "title": "EvoVerse RTL Skill",
+      "summary": "候选 RTL、Design Assurance、仿真隔离和提升的受控 Skill。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 74,
+      "page": "view/skills/EvoVerse-RTL-Skill.html"
+    },
+    {
+      "id": "efinity-errors",
+      "title": "Efinity 常见编译错误",
+      "summary": "按错误现象查询原因和原生修复路径。",
+      "product": "efinity-adapter",
+      "type": "troubleshooting",
+      "task": "build",
+      "order": 80,
+      "page": "view/efinity/Efinity常见编译错误排查.html"
+    },
+    {
+      "id": "efinity-tools",
+      "title": "Efinity 工具链参考",
+      "summary": "Efinity 2026.1 命令、参数及 Adapter 隔离运行域的权威参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "efinity",
+      "order": 90,
+      "page": "view/efinity/Efinity工具链参考.html"
+    },
+    {
+      "id": "efinity-design",
+      "title": "Efinity 设计规范",
+      "summary": "RTL、复位、CDC、SDC 和仿真规范。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 91,
+      "page": "view/efinity/Efinity设计规范.html"
+    },
+    {
+      "id": "efinity-isf",
+      "title": "Efinity ISF 语法参考",
+      "summary": "接口、引脚和资源约束语法。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 92,
+      "page": "view/efinity/Efinity-ISF语法参考.html"
+    },
+    {
+      "id": "efinity-xml",
+      "title": "Efinity XML Schema 参考",
+      "summary": "工程 XML 的原生字段和结构。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "project",
+      "order": 93,
+      "page": "view/efinity/Efinity-XML工程文件Schema参考.html"
+    },
+    {
+      "id": "efinity-api",
+      "title": "Efinity DesignAPI 集成",
+      "summary": "事务式接口修改与 DRC 流程。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 94,
+      "page": "view/efinity/Efinity设计API集成.html"
+    },
+    {
+      "id": "efinity-timing",
+      "title": "Efinity 时序分析指南",
+      "summary": "STA、WNS/TNS 和关键路径参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 95,
+      "page": "view/efinity/时序分析指南.html"
+    },
+    {
+      "id": "efinity-build-review-skill",
+      "title": "Efinity AI 工程感知编译评审",
+      "summary": "客户原生工程评审、证据等级、源码关联、安全建议与脱敏导出。",
+      "product": "efinity-adapter",
+      "type": "task-guide",
+      "task": "timing",
+      "order": 95.5,
+      "page": "view/skills/efinity-build-review.html"
+    },
+    {
+      "id": "efinity-optimize",
+      "title": "Efinity 优化策略参考",
+      "summary": "时序和资源优化策略。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 96,
+      "page": "view/efinity/Efinity优化设计.html"
+    },
+    {
+      "id": "efinity-program",
+      "title": "Efinity 编程与烧录参考",
+      "summary": "Programmer 调用和设备操作。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "program-debug",
+      "order": 97,
+      "page": "view/efinity/Efinity编程与烧录指南.html"
+    },
+    {
+      "id": "cdc-patterns",
+      "title": "FPGA CDC 模式",
+      "summary": "跨时钟域设计模式。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 98,
+      "page": "view/efinity/FPGA-CDC模式.html"
+    },
+    {
+      "id": "efinity-coding",
+      "title": "Efinity RTL 编码风格",
+      "summary": "Verilog/SystemVerilog 规则速查。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 99,
+      "page": "view/efinity/Efinity编码风格.html"
+    },
+    {
+      "id": "efinity-debugger",
+      "title": "Efinity Debugger 参考",
+      "summary": "片上调试工具入口与操作边界。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "program-debug",
+      "order": 100,
+      "page": "view/efinity/Efinity-Debugger参考.html"
+    },
+    {
+      "id": "interface-designer",
+      "title": "Interface Designer 参考",
+      "summary": "原生接口设计器操作参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 101,
+      "page": "view/efinity/Efinity-Interface-Designer参考.html"
+    },
+    {
+      "id": "ip-manager",
+      "title": "Efinity IP Manager 指南",
+      "summary": "生成和管理 Efinity IP。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "ip",
+      "order": 102,
+      "page": "view/efinity/Efinity-IP-Manager使用指南.html"
+    },
+    {
+      "id": "pll-clocks",
+      "title": "PLL 与时钟设计",
+      "summary": "PLL、时钟资源和约束参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 103,
+      "page": "view/efinity/Efinity-PLL与时钟设计.html"
+    },
+    {
+      "id": "version-migration",
+      "title": "Efinity 版本迁移",
+      "summary": "升级工具链时核对工程与 IP。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "migration",
+      "order": 104,
+      "page": "view/efinity/Efinity版本迁移指南.html"
+    },
+    {
+      "id": "reference-index",
+      "title": "Efinity 参考设计索引",
+      "summary": "按用途查找官方参考设计。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "examples",
+      "order": 105,
+      "page": "view/efinity/Efinity参考设计索引.html"
+    },
+    {
+      "id": "embedded-ide",
+      "title": "Efinity 嵌入式 IDE 参考",
+      "summary": "RISC-V 软件工具入口。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "software",
+      "order": 106,
+      "page": "view/efinity/Efinity-嵌入式IDE参考.html"
+    },
+    {
+      "id": "generic-simulation",
+      "title": "Efinity 通用仿真流程",
+      "summary": "通用 RTL 与 IP 仿真路径。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "simulation",
+      "order": 107,
+      "page": "view/efinity/Efinity通用仿真流程.html"
+    },
+    {
+      "id": "sta-basics",
+      "title": "FPGA STA 基础",
+      "summary": "Setup、Hold、Slack、Skew 与 Jitter。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 108,
+      "page": "view/efinity/FPGA-STA基础.html"
+    },
+    {
+      "id": "io-timing",
+      "title": "FPGA I/O 时序约束",
+      "summary": "输入输出延时和板级接口约束。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 109,
+      "page": "view/efinity/FPGA-IO时序约束.html"
+    },
+    {
+      "id": "catalog-materials",
+      "title": "Catalog 物料与获取",
+      "summary": "板卡/Jacket/Demo/IP 物料的授权同步流程、本地位置与常见状态（不含具体板卡规格）。",
+      "product": "boards",
+      "type": "reference",
+      "task": "boards",
+      "order": 300,
+      "page": "view/guides/catalog-materials.html"
+    },
+    {
+      "id": "custom-board-ingest",
+      "title": "自定义板卡入库",
+      "summary": "客户自有板卡进入本地 Catalog 的两条路径（手写 Board Material / import-local 导入）、最小物料、宽松模式边界与常见状态。",
+      "product": "boards",
+      "type": "reference",
+      "task": "boards",
+      "order": 301,
+      "page": "view/guides/自定义板卡入库.html"
+    },
+    {
+      "id": "efinity-helper-tools",
+      "title": "Efinity 辅助工具与脚本参考",
+      "summary": "ftdi_program、flashshell、efx_bram_edit 等辅助工具与安装内脚本资产的权威参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "program-debug",
+      "order": 905,
+      "page": "view/efinity/Efinity辅助工具与脚本参考.html"
+    },
+    {
+      "id": "efinity-file-sdc-artifacts",
+      "title": "Efinity 文件格式：SDC 与报告产物",
+      "summary": "SDC 命令官方全集、tool_report 报告结构与编译产物词汇表、消息 ID 精选。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 925,
+      "page": "view/efinity/Efinity文件格式-SDC与报告产物.html"
+    },
+    {
+      "id": "efinity-file-peri-xml",
+      "title": "Efinity 文件格式：peri.xml",
+      "summary": "peri_design_db 命名空间、域属性全表与 bootstrap/重放两阶段契约。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "project",
+      "order": 935,
+      "page": "view/efinity/Efinity文件格式-peri.xml.html"
+    },
+    {
+      "id": "efinity-designapi-reference",
+      "title": "Efinity DesignAPI 方法参考",
+      "summary": "DesignAPI 全方法签名、efx_run_pt_unified 流程与 ISF 执行模型的详尽权威。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 945,
+      "page": "view/efinity/Efinity-DesignAPI方法参考.html"
+    },
+    {
+      "id": "efinity-debug-guide",
+      "title": "Efinity 片上调试指南",
+      "summary": "标记信号、两次编译、触发采集、VIO 与调试痕迹清理的完整闭环。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "program-debug",
+      "order": 975,
+      "page": "view/efinity/Efinity-片上调试指南.html"
+    },
+    {
+      "id": "efinity-hardip-pll-osc",
+      "title": "Efinity 硬 IP：PLL 与 OSC 参考",
+      "summary": "PLL/OSC 硬核创建三件套、60+ 属性全表与时钟计算 API。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 1035,
+      "page": "view/efinity/Efinity硬IP-PLL与OSC参考.html"
+    },
+    {
+      "id": "efinity-hardip-ddr",
+      "title": "Efinity 硬 IP：DDR 参考",
+      "summary": "DDR 硬核属性全表（含 AXI 端口配置）与 preset API。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 1036,
+      "page": "view/efinity/Efinity硬IP-DDR参考.html"
+    },
+    {
+      "id": "efinity-hardip-iface-jtag",
+      "title": "Efinity 硬 IP：接口与 JTAG 参考",
+      "summary": "LVDS/MIPI/JTAG 硬核属性全表、bank 电压共存规则与 ISF 模板。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "constraints",
+      "order": 1037,
+      "page": "view/efinity/Efinity硬IP-接口与JTAG参考.html"
+    },
+    {
+      "id": "efinity-official-docs-map",
+      "title": "Efinity 官方文档地图",
+      "summary": "安装内 doc 与 sim_models 的主题地图、按问题查文档指南与仿真模型证据链。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "efinity",
+      "order": 1055,
+      "page": "view/efinity/Efinity官方文档地图.html"
+    },
+    {
+      "id": "efinity-device-db-arch",
+      "title": "Efinity 器件数据库与架构数据",
+      "summary": "JTAG IDCODE 总表、arch 数据格式判定、flash loader 与 security 流程。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "efinity",
+      "order": 1065,
+      "page": "view/efinity/Efinity器件数据库与架构数据.html"
+    },
+    {
+      "id": "clock-cookbook",
+      "title": "FPGA 时钟约束 Cookbook",
+      "summary": "主时钟和生成时钟约束模板。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 1091,
+      "page": "view/efinity/FPGA-时钟约束Cookbook.html"
+    },
+    {
+      "id": "exception-cookbook",
+      "title": "FPGA 时序例外 Cookbook",
+      "summary": "多周期、伪路径和例外约束。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 1092,
+      "page": "view/efinity/FPGA-时序例外Cookbook.html"
+    },
+    {
+      "id": "retiming",
+      "title": "FPGA Retiming 与 Pipelining",
+      "summary": "流水线和重定时设计参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "timing",
+      "order": 1093,
+      "page": "view/efinity/FPGA-Retiming与Pipelining.html"
+    },
+    {
+      "id": "metastability",
+      "title": "FPGA MTBF 与亚稳态",
+      "summary": "同步器可靠性与 MTBF 分析。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 1094,
+      "page": "view/efinity/FPGA-MTBF与Metastability.html"
+    },
+    {
+      "id": "sapphire-config",
+      "title": "Sapphire SoC 配置",
+      "summary": "Sapphire SoC 和软件配置参考。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "soc",
+      "order": 1095,
+      "page": "view/efinity/Sapphire-SoC配置指南.html"
+    },
+    {
+      "id": "dma-regmap",
+      "title": "DMA 寄存器映射",
+      "summary": "evoverse-dma 寄存器速查。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "registers",
+      "order": 1096,
+      "page": "view/efinity/DMA寄存器映射.html"
+    },
+    {
+      "id": "mipi-regmap",
+      "title": "MIPI RX 寄存器映射",
+      "summary": "mipi-rx 寄存器速查。",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "registers",
+      "order": 1097,
+      "page": "view/efinity/MIPI接收寄存器映射.html"
+    }
+  ],
+  "cases": []
+}

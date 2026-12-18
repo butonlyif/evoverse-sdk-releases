@@ -1,0 +1,863 @@
+{
+  "schema_version": "1.0",
+  "locale": "en",
+  "products": [
+    {
+      "id": "sdk",
+      "label": "EvoVerse SDK"
+    },
+    {
+      "id": "tutorials",
+      "label": "Tutorials"
+    },
+    {
+      "id": "efinity-adapter",
+      "label": "Efinity Adapter"
+    },
+    {
+      "id": "rk3588-adapter",
+      "label": "RK3588 Adapter"
+    },
+    {
+      "id": "skills",
+      "label": "Skills"
+    },
+    {
+      "id": "boards",
+      "label": "Boards and Materials"
+    }
+  ],
+  "documents": [
+    {
+      "id": "start-here",
+      "title": "Start Here",
+      "summary": "A single linear onboarding path (29 steps): from installation to vibe coding + a passing build.",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "start",
+      "order": 0,
+      "page": "view/START-HERE.html"
+    },
+    {
+      "id": "docs-home",
+      "title": "Customer Documentation Guide",
+      "summary": "What the customer documentation covers and where each role enters.",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "start",
+      "order": 1,
+      "page": "view/README.html"
+    },
+    {
+      "id": "efinity-vibe-harness",
+      "title": "Efinity Vibe Coding Harness",
+      "summary": "The EvoVerse harness binds the agent's \"done\" claims to real project diffs and deterministic tool evidence via MCP, CLI and build receipts.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 10,
+      "page": "view/efinity/vibe-coding-harness.html"
+    },
+    {
+      "id": "install-trae",
+      "title": "Trae Installation and First-Time Setup",
+      "summary": "The full installation flow for the default host.",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "install",
+      "order": 10,
+      "page": "view/installation/trae-install-guide.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-0",
+      "title": "WS-E1 SD to CSI-2 Overview",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 10,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/README.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-stage0",
+      "title": "00 Build the Stage0 Physical Harness",
+      "summary": "Establish the WS-E1 C4 physical boundary from an empty directory.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 11,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/00-stage0-harness.html"
+    },
+    {
+      "id": "rk3588-nl-panorama",
+      "title": "EvoVerse and RK3588: From Natural-Language Intent to On-Board Application",
+      "summary": "Knowledge overview: the Core/Adapter/Catalog split, the full chain from intent to board-side evidence, current capability boundaries and environment deployment.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 11,
+      "page": "view/rk3588/nl-panorama.html"
+    },
+    {
+      "id": "install-vscode",
+      "title": "VS Code Installation Differences",
+      "summary": "Host steps to adjust when using VS Code.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "install",
+      "order": 11,
+      "page": "view/installation/vscode-install-guide.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-1",
+      "title": "01 Material Analysis",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 12,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/01-material-analysis.html"
+    },
+    {
+      "id": "customer-deploy",
+      "title": "Customer Installation and Deployment",
+      "summary": "Install, set up and accept from the customer ZIP.",
+      "product": "sdk",
+      "type": "task-guide",
+      "task": "install",
+      "order": 12,
+      "page": "view/installation/deployment-guide.html"
+    },
+    {
+      "id": "rk3588-soc-three-loops",
+      "title": "SoC Application System Three-Loop Method",
+      "summary": "Architecture and method reference: SoC Core/Provider layering and the three loops (environment & platform / software & application / image & board activation) with inputs, frozen outputs, correction flows and customer decisions.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 12,
+      "page": "view/rk3588/soc-three-loops.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-2",
+      "title": "02 Freeze the Specification",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 13,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/02-system-specification.html"
+    },
+    {
+      "id": "rk3588-capability-closure-reference",
+      "title": "RK3588 Capability and Software Closure Reference",
+      "summary": "The 12 capability-chain qualification matrix, the software closures of the three no-board journeys, and the image seven-piece closure with five-stage readiness rules.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 13,
+      "page": "view/rk3588/capability-closure-reference.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-3",
+      "title": "03 Generate IP and Controlled RTL",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 14,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/03-hardware-generation.html"
+    },
+    {
+      "id": "efinity-adapter-guide",
+      "title": "Efinity Adapter Guide",
+      "summary": "The six Workbench tabs, the build flow, the pure-CLI debug loop and the command list.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 14,
+      "page": "view/adapters/efinity-adapter-guide.html"
+    },
+    {
+      "id": "rk3588-adapter-guide",
+      "title": "RK3588 Adapter Guide",
+      "summary": "BSP profiles, the Workbench surface, four-stage cross-compilation, firmware packaging and current boundaries.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 14,
+      "page": "view/adapters/rk3588-adapter-guide.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-4",
+      "title": "04 Sapphire Firmware",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 15,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/04-firmware-generation.html"
+    },
+    {
+      "id": "rk3588-platform-development",
+      "title": "RK3588 Platform Development Guide",
+      "summary": "The Deliver journey, SoC profile matrix, and the online/offline/no-board/AI-model workflows of one Platform Release, with explicit software and hardware evidence boundaries.",
+      "product": "rk3588-adapter",
+      "type": "task-guide",
+      "task": "adapter",
+      "order": 15,
+      "page": "view/rk3588/platform-development-guide.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-5",
+      "title": "05 SDK Integration",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 16,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/05-sdk-integration.html"
+    },
+    {
+      "id": "rk3588-flow",
+      "title": "RK3588 Development Flow Guide",
+      "summary": "The complete path from preparing a WS-E2 development environment to generating, compiling and deploying an application in natural language.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 16,
+      "page": "view/rk3588/development-flow.html"
+    },
+    {
+      "id": "skill-board-create",
+      "title": "Skill: Create a Board from a Schematic",
+      "summary": "Generate board catalog data from PDF schematics with the evoverse-board-create Skill.",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 16,
+      "page": "view/skills/board-create-skill.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-6",
+      "title": "06 Build and Display Verification",
+      "summary": "Complete the project step by step in Trae.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 17,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/06-build-and-display-verification.html"
+    },
+    {
+      "id": "rk3588-offline-environment",
+      "title": "RK3588 Offline Environment Deployment Guide",
+      "summary": "Obtaining the WS-E2 dual offline packages, the fixed directory, one-shot deployment, health states, install locations and troubleshooting.",
+      "product": "rk3588-adapter",
+      "type": "guide",
+      "task": "adapter",
+      "order": 17,
+      "page": "view/rk3588/offline-environment-deployment.html"
+    },
+    {
+      "id": "skill-efinity-project",
+      "title": "Skill: Configure an Efinity Project in Natural Language",
+      "summary": "Create or modify a native Efinity project in natural language and accept it with a real toolchain build.",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 17,
+      "page": "view/skills/efinity-project-skill.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-7",
+      "title": "07 Skills and MCP",
+      "summary": "Generate the hardware IP first, then clear the RTL gates one by one.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 18,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/07-skills-and-mcp.html"
+    },
+    {
+      "id": "skill-netlist-debug",
+      "title": "Skill: Natural-Language Netlist Debug",
+      "summary": "Describe the signals to observe in a Trae conversation, select probes from the compiled netlist, and complete the debug compile.",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 18,
+      "page": "view/skills/efinity-netlist-debug.html"
+    },
+    {
+      "id": "ws-e1-sd-ddr-csi2-8",
+      "title": "08 Tidy Up and Deliver the Project",
+      "summary": "Preview, confirm, then tidy the project safely.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "project",
+      "order": 19,
+      "page": "view/learn/ws-e1-sd-ddr-csi2/08-project-cleanup.html"
+    },
+    {
+      "id": "skill-firmware-builder",
+      "title": "Skill: Build a Board Firmware Image (optional)",
+      "summary": "Build a board firmware image from a Board Platform Pack when the user explicitly asks; a successful build is not a boot qualification.",
+      "product": "skills",
+      "type": "reference",
+      "task": "skills",
+      "order": 19,
+      "page": "view/skills/firmware-builder-skill.html"
+    },
+    {
+      "id": "ws-e2-fpga-rk3588-system",
+      "title": "FPGA + RK3588 System-Intent Tutorial (WS-E2 Dual-Chip)",
+      "summary": "One system intent: functional breakdown and chip allocation, interface contract, parallel chip work, CHIP/SYSTEM composition, and evidence boundaries.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "system-project",
+      "order": 20,
+      "page": "view/learn/ws-e2-fpga-rk3588-system/README.html"
+    },
+    {
+      "id": "rk3588-dev-env",
+      "title": "RK3588 Minimal Cross-Compilation Environment (Windows + WSL2)",
+      "summary": "The minimal RK3588 AArch64 cross-compilation baseline built for vibe coding. Not for full SDK build or flashing.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 20,
+      "page": "view/rk3588/dev-env/README.html"
+    },
+    {
+      "id": "ws-e2-rk3588-minimal-tutorial",
+      "title": "WS-E2 RK3588J Minimal-System Natural-Language Tutorial",
+      "summary": "Install the extensions, prepare the offline environment, then generate and compile a WS-E2 minimal system in natural language.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-minimal-system",
+      "order": 21,
+      "page": "view/learn/ws-e2-rk3588-minimal/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-ubuntu-camera-npu",
+      "title": "WS-E2 Tutorial: Ubuntu Camera + NPU Journey",
+      "summary": "A natural-language intent journey for Ubuntu 22.04 + MIPI camera + NPU inference + display, including the camera-delta negative path and honest hardware boundaries.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-camera-npu",
+      "order": 22,
+      "page": "view/learn/ws-e2-rk3588-ubuntu-camera-npu/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-buildroot-production-vision",
+      "title": "WS-E2 Tutorial: Buildroot Production Vision Journey",
+      "summary": "A production-grade vision firmware journey from the vendor Buildroot baseline: minimal rootfs, same-origin closures and the recovery gate.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-production-vision",
+      "order": 23,
+      "page": "view/learn/ws-e2-rk3588-buildroot-production-vision/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-vpu-file-transcode",
+      "title": "WS-E2 Tutorial: VPU File Transcode Journey",
+      "summary": "Decode, process and re-encode a file with the RK3588 VPU while learning how MPP, FFmpeg and GStreamer fit together.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-vpu-transcode",
+      "order": 24,
+      "page": "view/learn/ws-e2-rk3588-vpu-file-transcode/README.html"
+    },
+    {
+      "id": "rk3588-tutorial-board-activation",
+      "title": "WS-E2 Tutorial: Board Activation Journey",
+      "summary": "Deploy a built image safely to WS-E2, including device selection, writing, boot checks and failure recovery.",
+      "product": "tutorials",
+      "type": "tutorial",
+      "task": "rk3588-board-activation",
+      "order": 25,
+      "page": "view/learn/ws-e2-rk3588-board-activation/README.html"
+    },
+    {
+      "id": "rtl-baseline-bootstrap",
+      "title": "Worktree Assets and the RTL Baseline",
+      "summary": "How asset.observe / asset.adopt watch the worktree, bring free-form code into managed candidates, and where catalog materials mark the read-only baseline boundary.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 68,
+      "page": "view/sdk/rtl-baseline-bootstrap.html"
+    },
+    {
+      "id": "sdk-overview",
+      "title": "EvoVerse SDK in Depth",
+      "summary": "What the SDK is, its components, capability overview and the typical development loop.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk-reference",
+      "order": 69,
+      "page": "view/sdk/sdk-overview.html"
+    },
+    {
+      "id": "full-manual",
+      "title": "SDK Function Reference Manual",
+      "summary": "Look things up by function once you know the main flow; not required onboarding reading.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk-reference",
+      "order": 70,
+      "page": "view/sdk/user-manual.html"
+    },
+    {
+      "id": "spec-driven-verification",
+      "title": "Specification-Driven Layered Simulation and Vibe Coding",
+      "summary": "The controlled flow: freeze the specification, generate candidate RTL, run rule checks, simulate and promote.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 71,
+      "page": "view/guides/spec-driven-simulation.html"
+    },
+    {
+      "id": "design-assurance",
+      "title": "Design Assurance Rules and Evidence",
+      "summary": "Decision boundaries for deterministic RTL rules, protocol contracts and simulation evidence.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 72,
+      "page": "view/design-assurance/README.html"
+    },
+    {
+      "id": "evoverse-design-spec-skill",
+      "title": "EvoVerse Design Spec Skill",
+      "summary": "The controlled Skill from material evidence to a freezable specification and an implementation plan.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk-reference",
+      "order": 73,
+      "page": "view/skills/design-spec-skill.html"
+    },
+    {
+      "id": "evoverse-rtl-skill",
+      "title": "EvoVerse RTL Skill",
+      "summary": "The controlled Skill for candidate RTL, Design Assurance, simulation isolation and promotion.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 74,
+      "page": "view/skills/rtl-skill.html"
+    },
+    {
+      "id": "efinity-errors",
+      "title": "Efinity Common Build Errors",
+      "summary": "Look up causes and native fix paths by error symptom.",
+      "product": "efinity-adapter",
+      "type": "troubleshooting",
+      "task": "build",
+      "order": 80,
+      "page": "view/efinity/common-build-errors.html"
+    },
+    {
+      "id": "efinity-tools",
+      "title": "Efinity Toolchain Reference",
+      "summary": "The authoritative reference for Efinity 2026.1 commands, parameters and the Adapter's isolated run domains.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 90,
+      "page": "view/efinity/toolchain-reference.html"
+    },
+    {
+      "id": "efinity-design",
+      "title": "Efinity Design Rules",
+      "summary": "RTL, reset, CDC, SDC and simulation rules.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 91,
+      "page": "view/efinity/design-rules.html"
+    },
+    {
+      "id": "efinity-isf",
+      "title": "Efinity ISF Syntax Reference",
+      "summary": "Interface, pin and resource-constraint syntax.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 92,
+      "page": "view/efinity/isf-syntax-reference.html"
+    },
+    {
+      "id": "efinity-xml",
+      "title": "Efinity XML Schema Reference",
+      "summary": "Native fields and structure of the project XML.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 93,
+      "page": "view/efinity/xml-project-schema.html"
+    },
+    {
+      "id": "efinity-api",
+      "title": "Efinity DesignAPI Integration",
+      "summary": "Transactional interface modification and the DRC flow.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 94,
+      "page": "view/efinity/designapi-integration.html"
+    },
+    {
+      "id": "efinity-timing",
+      "title": "Efinity Timing Analysis Guide",
+      "summary": "STA, WNS/TNS and the critical-path reference.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 95,
+      "page": "view/efinity/timing-analysis-guide.html"
+    },
+    {
+      "id": "efinity-build-review-skill",
+      "title": "Project-Aware Efinity AI Build Review",
+      "summary": "Customer-native project review, evidence levels, source correlation, safe advice, and redacted export.",
+      "product": "efinity-adapter",
+      "type": "task-guide",
+      "task": "timing",
+      "order": 95.5,
+      "page": "view/skills/efinity-build-review.html"
+    },
+    {
+      "id": "efinity-optimize",
+      "title": "Efinity Optimization Strategies",
+      "summary": "Timing and resource optimization strategies.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 96,
+      "page": "view/efinity/optimization-guide.html"
+    },
+    {
+      "id": "efinity-program",
+      "title": "Efinity Programming and Flash Reference",
+      "summary": "Programmer invocation and device operations.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 97,
+      "page": "view/efinity/programming-and-flash.html"
+    },
+    {
+      "id": "cdc-patterns",
+      "title": "FPGA CDC Patterns",
+      "summary": "Cross-clock-domain design patterns.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 98,
+      "page": "view/efinity/fpga-cdc-patterns.html"
+    },
+    {
+      "id": "efinity-coding",
+      "title": "Efinity RTL Coding Style",
+      "summary": "A quick reference of Verilog/SystemVerilog rules.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 99,
+      "page": "view/efinity/rtl-coding-style.html"
+    },
+    {
+      "id": "efinity-debugger",
+      "title": "Efinity Debugger Reference",
+      "summary": "The on-chip debug tool entry point and operating boundary.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 100,
+      "page": "view/efinity/debugger-reference.html"
+    },
+    {
+      "id": "interface-designer",
+      "title": "Interface Designer Reference",
+      "summary": "Operating reference for the native interface designer.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 101,
+      "page": "view/efinity/interface-designer-reference.html"
+    },
+    {
+      "id": "ip-manager",
+      "title": "Efinity IP Manager Guide",
+      "summary": "Generate and manage Efinity IP.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 102,
+      "page": "view/efinity/ip-manager-guide.html"
+    },
+    {
+      "id": "pll-clocks",
+      "title": "PLL and Clock Design",
+      "summary": "PLL, clock-resource and constraint reference.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 103,
+      "page": "view/efinity/pll-and-clock-design.html"
+    },
+    {
+      "id": "version-migration",
+      "title": "Efinity Version Migration",
+      "summary": "Check your project and IP when upgrading the toolchain.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 104,
+      "page": "view/efinity/version-migration-guide.html"
+    },
+    {
+      "id": "reference-index",
+      "title": "Efinity Reference Design Index",
+      "summary": "Find official reference designs by use case.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 105,
+      "page": "view/efinity/reference-design-index.html"
+    },
+    {
+      "id": "embedded-ide",
+      "title": "Efinity Embedded IDE Reference",
+      "summary": "The RISC-V software tool entry point.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 106,
+      "page": "view/efinity/embedded-ide-reference.html"
+    },
+    {
+      "id": "generic-simulation",
+      "title": "Efinity Generic Simulation Flow",
+      "summary": "The generic RTL and IP simulation path.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 107,
+      "page": "view/efinity/generic-simulation-flow.html"
+    },
+    {
+      "id": "sta-basics",
+      "title": "FPGA STA Basics",
+      "summary": "Setup, hold, slack, skew and jitter.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 108,
+      "page": "view/efinity/fpga-sta-basics.html"
+    },
+    {
+      "id": "io-timing",
+      "title": "FPGA I/O Timing Constraints",
+      "summary": "Input/output delays and board-level interface constraints.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 109,
+      "page": "view/efinity/fpga-io-timing-constraints.html"
+    },
+    {
+      "id": "catalog-materials",
+      "title": "Catalog Materials and How to Get Them",
+      "summary": "The authorized sync flow, local locations and common states of board/Jacket/Demo/IP materials (no specific board specs).",
+      "product": "boards",
+      "type": "reference",
+      "task": "boards",
+      "order": 300,
+      "page": "view/guides/catalog-materials.html"
+    },
+    {
+      "id": "custom-board-ingest",
+      "title": "Custom Board Ingest",
+      "summary": "Two paths for a customer-owned board to enter the local Catalog (hand-written Board Material / import-local), the minimum material, the relaxed-mode boundary and common states.",
+      "product": "boards",
+      "type": "reference",
+      "task": "boards",
+      "order": 301,
+      "page": "view/guides/custom-board-ingest.html"
+    },
+    {
+      "id": "efinity-helper-tools",
+      "title": "Efinity Helper Tools and Scripts Reference",
+      "summary": "The authoritative reference for helper tools such as ftdi_program, flashshell and efx_bram_edit, plus installed script assets.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 905,
+      "page": "view/efinity/helper-tools-and-scripts.html"
+    },
+    {
+      "id": "efinity-file-sdc-artifacts",
+      "title": "Efinity File Formats: SDC and Report Artifacts",
+      "summary": "The full official SDC command set, the tool_report structure, a compile-artifact glossary and selected message IDs.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 925,
+      "page": "view/efinity/file-formats-sdc-and-reports.html"
+    },
+    {
+      "id": "efinity-file-peri-xml",
+      "title": "Efinity File Formats: peri.xml",
+      "summary": "The peri_design_db namespace, the full domain-attribute table and the two-phase bootstrap/replay contract.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 935,
+      "page": "view/efinity/file-formats-peri-xml.html"
+    },
+    {
+      "id": "efinity-designapi-reference",
+      "title": "Efinity DesignAPI Method Reference",
+      "summary": "Every DesignAPI method signature, the efx_run_pt_unified flow and the ISF execution model in depth.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 945,
+      "page": "view/efinity/designapi-reference.html"
+    },
+    {
+      "id": "efinity-debug-guide",
+      "title": "Efinity On-Chip Debug Guide",
+      "summary": "The complete loop: marking signals, the two-pass build, trigger capture, VIO and debug-residue cleanup.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 975,
+      "page": "view/efinity/on-chip-debug-guide.html"
+    },
+    {
+      "id": "efinity-hardip-pll-osc",
+      "title": "Efinity Hard IP: PLL and OSC Reference",
+      "summary": "The PLL/OSC hard-IP creation trio, the 60+ attribute table and the clock-calculation API.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1035,
+      "page": "view/efinity/hard-ip-pll-osc.html"
+    },
+    {
+      "id": "efinity-hardip-ddr",
+      "title": "Efinity Hard IP: DDR Reference",
+      "summary": "The full DDR hard-IP attribute table (including AXI port configuration) and the preset API.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1036,
+      "page": "view/efinity/hard-ip-ddr.html"
+    },
+    {
+      "id": "efinity-hardip-iface-jtag",
+      "title": "Efinity Hard IP: Interfaces and JTAG Reference",
+      "summary": "The LVDS/MIPI/JTAG hard-IP attribute tables, bank-voltage coexistence rules and ISF templates.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1037,
+      "page": "view/efinity/hard-ip-interfaces-jtag.html"
+    },
+    {
+      "id": "efinity-official-docs-map",
+      "title": "Efinity Official Documentation Map",
+      "summary": "A topic map of the installed doc and sim_models trees, a problem-to-document lookup guide and the simulation-model evidence chain.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1055,
+      "page": "view/efinity/official-docs-map.html"
+    },
+    {
+      "id": "efinity-device-db-arch",
+      "title": "Efinity Device Database and Architecture Data",
+      "summary": "The JTAG IDCODE master table, arch-data format rules, flash loaders and the security flow.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1065,
+      "page": "view/efinity/device-db-and-architecture.html"
+    },
+    {
+      "id": "clock-cookbook",
+      "title": "FPGA Clock Constraints Cookbook",
+      "summary": "Primary- and generated-clock constraint templates.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 1091,
+      "page": "view/efinity/fpga-clock-constraints-cookbook.html"
+    },
+    {
+      "id": "exception-cookbook",
+      "title": "FPGA Timing Exceptions Cookbook",
+      "summary": "Multicycle paths, false paths and exception constraints.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 1092,
+      "page": "view/efinity/fpga-timing-exceptions-cookbook.html"
+    },
+    {
+      "id": "retiming",
+      "title": "FPGA Retiming and Pipelining",
+      "summary": "Pipelining and retiming design reference.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 1093,
+      "page": "view/efinity/fpga-retiming-pipelining.html"
+    },
+    {
+      "id": "metastability",
+      "title": "FPGA MTBF and Metastability",
+      "summary": "Synchronizer reliability and MTBF analysis.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "rtl-sdc",
+      "order": 1094,
+      "page": "view/efinity/fpga-mtbf-metastability.html"
+    },
+    {
+      "id": "sapphire-config",
+      "title": "Sapphire SoC Configuration",
+      "summary": "Sapphire SoC and software configuration reference.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1095,
+      "page": "view/efinity/sapphire-soc-configuration.html"
+    },
+    {
+      "id": "dma-regmap",
+      "title": "DMA Register Map",
+      "summary": "evoverse-dma register quick reference.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1096,
+      "page": "view/efinity/dma-register-map.html"
+    },
+    {
+      "id": "mipi-regmap",
+      "title": "MIPI RX Register Map",
+      "summary": "mipi-rx register quick reference.",
+      "product": "efinity-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 1097,
+      "page": "view/efinity/mipi-rx-register-map.html"
+    }
+  ],
+  "cases": []
+}

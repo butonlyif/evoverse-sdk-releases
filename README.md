@@ -25,8 +25,8 @@ EvoVerse SDK 是面向 Efinix FPGA（Efinity 工具链）与 RK3588 嵌入式平
 
 | 语言 | 交付包 | 大小 | SHA256（前 8 位） |
 |------|--------|------|-------------------|
-| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 11.03 MB | `2CEDDC4B` |
-| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 10.91 MB | `2708BA99` |
+| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 16.20 MB | `EF9D3316` |
+| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 16.00 MB | `2AC4F784` |
 
 - 完整校验值见 Release 附件 [SHA256SUMS-v1.0.1.txt](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/SHA256SUMS-v1.0.1.txt)
 - 查看全部版本：[Releases](https://github.com/butonlyif/evoverse-sdk-releases/releases)
@@ -60,7 +60,6 @@ EvoVerse SDK 是面向 Efinix FPGA（Efinity 工具链）与 RK3588 嵌入式平
 - 官方社区论坛：[GitHub Discussions](https://github.com/butonlyif/evoverse-sdk-releases/discussions) — Announcements · Getting Started · Q&A · FPGA Engineering · SoC & AI Engineering · Hardware & Catalog · Project Showcase · Engineering Retrospectives · Ideas & Development
 - 提问与 Bug 报告发到 Q&A 或对应工程分类（Bug 标题以 `[Bug]` 开头）；参与前请阅读 [行为准则](CODE_OF_CONDUCT.md) 与 [贡献指南](CONTRIBUTING.md)
 - 安全漏洞请勿公开张贴，按 [SECURITY.md](SECURITY.md) 走私密报告渠道
-- 本仓库内容以 [MIT 许可证](LICENSE) 发布；第三方组件与厂商物料保留各自的许可与版权声明
 
 ## 说明
 

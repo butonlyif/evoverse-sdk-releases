@@ -124,10 +124,10 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
 @media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}</style></head><body>
-<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">Tutorials</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item on" href="skills.html">Skills</a><a class="pnav-item" href="video-sim.html">Video Sim</a><a class="pnav-item" href="boards.html">Boards and Materials</a></nav></div>
+<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">Tutorials</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item on" href="skills.html">Skills</a><a class="pnav-item" href="boards.html">Boards and Materials</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1 · Trae-first</p><h1>Skills · Agent Skill Reference</h1><p>Complete notes for every Skill: trigger scenarios, workflows and constraints.</p>
 <label><span class="sr-only">Search docs</span><input id="search" class="search" type="search" placeholder="Search this product's docs…"></label></header>
-<main><div class="book"><aside class="book-toc" aria-label="Table of contents"><h4>Agent Skills · 8</h4><a href="#skill-efinity-build-review">efinity-build-review</a><a href="#skill-efinity-knowledge">efinity-knowledge</a><a href="#skill-efinity-netlist-debug">efinity-netlist-debug</a><a href="#skill-efinity-project">efinity-project</a><a href="#skill-evoverse-board-create">evoverse-board-create</a><a href="#skill-evoverse-design-spec">evoverse-design-spec</a><a href="#skill-evoverse-project-review">evoverse-project-review</a><a href="#skill-evoverse-rtl">evoverse-rtl</a></aside><div class="book-main"><section class="entry" id="skill-efinity-build-review" data-search="efinity-build-review Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects."><h3><code>efinity-build-review</code></h3><p>Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects.</p><div class="doc-body"><p>Produce one evidence-bound, rendered review for the exact native Efinity project the user selected. Analysis is an intermediate stage, not the deliverable.</p>
+<main><div class="book"><aside class="book-toc" aria-label="Table of contents"><h4>Agent Skills · 9</h4><a href="#skill-efinity-build-review">efinity-build-review</a><a href="#skill-efinity-knowledge">efinity-knowledge</a><a href="#skill-efinity-netlist-debug">efinity-netlist-debug</a><a href="#skill-efinity-project">efinity-project</a><a href="#skill-evoverse-board-create">evoverse-board-create</a><a href="#skill-evoverse-design-spec">evoverse-design-spec</a><a href="#skill-evoverse-firmware-builder">evoverse-firmware-builder</a><a href="#skill-evoverse-project-review">evoverse-project-review</a><a href="#skill-evoverse-rtl">evoverse-rtl</a></aside><div class="book-main"><section class="entry" id="skill-efinity-build-review" data-search="efinity-build-review Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects."><h3><code>efinity-build-review</code></h3><p>Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects.</p><div class="doc-body"><p>Produce one evidence-bound, rendered review for the exact native Efinity project the user selected. Analysis is an intermediate stage, not the deliverable.</p>
 <h2 id="completion-contract">Completion contract</h2>
 <p>Run this state machine in one turn unless a blocking condition below applies:</p>
 <p><code>SELECT → COLLECT → COMPOSE → FINALIZE → DELIVER</code></p>
@@ -267,7 +267,8 @@ until the user performs them. Never claim hardware proof from a compile.</p>
 <p>From the directory of the selected XML, run <code>efx_run --flow compile</code> with that Efinity installation, or invoke the Adapter's <code>build.compile</code> only if it truly executes the same native unified flow. Record the installation version, an XML and key-input summary, the command, the exit code, the per-stage status of map/PT/PNR/PGM, and the report and bitstream paths. Only say "the project has compiled successfully" when the full flow genuinely succeeds on <strong>this run's inputs</strong>; a new interface baseline additionally requires a second, successful replay compile. Never substitute a pre-check, an XML save, an old report, or a standalone map PASS for it.</p>
 <p>On failure, inspect the native stage logs for configuration, RTL, constraint, and tool-environment issues, fix, and rerun the full compile. When the tool is unavailable, licensing is insufficient, board material is missing, or the existing project is still broken, keep the files and the failure evidence, and explicitly record <strong>not verified</strong> with the blocking reason. Timing closure, simulation, programming, and on-board verification are reported separately — never inferred from a compile PASS.</p>
 <h2 id="boundaries">Boundaries</h2>
-<p>This Skill guides routine project configuration and Builds; it does not replace the user's simulation-level selection, server-side action authorization, and candidate promotion inside <code>evoverse-rtl</code>'s assured iteration. It will never lower an already-selected verification gate or rewrite board facts just to make the project appear to compile.</p></div></section><section class="entry" id="skill-evoverse-board-create" data-search="evoverse-board-create Use when creating or regenerating EvoVerse board material from schematics, BOMs, Efinity device data, official component documents, or RK3588 hardware definitions."><h3><code>evoverse-board-create</code></h3><p>Use when creating or regenerating EvoVerse board material from schematics, BOMs, Efinity device data, official component documents, or RK3588 hardware definitions.</p><div class="doc-body"><p>Generate an evidence-backed board-material v1 package for future SDK use.
+<p>This Skill guides routine project configuration and Builds; it does not replace the user's simulation-level selection, server-side action authorization, and candidate promotion inside <code>evoverse-rtl</code>'s assured iteration. It will never lower an already-selected verification gate or rewrite board facts just to make the project appear to compile.</p>
+<p>Artifacts belong to the user's workspace: generated or edited project files, constraints, and build outputs land inside the user's project directory — never inside the installed Catalog (which is read-only board truth) or the EvoVerse home. On-chip signal visibility is a separate entry: routine project configuration and Builds do not inject <code>(* mark_debug *)</code>; use <code>efinity-netlist-debug</code> when the user asks to observe compiled-design behavior in natural language.</p></div></section><section class="entry" id="skill-evoverse-board-create" data-search="evoverse-board-create Use when creating or regenerating EvoVerse board material from schematics, BOMs, Efinity device data, official component documents, or RK3588 hardware definitions."><h3><code>evoverse-board-create</code></h3><p>Use when creating or regenerating EvoVerse board material from schematics, BOMs, Efinity device data, official component documents, or RK3588 hardware definitions.</p><div class="doc-body"><p>Generate an evidence-backed board-material v1 package for future SDK use.
 Machine-readable facts are authoritative; human documents are rendered from
 those facts. Do not retrofit legacy Catalog layouts unless explicitly asked.</p>
 <h2 id="supported-board-forms">Supported board forms</h2>
@@ -520,6 +521,17 @@ never invent hashes for bytes that were not downloaded and inspected.</p>
   <code>platforms/&lt;target-id&gt;/profile.template.json</code>; an access or license
   fact that cannot be verified stays <code>UNVERIFIED</code> and is never upgraded
   to a guess;</li>
+<li>for a board whose development entry is a vendor (factory) firmware image
+  (design 2026-12-12, second-entry path A), record that image as a
+  <code>manufacturer_document</code> / <code>web_page</code> source in <code>sources.yaml</code>
+  (<code>UNVERIFIED</code> until the image bytes and their sha256 are in hand) and
+  state the on-device development entry in the target's
+  <code>environment_requirement</code> — <code>capability</code> such as <code>remote-development</code>
+  with <code>compatibility_scope</code> naming the SSH service, the unprivileged
+  development account and the native arm64 toolchain as requirements to
+  verify on the device. The existing <code>sources.schema.json</code> and
+  <code>environment-requirement.schema.json</code> carry these references; do not
+  extend the schemas for them. Unverifiable items stay <code>UNVERIFIED</code>;</li>
 <li>Environment installation is owned by the Adapter (Environment Manager):
   the Skill itself never installs toolchains or container images into a
   runtime environment, never accepts a license on the user's behalf, and
@@ -600,13 +612,17 @@ of a past run only — the generation standard is the contract set in
    script, Apache-2.0) is vendored into the board tree — distro <code>mkbootimg</code>
    packages can be broken. Boot images use Android bootimg header v2 with
    <code>--dtb</code>.</li>
-<li><strong>Identity + delivery</strong>: identity commit on the superproject → <code>git
-   bundle</code> per component + superproject → <strong>roundtrip clone verification</strong>
-   (each bundle clones back to the pinned commit). Bundles ship as GitHub
-   Release assets — never as git objects (catalog sync does not carry them);
-   the in-repo <code>bsp/manifest.json</code> carries <code>rootCommit</code>, per-file <code>sha256</code>,
-   <code>release.urlPattern</code>, <code>bspSelection</code> (the Adapter qualification input),
-   licenses, and <code>LICENSES.md</code> states the redistribution analysis.</li>
+<li><strong>Identity + delivery</strong> (direct-fetch, light-asset catalog): identity
+   commit on the superproject → components are <strong>fetched directly from each
+   first-party URL at the pinned commit</strong> (<code>git fetch --depth 1 origin
+   &lt;sha&gt;</code>, <code>FETCH_HEAD == pin</code> verified) — no bundles, no GitHub Release
+   assets, no archived bytes in the catalog tree. The in-repo
+   <code>bsp/manifest.json</code> (legacy chain) or <code>bsp-identity.json</code> (new chain)
+   carries <code>rootCommit</code>/component pins, per-file <code>sha256</code> identity
+   registrations, <code>bspSelection</code> (the Adapter qualification input),
+   licenses, and <code>LICENSES.md</code> states the redistribution analysis. Loaders
+   re-materialize from the pinned rkbin commit at build time; the catalog
+   ships identities, not bytes.</li>
 <li><strong>Record, then regenerate</strong>: put the assembly facts and smoke evidence
    into the canonical <code>platforms/&lt;target-id&gt;/platform.yaml</code>
    (<code>public_source_assembly</code> + <code>smoke_evidence</code>), upgrade the repo sources to
@@ -904,30 +920,32 @@ EVERY <code>type: soc</code> target, BOTH sides exist and validate in the same r
 </ol>
 <p><strong>The app-less materialization entry (P-4).</strong> <code>platform-material.json</code>
 references BSP tree facts (<code>bsp/manifest.json</code>, <code>overlays/parameter.txt</code>)
-that only the Adapter's firmware bootstrap materializes. When the workspace
-has no application yet, bootstrap accepts an app-less mode that skips the
-application ELF gate and binds no rootfs payload:</p>
-<pre><code class="language-powershell">evoverse rk3588 firmware-bootstrap --materialize-only
-</code></pre>
-<p>It materializes the BSP work tree + parameter + board DTS + executable
-profile and records rootfs/package as honestly NOT_RUN in the receipt. The
-platform handoffs can then be generated and validated; the application and
-the four-stage build follow later through the normal app flow.</p>
+that only a materialized BSP work tree provides. The former entry
+<code>evoverse rk3588 firmware-bootstrap --materialize-only</code> is <strong>retired</strong>
+(2026-12-08): <code>firmware.bootstrap</code> only answers <code>FIRMWARE_BOOTSTRAP_RETIRED</code>
+with a migration hint pointing at the Builder and materializes nothing. BSP
+work trees now come from the Board Platform Pack Builder (headless
+<code>firmware.builder.prepare</code> → <code>firmware.builder.materialize</code>, Pack payload).
+Generating the platform handoffs from a Builder-materialized tree is not
+validated in this release: report P-4 as blocked instead of inventing tree
+facts.</p>
 <p><strong>The platform firmware flash path (P-7).</strong> When a Platform Release firmware
 image is staged (<code>platform.prepare</code> role <code>firmware</code>), the image's cache path
-is projected by <code>platform.status</code> (<code>firmwareStagedPath</code>). The bootstrap
-accepts it as the deploy script's digest-gated flash target:</p>
-<pre><code class="language-powershell">evoverse rk3588 firmware-bootstrap --platform-firmware &lt;staged-update.img&gt; [--platform-firmware-sha256 &lt;64-hex&gt;]
-</code></pre>
-<p>The deploy script re-verifies sha256 before <code>upgrade_tool uf</code>. Flashing the
-platform image is a separate evidence path: it never substitutes
-IMAGE_READY/BOOT_READY evidence of the self-built image build, and the
-receipt records the image source honestly.</p>
+is projected by <code>platform.status</code> (<code>firmwareStagedPath</code>). The retired
+<code>firmware.bootstrap --platform-firmware</code> flag no longer stages a deploy
+script, so this release has no <code>firmware-bootstrap</code>-based flash entry; the
+Builder build conclusion reports firmware artifacts and leaves hardware state
+at <code>NOT_RUN</code>. Flashing the platform image is a separate evidence path: it
+never substitutes IMAGE_READY/BOOT_READY evidence of the self-built image
+build.</p>
 <p><strong><code>platform-material.json</code> published contract</strong> (closed key sets, mirrored by
-<code>contracts/catalog-platform-material-v1.schema.json</code> and the loader
-<code>pipelines/intake/catalog_material.py</code> in evoverse-rockchip-platform):
+the SDK authority <code>contracts/platform-build-graph/catalog-platform-material-v1.schema.json</code>
+and the delivered precheck <code>sdk/cli/platform_material_v1.py</code>):
 <code>target</code> = exactly <code>boardId</code> + <code>carrierId</code> + <code>moduleId</code> + <code>revision</code>;
-<code>inputs</code> = <code>bspManifest</code> + <code>layout</code> (optional <code>interfaceCoverage</code>);
+<code>inputs</code> = <code>bspManifest</code> + <code>layout</code> (optional <code>interfaceCoverage</code>,
+optional <code>bspIdentity</code> — the direct-fetch BSP identity file; when declared,
+the pack snapshots <code>catalog/bsp/bsp-identity.json</code> instead of the legacy
+manifest);
 <code>build</code> = the ten path/identifier fields plus <code>flashPackage</code> (<code>rkaf</code> format,
 model/manufacturer, entries with <code>role</code> loader/parameter or <code>partition</code>).
 Pre-flight it with the delivered SDK CLI (available on every customer
@@ -950,12 +968,18 @@ intake loader; the delivered <code>platform-precheck</code> is its contract mirr
   release chain: <code>scripts/refresh_digest.py</code> → push → signed tag
   <code>catalog-v&lt;version&gt;</code> → <code>scripts/publish_catalog.py</code>. The catalog validator
   re-checks <code>platform-material.json</code> against the same closed contract.</li>
-<li><strong>evoverse-rockchip-platform</strong>: the BSP source lock under
-  <code>bsp/&lt;board-id&gt;/bsp-source-lock.json</code> plus the build request flow through
-  <code>pipelines/intake/</code> (<code>validate_request</code> → <code>catalog_material</code> →
-  <code>capability_profiles</code> → <code>resolve_source_lock</code>) and the qualification gates
-  of <code>scripts/promote_release.py</code>. The Skill produces inputs only; intake,
-  Source Lock, Firmware, Target Pack and promotion are Platform-side.</li>
+<li><strong>evoverse-rockchip-platform (legacy, frozen)</strong>: boards still on the
+  requirement chain keep the BSP source lock under <code>bsp/&lt;board-id&gt;/bsp-source-lock.json</code>
+  and the build request flow through <code>pipelines/intake/</code> (<code>validate_request</code> →
+  <code>catalog_material</code> → <code>capability_profiles</code> → <code>resolve_source_lock</code>). The
+  platform repo is a read-only frozen snapshot; new boards do not publish there.</li>
+<li><strong>New chain (direct-fetch BSP identity)</strong>: the board's <code>bsp-identity.json</code>
+  flips DRAFT → MINTED through the minting ritual (component selection at
+  pinned commits + verification build LOCK_READY), then the SDK control plane
+  casts the pack dependency lock from it (<code>evoverse platform cast-lock
+  --identity</code>) and candidates resolve BSP sources by identity
+  (<code>candidate resolve --bsp-identity</code>). The Skill produces the identity input
+  only; casting, candidates and promotion stay SDK-owned.</li>
 </ul>
 <p><strong>Adapter consumption (what the SDK actually reads):</strong> the Adapter binds a
 workspace through <code>platforms/&lt;target-id&gt;/profile.template.json</code>
@@ -965,8 +989,9 @@ Skill never writes an executable profile. The signed platform descriptor
 (<code>platform-development.json</code>) is produced by the Platform Release, published
 through the catalog, and consumed by the SDK's catalog platform loader — the
 Skill generates neither. Supported-board discovery on the Adapter is
-data-driven from the deployed catalog's per-board environment declarations
-(<code>catalog/boards/&lt;boardId&gt;/carriers/&lt;carrierId&gt;/platforms/environment/</code>), so a
+data-driven from the deployed catalog: per-board legacy environment
+declarations (<code>platforms/environment/</code>) or, since G1 (2026-12), the
+declarative platform descriptor (<code>platforms/&lt;target&gt;/platform.yaml</code>) — so a
 new board is a data increment, never an adapter code change.</p>
 <h2 id="completion-gate">Completion gate</h2>
 <p>Do not call material ready unless schemas/paths, major-component evidence,
@@ -1061,7 +1086,69 @@ hardware evidence separately.</p></div></section><section class="entry" id="skil
 <li>For designs with an RISC-V software partition, author three software artifacts from <code>templates/executable/</code> (<code>hardware-software-contract.json</code>, one <code>software-spec.json</code> per target, and <code>software-tests.json</code>), and attach readable descriptions of software functionality and algorithm principles. Every mandatory software requirement needs a host-level or board-level test. Validation uses the shared Verification Engine rules (<code>scripts/validate_design_package.py</code>); there are no weaker Skill-specific semantics.</li>
 </ul>
 <h2 id="stop-conditions">Stop Conditions</h2>
-<p>Stop and ask the customer to decide whenever external interfaces, register maps, clock strategy, verification oracles, hard-IP behavior, safety requirements, or the use of RISC-V are ambiguous. Never substitute fabricated facts for missing decisions, and never silently pick a reference design.</p></div></section><section class="entry" id="skill-evoverse-project-review" data-search="evoverse-project-review Use at a milestone, interruption, or completion to review the overall implementation history of an EvoVerse SDK project, preserve evidence references, or fold field experience back into the shared SDK source and unified releases. Trigger phrases include project retrospective, usage summary, SDK improvement feedback, and consolidating runtime-environment cases."><h3><code>evoverse-project-review</code></h3><p>Use at a milestone, interruption, or completion to review the overall implementation history of an EvoVerse SDK project, preserve evidence references, or fold field experience back into the shared SDK source and unified releases. Trigger phrases include project retrospective, usage summary, SDK improvement feedback, and consolidating runtime-environment cases.</p><div class="doc-body"><p>Review the user's implementation journey, not every individual tool call. The workplace is either a customer/runtime project or an SDK development checkout. Projects that only reached Build are still valid cases. Do not add instrumentation, background collectors, or Build preconditions.</p>
+<p>Stop and ask the customer to decide whenever external interfaces, register maps, clock strategy, verification oracles, hard-IP behavior, safety requirements, or the use of RISC-V are ambiguous. Never substitute fabricated facts for missing decisions, and never silently pick a reference design.</p></div></section><section class="entry" id="skill-evoverse-firmware-builder" data-search="evoverse-firmware-builder Use when a user explicitly asks to build a board firmware image from an EvoVerse Board Platform Pack — prepare the workspace, read the hardware-facts gate, build, and report. Never part of the ordinary development flow, and a successful build is never a boot qualification."><h3><code>evoverse-firmware-builder</code></h3><p>Use when a user explicitly asks to build a board firmware image from an EvoVerse Board Platform Pack — prepare the workspace, read the hardware-facts gate, build, and report. Never part of the ordinary development flow, and a successful build is never a boot qualification.</p><div class="doc-body"><p>Build a board firmware image from a Board Platform Pack and report the result
+honestly. This Skill only guides: every operation runs through the existing
+<code>firmware.builder.*</code> headless capabilities (or the shipping CLI
+<code>bundled/firmware-builder/cli.js</code>). It adds no execution mechanism, and the
+ordinary development flow never calls it — do not invoke it unless the user
+asks for a firmware image.</p>
+<h2 id="payload-closed-set">Payload (closed set)</h2>
+<ul>
+<li><code>pack</code> (required): the Board Platform Pack directory.</li>
+<li><code>channel</code>: <code>docker</code> (default) or <code>wsl</code>. On a Windows host the pinned builder
+  image is only reachable through <code>wsl</code> (native Docker Engine inside the Ubuntu
+  WSL distro set as the default distro); the Docker Desktop engine re-serializes
+  the image identity, fails the pin check and is not a supported build path.</li>
+<li><code>experimental</code>: boolean — the explicit acceptance of a degraded build.</li>
+</ul>
+<p>Any other key is a typed <code>INVALID_PAYLOAD</code> refusal.</p>
+<h2 id="where-the-pack-comes-from-two-entries">Where the pack comes from (two entries)</h2>
+<ul>
+<li><strong>Catalog identity-driven (the formal entry)</strong>: the board's catalog <code>bsp-identity.json</code> records the BSP source identity and must be <strong>MINTED</strong> (minted fresh: component selection at pinned commits + a verification build returning LOCK_READY; sources are fetched directly from their upstream URLs — the catalog ships no bundles and no release assets). A <strong>DRAFT is a placeholder — the pipeline refuses it</strong> (<code>BSP_IDENTITY_NOT_MINTED</code>). Derivation chain: <code>evoverse platform pack-from-catalog</code> → <code>cast-lock --identity &lt;bsp-identity.json&gt;</code> → <code>candidate resolve --bsp-identity</code>.</li>
+<li><strong>Direct pack</strong>: when a Board Platform Pack directory already exists, jump straight into the flow below.</li>
+</ul>
+<p>A pack is a digest-pinned snapshot of the catalog facts; the Builder only consumes packs.</p>
+<h2 id="flow">Flow</h2>
+<ol>
+<li><strong>Pick the pack</strong> — ask the user for the pack directory; never guess one.</li>
+<li><strong><code>firmware.builder.prepare</code></strong> — checks the locked builder image, then
+   materializes <code>&lt;projectRoot&gt;/firmware/</code> (sources are fetched straight from
+   upstream at the pinned commits).
+   <code>ENV_MISSING</code> and <code>FETCH_NEEDED</code> list exactly what is missing: report it and stop.</li>
+<li><strong><code>firmware.builder.preflight</code></strong> — environment gates plus the hardware-facts
+   gate. Read <code>boardFacts.state</code>:</li>
+<li><code>CLEARED_FOR_QUALIFICATION</code> — every critical board fact is board-derived and confirmed.</li>
+<li><code>EXPERIMENTAL</code> — degraded facts, accepted explicitly; the build may proceed and every receipt stays marked.</li>
+<li><code>BLOCKED_FOR_QUALIFICATION</code> — the answer is <code>BOARD_FACTS_BLOCKED</code> and nothing ran.</li>
+<li><strong>Accept or stop — the user's decision.</strong> On <code>BOARD_FACTS_BLOCKED</code>, show the
+   <code>degraded</code> facts and ask whether to accept a degraded build. Only after the
+   user says so, resend with <code>experimental: true</code> (CLI: <code>--experimental</code>).
+   Never set it on your own, and never reword it as "qualified".</li>
+<li><strong><code>firmware.builder.build</code></strong> — runs the container stages; <code>BUILD_FAILED</code>
+   names the stage and its log.</li>
+<li><strong><code>firmware.builder.report</code></strong> — compares the artifacts with the pack
+   baseline: <code>BASELINE_REPRODUCED</code> or <code>CUSTOM_IMAGE_BUILT</code>.</li>
+</ol>
+<h2 id="what-a-build-never-proves">What a build never proves</h2>
+<ul>
+<li>A Builder state is a build fact, not a qualification. <code>BASELINE_REPRODUCED</code>
+  and <code>CUSTOM_IMAGE_BUILT</code> say nothing about booting.</li>
+<li><code>qualification.boot</code> (<code>NOT_RUN</code> | <code>BOOT_TESTED</code>) and <code>qualification.board</code>
+  (<code>NOT_RUN</code> | <code>BOARD_QUALIFIED</code>) are read-only here: only real-hardware
+  evidence (serial boot chain, agreed board tests) may set them, and the
+  Builder never writes them.</li>
+<li>An <code>EXPERIMENTAL</code> image must never be described as bootable or qualified.</li>
+<li>The identity must be MINTED: never cast build inputs from a DRAFT placeholder.</li>
+</ul>
+<h2 id="guardrails">Guardrails</h2>
+<ul>
+<li>Report the state verbatim; never translate a state into a success claim.</li>
+<li>Name the degraded facts whenever the gate is not cleared.</li>
+<li>Do not modify the pack: a changed pack changes its digest and invalidates the
+  baseline comparison.</li>
+<li>Keep the acceptance in the conversation record: who accepted, and which
+  facts were degraded.</li>
+</ul></div></section><section class="entry" id="skill-evoverse-project-review" data-search="evoverse-project-review Use at a milestone, interruption, or completion to review the overall implementation history of an EvoVerse SDK project, preserve evidence references, or fold field experience back into the shared SDK source and unified releases. Trigger phrases include project retrospective, usage summary, SDK improvement feedback, and consolidating runtime-environment cases."><h3><code>evoverse-project-review</code></h3><p>Use at a milestone, interruption, or completion to review the overall implementation history of an EvoVerse SDK project, preserve evidence references, or fold field experience back into the shared SDK source and unified releases. Trigger phrases include project retrospective, usage summary, SDK improvement feedback, and consolidating runtime-environment cases.</p><div class="doc-body"><p>Review the user's implementation journey, not every individual tool call. The workplace is either a customer/runtime project or an SDK development checkout. Projects that only reached Build are still valid cases. Do not add instrumentation, background collectors, or Build preconditions.</p>
 <table>
 <thead>
 <tr>

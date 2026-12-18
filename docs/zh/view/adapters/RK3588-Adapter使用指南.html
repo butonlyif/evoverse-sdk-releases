@@ -146,14 +146,14 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
 .next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
 @media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
-<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../video-sim.html">Video Sim</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a></nav></div>
+<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../rk3588-adapter.html">← 返回RK3588 Adapter</a>
 <span>BSP Profile、Workbench、四阶段交叉编译、固件打包与当前边界。</span>
 <code>adapters/RK3588-Adapter使用指南.md</code>
 <a href="../../../adapters/RK3588-Adapter使用指南.md">Markdown 源文件</a></p>
 <h1>RK3588 Adapter 使用指南</h1></header>
-<main class="article"><p class="reading-summary">BSP Profile、Workbench、四阶段交叉编译、固件打包与当前边界。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-环境要求">1. 环境要求</a><a class="toc-level-2" href="#2-workbench-九-tab">2. Workbench 九 Tab</a><a class="toc-level-2" href="#3-bsp-profile">3. BSP Profile</a><a class="toc-level-2" href="#4-构建流程">4. 构建流程</a><a class="toc-level-2" href="#5-与-fpga-工程的关系">5. 与 FPGA 工程的关系</a><a class="toc-level-2" href="#6-命令清单">6. 命令清单</a><a class="toc-level-2" href="#7-已知边界">7. 已知边界</a><a class="toc-level-2" href="#8-通用生命周期动作面-v1-0-0-协议-1-1">8. 通用生命周期动作面（v1.0.0，协议 1.1）</a><a class="toc-level-2" href="#9-linux-environment-manager-直连-2026-11-12-起">9. Linux Environment Manager 直连（2026-11-12 起）</a><a class="toc-level-2" href="#10-场景驱动固件链-2026-12-03-起-cli-驱动">10. 场景驱动固件链（2026-12-03 起，CLI 驱动）</a><a class="toc-level-2" href="#11-解析计划-recipe-选择与分层就绪-2026-12-03-起">11. 解析计划、Recipe 选择与分层就绪（2026-12-03 起）</a><a class="toc-level-3" href="#11-1-recipe-选择-应用生成不再固定人脸识别">11.1 Recipe 选择（应用生成不再固定人脸识别）</a><a class="toc-level-3" href="#11-2-未解决绑定如实报告-不猜-dev-video0">11.2 未解决绑定如实报告（不猜 /dev/video0）</a><a class="toc-level-3" href="#11-3-模型契约-必需资产-摘要验证">11.3 模型契约（必需资产 + 摘要验证）</a><a class="toc-level-3" href="#11-4-环境三闭包">11.4 环境三闭包</a><a class="toc-level-3" href="#11-5-分层就绪-五阶梯-硬件-not_run">11.5 分层就绪（五阶梯 + 硬件 NOT_RUN）</a><a class="toc-level-3" href="#11-6-证据可搬迁与-legacy-兼容">11.6 证据可搬迁与 legacy 兼容</a><a class="toc-level-3" href="#11-7-交付形态-无新增-vsix">11.7 交付形态（无新增 VSIX）</a><a class="toc-level-2" href="#rknn-官方物料按需获取">RKNN 官方物料按需获取</a></aside><div class="reading-content"><blockquote>
+<main class="article"><p class="reading-summary">BSP Profile、Workbench、四阶段交叉编译、固件打包与当前边界。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-环境要求">1. 环境要求</a><a class="toc-level-2" href="#2-workbench-九-tab">2. Workbench 九 Tab</a><a class="toc-level-2" href="#3-bsp-profile">3. BSP Profile</a><a class="toc-level-2" href="#4-构建流程">4. 构建流程</a><a class="toc-level-2" href="#5-与-fpga-工程的关系">5. 与 FPGA 工程的关系</a><a class="toc-level-2" href="#6-命令清单">6. 命令清单</a><a class="toc-level-2" href="#7-已知边界">7. 已知边界</a><a class="toc-level-2" href="#8-通用生命周期动作面-v1-0-0-协议-1-1">8. 通用生命周期动作面（v1.0.0，协议 1.1）</a><a class="toc-level-2" href="#9-环境物料引擎与板卡通道-2026-12-13-起">9. 环境物料引擎与板卡通道（2026-12-13 起）</a><a class="toc-level-2" href="#10-场景驱动固件链-2026-12-03-起-cli-驱动">10. 场景驱动固件链（2026-12-03 起，CLI 驱动）</a><a class="toc-level-2" href="#11-解析计划-recipe-选择与分层就绪-2026-12-03-起">11. 解析计划、Recipe 选择与分层就绪（2026-12-03 起）</a><a class="toc-level-3" href="#11-1-recipe-选择-应用生成不再固定人脸识别">11.1 Recipe 选择（应用生成不再固定人脸识别）</a><a class="toc-level-3" href="#11-2-未解决绑定如实报告-不猜-dev-video0">11.2 未解决绑定如实报告（不猜 /dev/video0）</a><a class="toc-level-3" href="#11-3-模型契约-必需资产-摘要验证">11.3 模型契约（必需资产 + 摘要验证）</a><a class="toc-level-3" href="#11-4-环境三闭包">11.4 环境三闭包</a><a class="toc-level-3" href="#11-5-分层就绪-五阶梯-硬件-not_run">11.5 分层就绪（五阶梯 + 硬件 NOT_RUN）</a><a class="toc-level-3" href="#11-6-证据可搬迁与-legacy-兼容">11.6 证据可搬迁与 legacy 兼容</a><a class="toc-level-3" href="#11-7-交付形态-无新增-vsix">11.7 交付形态（无新增 VSIX）</a><a class="toc-level-2" href="#rknn-官方物料按需获取">RKNN 官方物料按需获取</a></aside><div class="reading-content"><blockquote>
 <p>适用 EvoVerse SDK v1.0.1 · 2026-12-04</p>
 </blockquote>
 <p>RK3588 Adapter 为 Rockchip RK3588 SoC 提供软件构建能力：BSP Profile 校验、U-Boot / Kernel / Rootfs 四阶段交叉编译、固件打包与产物校验、场景驱动固件链与解析计划。安装方式见 <a href="../sdk/SDK详细说明.html">SDK 详细说明</a>；方法与契约背景见 <a href="../rk3588/SoC应用系统三循环方法.html">SoC 应用系统三循环方法</a>，能力分级见 <a href="../rk3588/RK3588-能力与软件闭包参考.html">RK3588 能力与软件闭包参考</a>。</p>
@@ -338,7 +338,7 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 </tr>
 <tr>
 <td><code>target.deploy</code></td>
-<td><strong>已封门（2026-11-01，P3）</strong>：legacy 直部署通道关闭，统一拒绝并返回 <code>ENVIRONMENT_MANAGER_REQUIRED</code> + <code>LEGACY_ENVIRONMENT</code> 弃用说明；环境校验/部署/资格检查改由 Linux Environment Manager（P4）承接</td>
+<td><strong>已封门（2026-11-01，P3）</strong>：legacy 直部署通道关闭，统一拒绝并返回 <code>ENVIRONMENT_MANAGER_REQUIRED</code> + <code>LEGACY_ENVIRONMENT</code> 弃用说明；环境校验/部署改由环境物料流程承接</td>
 </tr>
 <tr>
 <td><code>evidence.collect</code></td>
@@ -348,18 +348,11 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 </table>
 <p><strong>协议与协商</strong>：生命周期动作仅接受协议 1.1 + <code>payloadSchemaVersion: "1.1"</code>（双边协商，声明即契约）；协议 1.0 或 schema 版本不符一律稳定拒绝，绝不降级服务。</p>
 <p><strong>证据语义（五级独立）</strong>：static / simulation_model / native_build / target_write / hardware_runtime 各自独立折叠，无记录即 <code>NOT_RUN</code>。<strong>生成 ≠ 构建 ≠ 打包 ≠ 部署 ≠ 硬件验证</strong>：打包与部署成功只产生 native_build / target_write 证据，<strong>绝不</strong>上报 hardware_runtime——RK3588 当前无硬件观测通道，硬件运行级别保持诚实 <code>NOT_RUN</code>。</p>
-<h2 id="9-linux-environment-manager-直连-2026-11-12-起">9. Linux Environment Manager 直连（2026-11-12 起）</h2>
-<p>RK3588 Adapter 是本机 <code>evoverse-env</code>（Linux Environment Manager，独立交付的 Ubuntu 24.04 .deb）的<strong>唯一本地客户端</strong>：发现、握手、执行、取消与确认全部发生在 Adapter 内部，SDK 不再注入或代理任何 Manager 通道。</p>
-<p><strong>独立安装</strong>：在 Ubuntu 24.04 x86_64 主机上按独立交付说明安装 <code>evoverse-env</code> .deb；Adapter 只发现并调用它，不安装、不替换、不打包进 VSIX。</p>
-<p><strong>自动发现（确定性顺序，取第一个真实存在的候选并通过握手）</strong>：</p>
-<ol>
-<li><code>evoverse.rk3588.environmentManagerPath</code> —— 显式指定的绝对路径</li>
-<li>Manager 安装回执提示（若独立交付提供）</li>
-<li>平台冻结标准路径（Linux：<code>/usr/bin/evoverse-env</code>、<code>/usr/local/bin/evoverse-env</code>；Windows/macOS 无标准路径）</li>
-<li>PATH 诊断候选 —— 仅作诊断，必须先通过握手才可使用</li>
-</ol>
-<p>发现即冻结：第一个通过 <code>evoverse-env handshake --json</code> 的候选成为本次会话的唯一 Manager 绑定，一次运行期间绝不静默切换二进制。config / 安装提示 / 标准路径候选握手失败会<strong>直接阻塞</strong>（绝不降级到更低优先级的候选）；只有"任何候选都不存在"才报告未安装。</p>
-<p><strong>握手与能力诊断</strong>：握手只校验合同主版本（<code>environment-manager/v1</code>）与必需能力（<code>catalog.list</code> / <code>plan.create</code> / <code>environment.run</code>；安装路径另需 <code>environment.install</code>），Manager 版本仅记录用于诊断、不做上下限门控。失败时 Workbench 如实给出三类诊断与处置指引：</p>
+<h2 id="9-环境物料引擎与板卡通道-2026-12-13-起">9. 环境物料引擎与板卡通道（2026-12-13 起）</h2>
+<p>RK3588 Adapter <strong>内置</strong>环境物料引擎（materials engine）：环境注册表布局、catalog/plan/install 事务、许可门与安装回执全部在 Adapter 内部实现，不再依赖独立交付的 <code>evoverse-env</code> Manager 二进制。SDK 不注入或代理任何环境通道。</p>
+<p><strong>注册表绑定</strong>：环境主目录解析顺序为 <code>evoverse.rk3588.environmentHome</code> → <code>EVOVERSE_HOME</code> → 固定默认 <code>~/evoverse-sdk</code>。环境安装在 <code>&lt;home&gt;/environments/&lt;id&gt;/&lt;version&gt;/</code>，材料缓存在 <code>&lt;home&gt;/environment-cache/sha256/</code>，安装回执最后落盘——没有回执的目录永远不是 <code>READY</code>。</p>
+<p><strong>release 信任锚</strong>：release 索引与 manifest 用 Ed25519 验签，公钥放入 <code>&lt;home&gt;/trusted-keys/</code>；没有信任锚时 fail-closed（<code>INDEX_UNTRUSTED</code>），绝不静默跳过。镜像类环境校验依赖注入的 presence 检查器，无检查器时诚实 <code>UNVERIFIABLE</code>。</p>
+<p><strong>失败诊断</strong>：引擎以冻结 16 码错误族返回类型化失败，Workbench 如实映射：</p>
 <table>
 <thead>
 <tr>
@@ -369,22 +362,26 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 </thead>
 <tbody>
 <tr>
-<td><code>MANAGER_NOT_FOUND</code></td>
-<td>优先级序里没有任何候选 → 按独立交付安装 .deb，或配置 <code>evoverse.rk3588.environmentManagerPath</code></td>
+<td><code>INDEX_UNTRUSTED</code> / <code>MANIFEST_UNTRUSTED</code></td>
+<td>信任锚缺失或 release 与索引不一致 → 修复 <code>&lt;home&gt;/trusted-keys/</code> 或重新获取同一 release</td>
 </tr>
 <tr>
-<td><code>RK_MANAGER_INCOMPATIBLE</code></td>
-<td>检测到 Manager 但能力/合同不满足 → 携带检测到的版本与缺失能力，升级 Manager</td>
+<td><code>SOURCE_UNAVAILABLE</code> / <code>MATERIAL_NOT_FOUND</code></td>
+<td>release 目录或材料双通道（cn/upstream）不可达 → 按 material lock 中的地址核对</td>
 </tr>
 <tr>
-<td><code>RK_MANAGER_UNREACHABLE</code></td>
-<td>候选存在但握手失败 → 携带失败原因；Adapter 绝不回退到低优先级二进制</td>
+<td><code>INSTALL_CONFLICT</code></td>
+<td>目标环境目录存在但无有效回执 → 清理残留后重试</td>
+</tr>
+<tr>
+<td><code>INSUFFICIENT_SPACE</code> / <code>MATERIAL_DIGEST_MISMATCH</code></td>
+<td>磁盘预算或材料字节与锁不符 → 清理/替换原始物料，不修改索引或回执</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Adapter-owned 确认</strong>：环境安装确认在 RK3588 Workbench 内完成——页面发送审查后的选择（动作绑定的 planDigest + 接受的许可集），Adapter 铸造<strong>单次</strong>确认 token 并立即消费；重放、计划/动作/范围/许可漂移或过期一律在 Manager 调用前拒绝（零 Manager spawn）。token 只是 Adapter 本地记账，不替代 Manager 自身的许可校验；catalog / status 等只读动作无需确认。</p>
-<p><strong>目标操作员工件</strong>：target 动作需要操作员批准的 baseline 与 policy 工件（<code>evoverse.rk3588.targetBaselinePath</code> / <code>targetPolicyPath</code>，无隐式默认）；可选回执对 <code>evoverse.rk3588.targetReceiptPath</code> / <code>targetReceiptKeyPath</code> 必须成对提供。回执摘要绑定与 Ed25519 签名在 Adapter 侧 fail-closed 校验；回执缺席不改变执行判定。</p>
-<p><strong>证据边界</strong>：编译成功 ≠ 功能正确，烧录成功 ≠ 板上 PASS——Manager 通道的 Flash / Debug / 板上验证未真实执行时，各自保持诚实 <code>NOT_RUN</code>。</p>
+<p><strong>Adapter-owned 确认</strong>：环境安装确认在 RK3588 Workbench 内完成——页面发送审查后的选择（动作绑定的 planDigest + 接受的许可集），Adapter 铸造<strong>单次</strong>确认 token 并立即消费；重放、计划/动作/范围/许可漂移或过期一律在引擎调用前拒绝（零安装副作用）。token 只是 Adapter 本地记账，不替代引擎自身的许可校验；catalog / status 等只读动作无需确认。</p>
+<p><strong>目标操作员工件</strong>：target 动作需要操作员批准的 baseline 与 policy 工件（<code>evoverse.rk3588.targetBaselinePath</code> / <code>targetPolicyPath</code>，无隐式默认）。板卡 I/O 走 Adapter 内部 SSH 通道：<code>&lt;workspace&gt;/.evoverse/device-channel.json</code> 以 device-channel-v1 规格钉扎 host/user/端口/OpenSSH 主机公钥/身份文件路径——主机密钥在认证完成前钉扎比对（不匹配即拒绝），staged 字节按 sha256 回读复验。</p>
+<p><strong>证据边界</strong>：编译成功 ≠ 功能正确，烧录成功 ≠ 板上 PASS——Flash / Debug / 板上验证未真实执行时，各自保持诚实 <code>NOT_RUN</code>。</p>
 <h2 id="10-场景驱动固件链-2026-12-03-起-cli-驱动">10. 场景驱动固件链（2026-12-03 起，CLI 驱动）</h2>
 <p>从应用清单 + 板卡接口出发的自动化链（<code>evoverse rk3588</code> 子命令），产出<strong>刷机即含可运行应用</strong>的固件。</p>
 <p><strong>工作区目录分类约定（2026-12-03 起，与交付库 <code>catalog/</code> 同构）</strong>：</p>
@@ -415,7 +412,7 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 <tr>
 <td><code>.evoverse/</code></td>
 <td>运行回执（不属 catalog/platform）</td>
-<td>scene 环境、bootstrap/build 回执、构建输出与日志</td>
+<td>scene 环境、build 回执、构建输出与日志</td>
 </tr>
 </tbody>
 </table>
@@ -439,18 +436,16 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 <td>按 recipe 选择生成（§11）：CPU 控制台 / 文件输入 NPU / 相机 RKISP→RGA→RKNN→OpenCV→DRM 硬件管线，ELF64 AArch64 + 编译证据</td>
 </tr>
 <tr>
-<td>固件引导</td>
-<td><code>rk3588 firmware-bootstrap [--device-toolchain]</code></td>
-<td>可执行 BSP profile（<code>platform/&lt;target&gt;/</code>，vendor 基线复用如实记录）+ 部署脚本 <code>platform/&lt;target&gt;/bsp/deploy/</code></td>
-</tr>
-<tr>
 <td>固件构建</td>
-<td><code>rk3588 firmware-build</code></td>
-<td>update.img（RKAF）+ <code>rootfs-content.txt</code>（debugfs 内容证据）</td>
+<td>headless <code>firmware.builder.prepare</code> → <code>materialize</code> → <code>preflight</code> → <code>build</code> → <code>report</code>（Workbench「应用交付 → 固件构建」卡片）</td>
+<td>以 Board Platform Pack 为只读基线合成工程覆盖（<code>firmware/{board-base,overrides,workspace}</code>）后的固件产物 + 构建结论 <code>BASELINE_REPRODUCED</code> / <code>CUSTOM_IMAGE_BUILT</code>；硬件状态独立显示 <code>NOT_RUN</code>。pack 输入来自 catalog 身份链（<code>bsp-identity.json</code> 须 MINTED → <code>evoverse platform pack-from-catalog</code> / <code>cast-lock --identity</code> / <code>candidate resolve --bsp-identity</code>）或用户直接提供</td>
 </tr>
 </tbody>
 </table>
-<p><strong>rootfs 内容</strong>（2026-12-03 起）：</p>
+<blockquote>
+<p>2026-12-08 起 <code>rk3588 firmware-bootstrap</code> 引导链退役：<code>firmware.bootstrap</code> 只返回 <code>FIRMWARE_BOOTSTRAP_RETIRED</code> 与指向 Builder 的迁移提示，不再物化 BSP 工作树或部署脚本；固件构建改走上表的 Builder 路径。<code>rk3588 firmware-build</code>（<code>project.build</code>）仍可对存量工作区已有的可执行 BSP profile 构建，但不再有生成该 profile 的入口。下文「rootfs 内容」与「部署脚本」两段描述的是退役链在存量 worktree 中留下的既有产物。</p>
+</blockquote>
+<p><strong>rootfs 内容</strong>（2026-12-03 起，存量工作区）：</p>
 <ul>
 <li>应用 ELF 装入 <code>/usr/bin/&lt;app&gt;</code>，场景 sysroot 的 <code>/usr/lib</code> 运行时库闭包（OpenCV/librga/librknnrt/libc/libstdc++ 等）整体打入镜像；<code>/root/run-app.sh</code> 以正确的 <code>LD_LIBRARY_PATH</code> 启动应用。</li>
 <li><code>--device-toolchain</code> 额外打入：Ubuntu jammy arm64 原生 <code>gcc-11/g++-11/make/binutils</code> 依赖闭包、编译头文件（libdrm/opencv4/rga/rknn_api/libc）、应用源码与设备端 Makefile（<code>/root/app</code>，<code>/root/build-app.sh</code> 板上重编译）。rootfs 镜像相应增大（工具链变体约 1.5GB）。</li>
@@ -463,7 +458,7 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 </ul>
 <p><strong>诚实边界</strong>：固件四段构建是宿主侧产物证据（BUILD_READY）；烧录、板上启动、板上应用运行与板上重编译均需真实板卡，未执行时一律 <code>NOT_RUN</code>。</p>
 <h2 id="11-解析计划-recipe-选择与分层就绪-2026-12-03-起">11. 解析计划、Recipe 选择与分层就绪（2026-12-03 起）</h2>
-<p>场景驱动链（§10）内部以一份确定性 <strong>ResolvedSocPlan</strong>（<code>.evoverse/engineering/resolved-soc-plan.json</code>，含 <code>planDigest</code>）为唯一事实来源：环境推导、应用生成、固件引导三路消费同一计划，不再各自猜测硬件能力。</p>
+<p>场景驱动链（§10）内部以一份确定性 <strong>ResolvedSocPlan</strong>（<code>.evoverse/engineering/resolved-soc-plan.json</code>，含 <code>planDigest</code>）为唯一事实来源：环境推导与应用生成两路消费同一计划，不再各自猜测硬件能力。</p>
 <h3 id="11-1-recipe-选择-应用生成不再固定人脸识别">11.1 Recipe 选择（应用生成不再固定人脸识别）</h3>
 <p><code>rk3588 app-generate</code> 经 recipe 注册表确定性选择应用模板，绝不静默回退到固定人脸识别：</p>
 <table>
@@ -501,7 +496,7 @@ U-Boot → Kernel → Rootfs（Buildroot）→ Package（打包 update.img）
 </tbody>
 </table>
 <p>内置四个可执行/可判定 recipe：<code>generic.cpu.console.v1</code>（纯 C 控制台，零 RKNN/RGA/DRM/OpenCV/media 依赖）、<code>vision.file-rknn-output.v1</code>（离线 NPU 文件输入，无摄像头设备节点）、<code>vision.camera-rknn-display.v1</code>（RKISP→RGA→RKNN→OpenCV→DRM 硬件管线）和 <code>video.file-transcode.v1</code>（MPP/FFmpeg/GStreamer 最小闭包，生成可交叉编译的 AArch64 启动程序）。<code>ros.camera-bridge.v1</code> 在 ROS 2 profile 未安装时保持类型化阻塞。</p>
-<p>客户已知的应用合同写入 <code>application.json</code> 的 <code>recipeInputs</code>，不由生成器猜测：相机合同包含 capture 宽高和 ISP/mainpath media entity，转码合同包含输入/输出媒体路径。生成器同时把 scene image 与原始 base image 写回生成 manifest，后续编译和 firmware bootstrap 因而读取同一环境身份。缺少这些字段分别返回 <code>CAMERA_PARAMETERS_MISSING</code> / <code>TRANSCODE_CONTRACT_MISSING</code>；缺少 scene receipt 返回 <code>SCENE_ENVIRONMENT_REQUIRED</code>。</p>
+<p>客户已知的应用合同写入 <code>application.json</code> 的 <code>recipeInputs</code>，不由生成器猜测：相机合同包含 capture 宽高和 ISP/mainpath media entity，转码合同包含输入/输出媒体路径。生成器同时把 scene image 与原始 base image 写回生成 manifest，后续编译因而读取同一环境身份。缺少这些字段分别返回 <code>CAMERA_PARAMETERS_MISSING</code> / <code>TRANSCODE_CONTRACT_MISSING</code>；缺少 scene receipt 返回 <code>SCENE_ENVIRONMENT_REQUIRED</code>。</p>
 <h3 id="11-2-未解决绑定如实报告-不猜-dev-video0">11.2 未解决绑定如实报告（不猜 /dev/video0）</h3>
 <p>计划只接受已确认（CONFIRMED）的板卡端点；未确认的绑定如实列为 issue，绝不伪造设备节点、传感器或固定参数：</p>
 <ul>

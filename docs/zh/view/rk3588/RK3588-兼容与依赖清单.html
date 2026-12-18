@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video Sim · 文档</title>
+<title>RK3588 兼容与依赖清单</title>
 <style>:root{--bg:#F2F5F8;--panel:#fff;--ink:#1C2437;--ink-2:#3E4A62;--muted:#69748A;--line:#D4DAE2;--accent:#E8580C;--accent-hover:#F58444;--soft:#FFF0E8;--faint:#FED7BE}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -123,12 +123,174 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
-@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}</style></head><body>
-<div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">教程中心</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item on" href="video-sim.html">Video Sim</a><a class="pnav-item" href="skills.html">Skills</a><a class="pnav-item" href="boards.html">板卡与物料</a><a class="pnav-item" href="cli-reference.html">CLI 参考</a><a class="pnav-item" href="mcp-reference.html">MCP 工具参考</a></nav></div>
-<header><p class="tag">EvoVerse SDK v1.0.1 · Trae 优先</p><h1>Video Sim · 文档</h1><p>视频/图像算法仿真平台（VIP01-VIP10）</p>
-<label><span class="sr-only">搜索文档</span><input id="search" class="search" type="search" placeholder="搜索当前产品文档…"></label></header>
-<main><section class="group"><h2>按需参考</h2><div class="docs"><a class="doc" data-search="Video Sim 平台介绍 图像级验证平台的使用边界和入口。 video-sim  all" href="view/video-sim/介绍.html"><span>Video Sim 平台介绍</span><small>图像级验证平台的使用边界和入口。</small></a><a class="doc" data-search="Video Sim 用户说明 导入、仿真、分析和回归操作。 video-sim  all" href="view/video-sim/用户使用说明书.html"><span>Video Sim 用户说明</span><small>导入、仿真、分析和回归操作。</small></a><a class="doc" data-search="视频 IP 设计指南 视频 IP 与 SDK 代码生成契约。 video-sim  all" href="view/video-sim/视频IP设计指南.html"><span>视频 IP 设计指南</span><small>视频 IP 与 SDK 代码生成契约。</small></a><a class="doc" data-search="图像仿真使用指南 SimISP 图像仿真入口与操作。 video-sim  all" href="view/efinity/图像仿真使用指南.html"><span>图像仿真使用指南</span><small>SimISP 图像仿真入口与操作。</small></a></div></section></main>
+@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
+.article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
+.doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
+.doc-meta a{color:var(--accent)}
+.article h1{font-size:26px;margin:10px 0 18px}.article h2{font-size:20px;font-weight:800;margin:30px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}.article h3{font-size:16px;margin:22px 0 8px}.article h4{font-size:15px;margin:18px 0 6px}
+.article p{margin:10px 0}.article ul,.article ol{padding-left:26px;margin:10px 0}.article li{display:list-item;border:0;padding:3px 0;color:var(--ink)}.article li::marker{color:var(--accent)}
+.article code{font-family:Consolas,"Courier New",monospace;font-size:13px;border-radius:4px;padding:1px 6px;background:rgba(232,88,12,.08);color:#C4480A;border:1px solid rgba(232,88,12,.12)}
+.article pre{background:var(--ink);color:#F2F5F8;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.5px;line-height:1.6}
+.article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto;border:1px solid var(--line)}.article th,.article td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.article th{background:#EFF2F7}.article tr:nth-child(even) td{background:#F8FAFD}
+.article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--ink-2)}.article blockquote p{color:inherit;margin:4px 0}
+.article img{max-width:100%;border:1px solid var(--line);border-radius:8px}.article hr{border:0;height:1px;background:var(--line);margin:24px 0}
+.article a{color:var(--accent)}
+.article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+.article pre.mermaid svg{max-width:100%;height:auto}
+.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
+.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
+.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
+.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
+.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
+.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
+@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
+<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav></div>
+<header><p class="tag">EvoVerse SDK v1.0.1</p>
+<p class="doc-meta"><a href="../../rk3588-adapter.html">← 返回RK3588 Adapter</a>
+<span>WS-E2 与 WED-23588 的逐板锁定组件版本、构建工具链、依赖锁约束与如实未验证项。</span>
+<code>rk3588/RK3588-兼容与依赖清单.md</code>
+<a href="../../../rk3588/RK3588-兼容与依赖清单.md">Markdown 源文件</a></p>
+<h1>RK3588 兼容与依赖清单</h1></header>
+<main class="article"><p class="reading-summary">WS-E2 与 WED-23588 的逐板锁定组件版本、构建工具链、依赖锁约束与如实未验证项。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#目标架构与-abi">目标架构与 ABI</a><a class="toc-level-2" href="#逐板锁定组件">逐板锁定组件</a><a class="toc-level-2" href="#模型-npu-运行时-wed-23588-计划项">模型 / NPU 运行时（WED-23588 计划项）</a><a class="toc-level-2" href="#依赖获取与锁约束">依赖获取与锁约束</a><a class="toc-level-2" href="#如实未验证项">如实未验证项</a></aside><div class="reading-content"><p>本文列出两条已入库板卡（WS-E2、WED-23588）的锁定组件版本、构建工具链与依赖获取约束。烧录与恢复见《RK3588-开发镜像与恢复说明》；资格判定见《RK3588-真机验收记录》。</p>
+<p>数据来源：平台仓 <code>packs/&lt;board&gt;/dependencies.lock</code> 与 <code>platform.yaml</code>（本文摘要以锁文件为准）；下表"摘要"列给出锁文件自身摘要，任何不一致以平台仓当前锁文件为准并更新本文。</p>
+<h2 id="目标架构与-abi">目标架构与 ABI</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标架构</td>
+<td>ARM64（aarch64）</td>
+</tr>
+<tr>
+<td>交叉工具链</td>
+<td><code>aarch64-buildroot-linux-gnu</code>，gcc 15.3.0（Buildroot -g7fdeadb3）</td>
+</tr>
+<tr>
+<td>构建容器</td>
+<td><code>evoverse/rk-image-builder:2026.12.1</code>，sha256 <code>696a10d13310476255b38fbbc5b1e37473750b07d5c779212be9e00b572dd759</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="逐板锁定组件">逐板锁定组件</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>WS-E2（pack <code>ws-e2@rk3588j-evm/7e9ff1f9</code>）</th>
+<th>WED-23588（pack <code>wec-23588@wec-23588/7f42e537</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>catalog 修订</td>
+<td><code>catalog@ad2924c+ws-e2-v01</code></td>
+<td><code>catalog@1fb0393+wec-23588-v10</code></td>
+</tr>
+<tr>
+<td>platform material 摘要</td>
+<td><code>86ad9ae8…</code></td>
+<td><code>bc50e4c7…</code></td>
+</tr>
+<tr>
+<td>dependencies.lock 摘要</td>
+<td><code>f619ad01…</code></td>
+<td><code>0bb25e8b…</code></td>
+</tr>
+<tr>
+<td>qualification 锁摘要</td>
+<td><code>6c54bd92…</code></td>
+<td><code>508e5f02…</code></td>
+</tr>
+<tr>
+<td>BSP 资产发布标签</td>
+<td><code>bsp-ws-e2-7e9ff1f9</code></td>
+<td><code>bsp-wec-23588-7f42e537</code></td>
+</tr>
+<tr>
+<td>kernel</td>
+<td>rockchip-linux <code>develop-6.1</code> @ <code>77168c8d</code>（bundle sha256 <code>09607a57…</code>）</td>
+<td>同左（同 commit、同 bundle 摘要）</td>
+</tr>
+<tr>
+<td>u-boot</td>
+<td>rockchip-linux <code>next-dev</code> @ <code>1c535d65</code>（bundle sha256 <code>be63643d…</code>）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>buildroot</td>
+<td>tag <code>2026.08.1</code> @ <code>7fdeadb3</code>（bundle sha256 <code>f32f08a3…</code>）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>rkbin</td>
+<td><code>master</code> @ <code>3e288fe8</code>（bundle sha256 <code>1270178b…</code>）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>固件二进制</td>
+<td>bl31 v1.56 / bl32 v1.23 / ddr v1.24 / spl v1.14（两板同一组 sha256）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>rootfs defconfig</td>
+<td><code>ws-e2_rk3588j_defconfig</code></td>
+<td><code>wec23588_rk3588_defconfig</code></td>
+</tr>
+<tr>
+<td>C 库（用户态）</td>
+<td>最小基线，未单独记录</td>
+<td>glibc 2.44（v3 sysroot 导出记录）</td>
+</tr>
+</tbody>
+</table>
+<p>两板共享同一组上游源 commit 与固件二进制，差异在 BSP 资产（superproject bundle）、rootfs overlay 与分区布局——跨板<strong>不得</strong>直接复用镜像字节；资格判定按板独立进行。</p>
+<h2 id="模型-npu-运行时-wed-23588-计划项">模型 / NPU 运行时（WED-23588 计划项）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>版本</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RKNN 工具链</td>
+<td>2.2.0</td>
+<td>已锁定为权威输入；<strong>板端运行未验证</strong>，NPU 应用能力登记必须在板端 RKNN 通过之后</td>
+</tr>
+<tr>
+<td>RKNN 驱动</td>
+<td>0.9.8</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>应用 SDK</td>
+<td><code>rk3588-ai@2026.11.2</code>（application 部分）</td>
+<td>DEFERRED（延后登记）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="依赖获取与锁约束">依赖获取与锁约束</h2>
+<ul>
+<li><strong>镜像构建依赖</strong>：构建时按 <code>dependencies.lock</code>（含 lockDigest）逐项校验源闭包与 bundle sha256；摘要不符即构建拒绝，不允许"就近替换"。</li>
+<li><strong>环境依赖安装</strong>：走 Adapter 内置物料引擎的 release assets 流程；catalog <code>platforms/environment/</code> 目录是 SDK 1.0.0 起封存（sealed）的 legacy 物料，只有 ws-e2 存量保留，<strong>新板不要创建</strong>，工具链/BSP 身份记录在 <code>bsp/manifest.json</code>。</li>
+<li><strong>安装完整性</strong>（适配器保证，违例均为 typed 失败）：源切换同一把锁；断网 <code>ACQUIRE_NETWORK_UNREACHABLE</code>；传输中断 206 断点续传可重试；token 与包集合不一致 <code>INSPECTION_TOKEN_PACKAGE_SET_STALE</code>（在任何 staging 目录创建前拒绝）；缺包按 fileName 具名报 <code>TOOLCHAIN_PACKAGE_REQUIRED</code> / <code>BSP_PACKAGE_REQUIRED</code>；管理员授权（<code>acceptedLicenses</code> + deployer <code>LICENSE_ACCEPTANCE_REQUIRED</code>）先于目标包安装工具调用。</li>
+</ul>
+<h2 id="如实未验证项">如实未验证项</h2>
+<ul>
+<li>两板镜像在真机上的组件兼容性（串口、网口、SSH、NPU）均未实测；本清单只锁定"构建输入"事实。</li>
+<li>WS-E2 开发用户态（发行版、SSH 服务、编译器包集）尚未选型锁定——选定后本清单增补对应条目与摘要。</li>
+<li>RKNN/NPU 行只在板端通过后才能升级为"已验证"。</li>
+</ul><nav class="next-reading"><small>按当前任务顺序继续</small><a href="RK3588-真机验收记录.html"><span>接下来读</span><b>RK3588 真机验收记录</b><em>→</em></a></nav></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
-<script>
-const input=document.getElementById('search');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll('[data-search]').forEach(e=>e.classList.toggle('hidden',q&&!e.dataset.search.toLowerCase().includes(q)));});
-</script></body></html>
+
+
+</body></html>
