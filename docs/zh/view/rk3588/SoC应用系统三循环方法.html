@@ -233,7 +233,7 @@ SDK 不会"直接开干"，而是分三条循环，每条循环结束时<strong>
 </blockquote>
 <p>系统做的事：</p>
 <ol>
-<li><strong>读意图 + 读板卡目录</strong>：从 <code>application.json</code> 读你要什么；从工作区 <code>.evoverse/engineering/catalog-facts.json</code> 读这块板的事实（接口、控制器）。板卡事实缺失时直接报 <code>PLAN_CATALOG_FACTS_MISSING</code>——SDK 绝不从应用名猜硬件。</li>
+<li><strong>读意图 + 读板卡目录</strong>：从 <code>application.json</code> 读你要什么；板卡事实（接口、控制器）优先读工作区 <code>.evoverse/engineering/catalog-facts.json</code>，没有时由 Adapter 从已安装 Catalog 的板卡物料（<code>boards/&lt;boardId&gt;/hardware.yaml</code> 等）确定性投影并落盘——客户不需要任何历史工程。板卡不在 Catalog 中时直接报 <code>PLAN_CATALOG_FACTS_MISSING</code>——SDK 绝不从应用名猜硬件。</li>
 <li><strong>OS 解析</strong>：在 Provider 声明的 OS 候选（如 Ubuntu 22.04 aarch64、Buildroot 基线）里做确定性选择。你要的系统与板卡/BSP 明确不兼容时得到 <code>NEEDS_CUSTOM_PLATFORM</code>（需要定制平台），<strong>绝不静默换一个</strong>；你没指定时只给推荐、不替你做主。</li>
 <li><strong>Source Lock 冻结</strong>：把选中的 OS 钉成不可变记录（发行版/版本/架构/源摘要/内核/许可决定），算出 canonical digest。以后每次重建都按锁拿同一份源。</li>
 <li><strong>Platform Delta 计算</strong>：算出"为这块板要改什么"——启用哪些内核配置、加哪些驱动、设备树加哪些片段、固件（如摄像头 IQ 调校文件）放哪里、rootfs 加哪些包。每一项都有 owner；缺事实（例如摄像头型号未确认）得到类型化 <code>HARDWARE_ENABLEMENT_INCOMPLETE</code> 并写明缺什么、找谁。</li>
@@ -253,6 +253,7 @@ SDK 不会"直接开干"，而是分三条循环，每条循环结束时<strong>
 <li><strong>场景环境构建</strong>（<code>environment.derive</code>）：在 Docker 里构建"场景镜像"——含交叉工具链 + sysroot 闭包的应用开发容器，跑 5 项真实探针（工具链能编译、头文件/库在、架构是 AArch64）后写场景回执。</li>
 <li><strong>应用生成</strong>（<code>platform.app.generate</code>）：按你选的 recipe 生成全部源码（本例：RKISP 采集 → RGA 转换 → RKNN 推理 → DRM 显示的完整 C++ 工程 + Makefile）。</li>
 <li><strong>交叉编译</strong>（<code>platform.app.compile</code>）：在场景镜像里把应用编译成 AArch64 ELF，编译证据（含 ELF 摘要与架构核验）落盘。</li>
+<li><strong>测试门禁</strong>（<code>platform.app.test</code>）：第 5 步同批产出的设计文档 <code>design/DESIGN.md</code> 与独立测试规格 <code>tests/application-tests.json</code> 是权威；<code>container</code> 级在场景镜像内以宿主架构原生构建并运行验证逻辑，<code>board</code> 级在设备上执行目标二进制。编译成功不是测试通过——没有当前测试证据的候选只是 <code>CANDIDATE</code>，无设备时板级义务保持 <code>BOARD_VALIDATION_REQUIRED</code>，门禁 <code>BLOCKED</code>。</li>
 </ol>
 <p><strong>冻结产物</strong>：三闭包 digest、ResolvedSocPlan（planDigest）、场景回执（含镜像 ID 与 <code>materialEnvironmentDigest</code>——绑定构建环境的确切物料回执集合）。
 <strong>纠错</strong>：闭包缺口 / ABI 不匹配 → 类型化错误码，停下来等你选，不自动绕过。

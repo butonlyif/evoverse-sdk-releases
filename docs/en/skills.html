@@ -127,7 +127,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">Tutorials</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item on" href="skills.html">Skills</a><a class="pnav-item" href="boards.html">Boards and Materials</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1 · Trae-first</p><h1>Skills · Agent Skill Reference</h1><p>Complete notes for every Skill: trigger scenarios, workflows and constraints.</p>
 <label><span class="sr-only">Search docs</span><input id="search" class="search" type="search" placeholder="Search this product's docs…"></label></header>
-<main><div class="book"><aside class="book-toc" aria-label="Table of contents"><h4>Agent Skills · 9</h4><a href="#skill-efinity-build-review">efinity-build-review</a><a href="#skill-efinity-knowledge">efinity-knowledge</a><a href="#skill-efinity-netlist-debug">efinity-netlist-debug</a><a href="#skill-efinity-project">efinity-project</a><a href="#skill-evoverse-board-create">evoverse-board-create</a><a href="#skill-evoverse-design-spec">evoverse-design-spec</a><a href="#skill-evoverse-firmware-builder">evoverse-firmware-builder</a><a href="#skill-evoverse-project-review">evoverse-project-review</a><a href="#skill-evoverse-rtl">evoverse-rtl</a></aside><div class="book-main"><section class="entry" id="skill-efinity-build-review" data-search="efinity-build-review Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects."><h3><code>efinity-build-review</code></h3><p>Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects.</p><div class="doc-body"><p>Produce one evidence-bound, rendered review for the exact native Efinity project the user selected. Analysis is an intermediate stage, not the deliverable.</p>
+<main><div class="book"><aside class="book-toc" aria-label="Table of contents"><h4>Agent Skills · 10</h4><a href="#skill-efinity-build-review">efinity-build-review</a><a href="#skill-efinity-knowledge">efinity-knowledge</a><a href="#skill-efinity-netlist-debug">efinity-netlist-debug</a><a href="#skill-efinity-project">efinity-project</a><a href="#skill-evoverse-board-create">evoverse-board-create</a><a href="#skill-evoverse-design-spec">evoverse-design-spec</a><a href="#skill-evoverse-env-image">evoverse-env-image</a><a href="#skill-evoverse-firmware-builder">evoverse-firmware-builder</a><a href="#skill-evoverse-project-review">evoverse-project-review</a><a href="#skill-evoverse-rtl">evoverse-rtl</a></aside><div class="book-main"><section class="entry" id="skill-efinity-build-review" data-search="efinity-build-review Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects."><h3><code>efinity-build-review</code></h3><p>Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects.</p><div class="doc-body"><p>Produce one evidence-bound, rendered review for the exact native Efinity project the user selected. Analysis is an intermediate stage, not the deliverable.</p>
 <h2 id="completion-contract">Completion contract</h2>
 <p>Run this state machine in one turn unless a blocking condition below applies:</p>
 <p><code>SELECT → COLLECT → COMPOSE → FINALIZE → DELIVER</code></p>
@@ -1086,7 +1086,48 @@ hardware evidence separately.</p></div></section><section class="entry" id="skil
 <li>For designs with an RISC-V software partition, author three software artifacts from <code>templates/executable/</code> (<code>hardware-software-contract.json</code>, one <code>software-spec.json</code> per target, and <code>software-tests.json</code>), and attach readable descriptions of software functionality and algorithm principles. Every mandatory software requirement needs a host-level or board-level test. Validation uses the shared Verification Engine rules (<code>scripts/validate_design_package.py</code>); there are no weaker Skill-specific semantics.</li>
 </ul>
 <h2 id="stop-conditions">Stop Conditions</h2>
-<p>Stop and ask the customer to decide whenever external interfaces, register maps, clock strategy, verification oracles, hard-IP behavior, safety requirements, or the use of RISC-V are ambiguous. Never substitute fabricated facts for missing decisions, and never silently pick a reference design.</p></div></section><section class="entry" id="skill-evoverse-firmware-builder" data-search="evoverse-firmware-builder Use when a user explicitly asks to build a board firmware image from an EvoVerse Board Platform Pack — prepare the workspace, read the hardware-facts gate, build, and report. Never part of the ordinary development flow, and a successful build is never a boot qualification."><h3><code>evoverse-firmware-builder</code></h3><p>Use when a user explicitly asks to build a board firmware image from an EvoVerse Board Platform Pack — prepare the workspace, read the hardware-facts gate, build, and report. Never part of the ordinary development flow, and a successful build is never a boot qualification.</p><div class="doc-body"><p>Build a board firmware image from a Board Platform Pack and report the result
+<p>Stop and ask the customer to decide whenever external interfaces, register maps, clock strategy, verification oracles, hard-IP behavior, safety requirements, or the use of RISC-V are ambiguous. Never substitute fabricated facts for missing decisions, and never silently pick a reference design.</p></div></section><section class="entry" id="skill-evoverse-env-image" data-search="evoverse-env-image Use when a customer chose CROSS compilation for an RK3588 application but has no official toolchain image installed (OFFICIAL_IMAGE_MISSING), or explicitly asks to generate one — ask for the official image first, otherwise package and install one from the image bytes the customer supplies. This Skill is independent of application generation; env-derive, app-generate and app-build never call it and never pull a public base image."><h3><code>evoverse-env-image</code></h3><p>Use when a customer chose CROSS compilation for an RK3588 application but has no official toolchain image installed (OFFICIAL_IMAGE_MISSING), or explicitly asks to generate one — ask for the official image first, otherwise package and install one from the image bytes the customer supplies. This Skill is independent of application generation; env-derive, app-generate and app-build never call it and never pull a public base image.</p><div class="doc-body"><p>Cross compilation runs on an <strong>official toolchain image</strong> the customer holds.
+Application generation never builds that image and never pulls a public base:
+when the image is missing it fails typed (<code>OFFICIAL_IMAGE_MISSING</code>) and the
+agent runs THIS Skill, outside the application flow.</p>
+<p>Fixed flow (user definition 2026-12-18):</p>
+<ol>
+<li>The user states the application requirement.</li>
+<li>Ask: <strong>cross compilation or on-device (native) compilation?</strong> Native needs no
+   toolchain image — stop here. Cross → continue.</li>
+<li>Ask the customer for the <strong>official image</strong> (an <code>.evopkg</code>, or a
+   <code>docker save</code> tar of the official <code>rk3588-toolchain:&lt;version&gt;</code> image).</li>
+<li>Provided <code>.evopkg</code> → go to step "Install".</li>
+<li>Provided image tar → go to step "Package".</li>
+<li>Nothing → the customer must obtain the official image; this Skill cannot
+     build one from scratch (the repository ships no locked Dockerfile for it).
+     Report that honestly instead of substituting a public <code>ubuntu:*</code> base.</li>
+</ol>
+<h2 id="package">Package</h2>
+<p>Turn the image tar into an offline package through the headless lifecycle
+(<code>artifact.package</code>, packageType <code>toolchain</code>): inputs <code>imageArchive</code>,
+<code>imageName</code> (<code>rk3588-toolchain:&lt;version&gt;</code>) and <code>imageDigest</code> (sha256 of the
+tar). Output: <code>&lt;packageId&gt;-&lt;version&gt;.evopkg</code> with a manifest carrying the
+image name and archive digest. Never edit the manifest by hand.</p>
+<h2 id="install">Install</h2>
+<p>Install the <code>.evopkg</code> through the Environment Manager flow (<code>environment.prepare</code>,
+payload schema 1.1; it extracts <code>image.tar</code>, runs <code>docker load</code> and writes the
+install receipt). Verify afterwards:</p>
+<ul>
+<li><code>&lt;EVOVERSE_HOME&gt;/receipts/rk3588/rk3588-toolchain-&lt;version&gt;.json</code> exists</li>
+<li><code>&lt;EVOVERSE_HOME&gt;/toolchains/rk3588/&lt;version&gt;/image.tar</code> matches the receipt sha256</li>
+<li><code>docker image inspect rk3588-toolchain:&lt;version&gt;</code> reports an image id</li>
+</ul>
+<p>Only then may the application flow continue (<code>rk3588 env-derive</code>), which
+re-verifies the archive digest and records the image identity in
+<code>.evoverse/scene/scene-environment.json</code> under <code>officialImage</code>.</p>
+<h2 id="boundaries">Boundaries</h2>
+<ul>
+<li>Never invoked from <code>environment.derive</code> / <code>platform.app.generate</code> /
+  <code>platform.app.compile</code>; never passes a base image override to them.</li>
+<li>Never pulls base images from a public registry on the customer's behalf.</li>
+<li>A loaded image is an environment fact, not build or hardware evidence.</li>
+</ul></div></section><section class="entry" id="skill-evoverse-firmware-builder" data-search="evoverse-firmware-builder Use when a user explicitly asks to build a board firmware image from an EvoVerse Board Platform Pack — prepare the workspace, read the hardware-facts gate, build, and report. Never part of the ordinary development flow, and a successful build is never a boot qualification."><h3><code>evoverse-firmware-builder</code></h3><p>Use when a user explicitly asks to build a board firmware image from an EvoVerse Board Platform Pack — prepare the workspace, read the hardware-facts gate, build, and report. Never part of the ordinary development flow, and a successful build is never a boot qualification.</p><div class="doc-body"><p>Build a board firmware image from a Board Platform Pack and report the result
 honestly. This Skill only guides: every operation runs through the existing
 <code>firmware.builder.*</code> headless capabilities (or the shipping CLI
 <code>bundled/firmware-builder/cli.js</code>). It adds no execution mechanism, and the

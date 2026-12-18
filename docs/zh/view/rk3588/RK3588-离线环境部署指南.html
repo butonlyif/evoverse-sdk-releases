@@ -153,7 +153,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/RK3588-离线环境部署指南.md</code>
 <a href="../../../rk3588/RK3588-离线环境部署指南.md">Markdown 源文件</a></p>
 <h1>RK3588 离线环境部署指南</h1></header>
-<main class="article"><p class="reading-summary">WS-E2 双离线包的获取、固定目录、一键部署、健康状态、安装位置和故障处理。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#交付物">交付物</a><a class="toc-level-2" href="#主机和连接前提">主机和连接前提</a><a class="toc-level-2" href="#安装流程">安装流程</a><a class="toc-level-2" href="#诊断">诊断</a></aside><div class="reading-content"><blockquote>
+<main class="article"><p class="reading-summary">WS-E2 双离线包的获取、固定目录、一键部署、健康状态、安装位置和故障处理。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#交付物">交付物</a><a class="toc-level-2" href="#主机和连接前提">主机和连接前提</a><a class="toc-level-2" href="#安装流程">安装流程</a><a class="toc-level-2" href="#诊断">诊断</a><a class="toc-level-2" href="#应用场景镜像离线交付">应用场景镜像离线交付</a></aside><div class="reading-content"><blockquote>
 <p>适用 EvoVerse SDK v1.0.1 · 2026-12-13</p>
 </blockquote>
 <p>本文适用于 WS-E2 的 RK3588J 开发环境。环境安装由 RK3588 Adapter 内置的物料引擎（materials engine）在适配器注册表中执行：Adapter 拥有注册表布局、计划数学、安装事务与回执；SDK 不代理环境命令，VSIX 也不内置大型 BSP。</p>
@@ -238,7 +238,23 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tr>
 </tbody>
 </table>
-<p>环境 <code>READY</code> 只证明安装和环境身份。工程编译、烧录、启动和板上验证是独立阶段；未执行时必须保持 <code>NOT_RUN</code>。</p><nav class="next-reading"><small>按当前任务顺序继续</small><a href="RK3588-vendor构建契约-u-boot与kernel.html"><span>接下来读</span><b>RK3588 vendor 构建契约：u-boot 与 kernel</b><em>→</em></a></nav></div></div></main>
+<p>环境 <code>READY</code> 只证明安装和环境身份。工程编译、烧录、启动和板上验证是独立阶段；未执行时必须保持 <code>NOT_RUN</code>。</p>
+<h2 id="应用场景镜像离线交付">应用场景镜像离线交付</h2>
+<p>本节适用于应用交叉编译链（<code>evoverse rk3588 env-derive → app-generate → app-build</code>），任何已同步 Catalog 的板卡都适用。<strong>场景镜像的基座固定为已安装的官方工具链镜像</strong>（上文的 <code>rk3588-toolchain</code> <code>.evopkg</code>，<code>env-derive</code> 从 <code>&lt;环境主目录&gt;/receipts/rk3588/rk3588-toolchain-*.json</code> 解析、复核 <code>image.tar</code> 摘要、缺失时本机 <code>docker load</code>，不拉公网、不接受 <code>--base-image</code> 覆盖）。客户没有官方镜像时：先向客户要官方 image；仍没有 → 用 <code>evoverse-env-image</code> Skill 生成（独立于应用生成）。场景镜像在官方镜像之上安装 ISP/NPU/RGA/OpenCV sysroot 并执行探针自检，构建过程需要访问 apt 与 vendor 源，因此冷构建只在联网的参考机上进行。</p>
+<p><strong>联网参考机（一次性）：</strong></p>
+<ol>
+<li>写好 <code>apps/&lt;id&gt;/application.json</code>（至少 <code>application.id</code>、<code>application.target.boardId</code>、<code>build.host</code>），执行 <code>evoverse rk3588 env-derive --workspace &lt;ws&gt; --application apps/&lt;id&gt;/application.json</code> 完成一次完整构建。</li>
+<li>从 <code>.evoverse/scene/scene-environment.json</code> 读出 <code>imageRef</code>（<code>rk3588-scene-env:&lt;digest&gt;</code>）与基础镜像（<code>baseImage</code>，即已安装的官方工具链镜像；<code>officialImage.imageId</code> 记录其 docker 身份）。</li>
+<li><code>docker save &lt;imageRef&gt; &lt;baseImage&gt; -o rk3588-scene-env.tar</code>，并把 <code>.evoverse/scene/scene-environment.json</code> 与 tar 一起交付。</li>
+</ol>
+<p><strong>离线客户机：</strong></p>
+<ol>
+<li><code>docker load -i rk3588-scene-env.tar</code>。</li>
+<li>把 <code>scene-environment.json</code> 放回工作区同一相对路径 <code>.evoverse/scene/</code>（回执按 <code>imageRef</code> + <code>imageId</code> 识别镜像，与工作区绝对路径无关）。</li>
+<li><code>evoverse rk3588 env-derive --workspace &lt;ws&gt; --application apps/&lt;id&gt;/application.json --skip-build</code>：镜像已在且与回执一致时只重新执行探针，不访问网络；随后 <code>app-generate</code> / <code>app-build</code> / <code>app-test</code> 全程离线（<code>app-test</code> 的容器级测试在场景镜像内以 <code>--network none</code> 运行）。</li>
+</ol>
+<p>NPU/RKNN 类 recipe 另需 vendor 物料缓存 <code>&lt;环境主目录&gt;/cache/vendor-materials/</code>（由 Adapter 的物料管理器拥有，含来源回执）；缺少时 <code>env-derive</code> 会如实停在物料获取阶段，而不是生成一个不含 NPU 运行时的假环境——请随镜像一起复制该目录。</p>
+<p><strong>边界</strong>：场景镜像只证明"宿主侧交叉编译环境可用"。<code>app-build</code> 的 <code>build-result.json</code> 中 <code>hardwareStatus</code> 恒为 <code>NOT_RUN</code>，<code>abi</code> 字段给出二进制所需 GLIBC 符号版本与目标 rootfs（Catalog <code>bsp/manifest.json</code> 的 <code>bspSelection.environment.targetAbi</code>）的对照；未记录目标 ABI 时为 <code>UNKNOWN</code>，不构成板上可运行的证据。<code>app-test</code> 的容器级 PASS 同样只是场景镜像内的宿主架构逻辑验证，不是目标二进制在板上运行；板级义务在接上设备前保持 <code>BOARD_VALIDATION_REQUIRED</code>，<code>testGate</code> 为 <code>BLOCKED</code>。</p><nav class="next-reading"><small>按当前任务顺序继续</small><a href="RK3588-vendor构建契约-u-boot与kernel.html"><span>接下来读</span><b>RK3588 vendor 构建契约：u-boot 与 kernel</b><em>→</em></a></nav></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 
 

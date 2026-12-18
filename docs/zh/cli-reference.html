@@ -401,18 +401,27 @@ positional arguments:
 
 options:
   -h, --help  show this help message and exit
-  --json</pre></section><h2 class="entry-group">其他命令</h2><section class="entry" id="cli-rk3588" data-search="rk3588 RK3588 场景环境推导 / 固件生成 / 硬件化应用生成与编译"><h3><code>evoverse rk3588</code></h3><p>RK3588 场景环境推导 / 固件生成 / 硬件化应用生成与编译</p><pre>usage: evoverse rk3588 [-h]
-                       {env-derive,firmware-bootstrap,firmware-build,firmware-status,app-generate,app-build}
+  --json</pre></section><h2 class="entry-group">其他命令</h2><section class="entry" id="cli-rk3588" data-search="rk3588 RK3588 场景环境推导 / 固件生成 / 硬件化应用生成、编译与测试门禁"><h3><code>evoverse rk3588</code></h3><p>RK3588 场景环境推导 / 固件生成 / 硬件化应用生成、编译与测试门禁</p><pre>usage: evoverse rk3588 [-h]
+                       {env-derive,firmware-bootstrap,firmware-build,firmware-status,app-generate,app-build,app-test,scene-prune}
                        ...
 
 positional arguments:
-  {env-derive,firmware-bootstrap,firmware-build,firmware-status,app-generate,app-build}
-    env-derive          从应用清单+板卡接口推导场景开发环境（ISP/NPU/RGA/OpenCV/sysroot）并构建镜像
+  {env-derive,firmware-bootstrap,firmware-build,firmware-status,app-generate,app-build,app-test,scene-prune}
+    env-derive          从应用清单+板卡接口推导场景开发环境（ISP/NPU/RGA/OpenCV/sysroot）并构建镜像；基座
+                        固定为已安装的官方工具链镜像（EVOVERSE_HOME/receipts/rk3588/rk3588-
+                        toolchain-*.json），缺失时 OFFICIAL_IMAGE_MISSING → 先向客户要官方
+                        image，没有再用 evoverse-env-image Skill 生成（独立于应用生成，不拉公网）
     firmware-bootstrap  从本地 vendor 基线物化板卡 BSP 工作树并生成可执行 BSP profile
     firmware-build      执行 uboot→kernel→rootfs→package 四段构建，产出 update.img
     firmware-status     查询固件构建就绪状态
-    app-generate        重新生成硬件化应用代码（ISP/RGA/DRM/RKNN/OpenCV；旧源码移入 legacy/）
+    app-generate        重新生成硬件化应用代码（ISP/RGA/DRM/RKNN/OpenCV；旧源码移入
+                        legacy/）；同时产出权威设计文档 design/（application-design.json +
+                        DESIGN.md）与并行测试规格 tests/application-tests.json
     app-build           在场景镜像中编译应用并落盘编译证据（evidence/build-result.json）
+    app-test            执行测试门禁：容器级在场景镜像内原生构建并运行，板级无设备时 NOT_RUN；写
+                        evidence/test-result.json；退出码 PASS=0 / FAIL=1 /
+                        BLOCKED=3
+    scene-prune         列出未被本工作区场景回执引用的 rk3588-scene-env 镜像；加 --yes 才删除
 
 options:
   -h, --help            show this help message and exit</pre></section><section class="entry" id="cli-platform" data-search="platform RK3588 平台编排：pack-from-catalog / builder / cast-lock / export-pack / promote / candidate"><h3><code>evoverse platform</code></h3><p>RK3588 平台编排：pack-from-catalog / builder / cast-lock / export-pack / promote / candidate</p><pre>usage: evoverse platform [-h] ...

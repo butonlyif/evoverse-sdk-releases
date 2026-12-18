@@ -213,7 +213,8 @@ RK3588 只是第一个 Provider。</p>
 <ul>
 <li>交付形态：恰 3 个 VSIX（<code>evoverse-hw.evoverse-{sdk,efinity-adapter,rk3588-adapter}</code>，v1.0.1）。</li>
 <li>离线包：双离线包发布到 <code>&lt;EVOVERSE_HOME&gt;/downloads/rk3588/</code>，环境管理器负责安装与握手
-  （详见 <a href="RK3588-离线环境部署指南.html">RK3588 离线环境部署指南</a>）。</li>
+  （详见 <a href="RK3588-离线环境部署指南.html">RK3588 离线环境部署指南</a>）。双离线包只覆盖 WS-E2 固件侧
+  物料引擎；应用交叉编译链以已安装的官方工具链镜像（<code>rk3588-toolchain</code> <code>.evopkg</code>）为基座构建场景镜像（缺失时由独立的 <code>evoverse-env-image</code> Skill 生成，不拉公网），离线场景镜像以 <code>docker save/load</code> 交付。</li>
 <li>无板开发：三条无板旅程（ubuntu-camera-npu / buildroot-production-vision / vpu-file-transcode）
   支持锁重放零网络推进；docker 门控段记录 <code>NOT_RUN_RESOURCE</code>。</li>
 </ul>

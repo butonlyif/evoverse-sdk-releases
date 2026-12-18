@@ -209,6 +209,9 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588-toolchain-2026.09.evopkg</code> 与 <code>ws-e2-rk3588-bsp-b8f5dda5.evopkg</code>。
 字节数与 SHA-256 权威值见 <a href="RK3588-离线环境部署指南.html">RK3588 离线环境部署指南</a>的「需要获取的两个文件」表。</p>
 <p>Catalog 还锁定内部 manifest、最低 Adapter 版本、板卡绑定和许可策略。部署硬门槛为 <strong>8,300,000,000 字节</strong>，建议至少保留 9 GiB。</p>
+<blockquote>
+<p><strong>适用范围</strong>：这两个 <code>.evopkg</code> 中的 <code>rk3588-toolchain</code> 是应用交叉编译链（<code>evoverse rk3588 env-derive → app-generate → app-build</code>）的<strong>基座</strong>：场景镜像叠在已安装的官方工具链镜像之上（<code>env-derive</code> 从安装回执解析并复核 <code>image.tar</code> 摘要，不拉公网、不接受 <code>--base-image</code> 覆盖）；另一个 <code>.evopkg</code> 只服务于 WS-E2 固件侧的物料引擎（legacy materials engine，对新板已封存）。客户没有官方镜像时，先向客户要官方 image，仍没有则用 <code>evoverse-env-image</code> Skill 生成（独立于应用生成）。离线客户的场景镜像交付方式见 <a href="RK3588-离线环境部署指南.html">RK3588 离线环境部署指南</a>的「应用场景镜像离线交付」；完整流程定义见 <code>docs/superpowers/specs/2026-12-18-rk3588-application-generation-flow.md</code>。</p>
+</blockquote>
 <h2 id="3-环境建立">3. 环境建立</h2>
 <ol>
 <li>在 Ubuntu 24.04 x86_64 主机安装三个 VSIX 与 Docker Engine；环境注册表主目录按 <code>evoverse.rk3588.environmentHome</code> → <code>EVOVERSE_HOME</code> → <code>~/evoverse-sdk</code> 解析。</li>
