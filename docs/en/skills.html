@@ -802,9 +802,12 @@ optional exact-package audit → target generation → deterministic documents. 
 after all checks pass. A malformed v1 package fails; never fall back to legacy.</p>
 <p>For each SoC target the generator writes <code>platforms/&lt;target-id&gt;/</code> with
 <code>platform.yaml</code>, <code>&lt;board-id&gt;.dts</code>, and the Adapter <code>profile.template.json</code>.
-Before handing material to Platform, generate <code>platform-material.json</code> from the
-selected carrier root. This document owns every board-specific build path,
-defconfig, loader input and output name; Platform must not contain board names:</p>
+Generate <code>platform-material.json</code> in the standalone or carrier root for the
+SDK Firmware Builder. Run this on the editable Catalog source, never on the
+customer's installed copy. For rk3588 the command collects the 12 board facts
+and creates <code>platforms/rk3588/board-facts.json</code> if absent. Review <code>missing</code>
+and <code>reviewDeltas</code> before publication. Existing reviewed facts are preserved.
+GENERATED indicates file production only. A DRAFT identity remains a draft.</p>
 <pre><code class="language-powershell">python -m pinout_tool.cli platform-material `
   --root &lt;standalone-or-selected-carrier-root&gt; --target &lt;soc-target-id&gt; `
   --output &lt;root&gt;/platform-material.json
@@ -820,7 +823,8 @@ approved layout. Do not copy WS-E2 package names to another board. The command
 also references <code>interface-coverage.json</code>. If absent, it seeds that file from
 <code>platform.yaml.optional_peripherals</code> with every layer <code>UNVERIFIED</code> and hardware
 test <code>NOT_RUN</code>; this is a gap list, not confirmed hardware support. If no
-interface candidates are declared, the command stops and asks for board facts.
+interface candidates are declared, coverage remains absent. Do not claim
+peripheral support without evidence.
 An existing reviewed coverage file is preserved byte for byte, and its exact
 module/carrier/revision target must match before generating Platform material.
 Interface evidence paths are relative to the selected carrier material root.
