@@ -192,7 +192,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li>环境主目录解析顺序：RK3588 Adapter 设置 <code>evoverse.rk3588.environmentHome</code> → <code>EVOVERSE_HOME</code> → 固定默认 <code>~/evoverse-sdk</code>。环境安装在 <code>&lt;环境主目录&gt;/environments/&lt;id&gt;/&lt;version&gt;/</code>，安装回执最后落盘；没有回执的目录永远不是 <code>READY</code>。</li>
 <li>信任锚与 release 由运维方各自更新；Adapter 只消费验签后的文档，不会静默放宽校验。</li>
 </ol>
-<p>Windows IDE 同样可以运行 Adapter（注册表在本地主机任意盘符均可）；但变更类阶段（plan/install）是受信任 Ubuntu 能力，其他主机只能查看与诊断。</p>
+<p><a href="RK3588-兼容与依赖清单.html">宿主能力表</a>按操作区分环境安装与应用编译。Windows、macOS 可查看安装状态；需要在本机新建安装计划时，请改用受支持的 Ubuntu 主机。已有镜像的 Windows 应用编译见下文。</p>
 <h2 id="安装流程">安装流程</h2>
 <p>Workbench 使用同一条 Adapter 内置物料通道完成下列步骤：</p>
 <ol>

@@ -191,7 +191,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <ul>
 <li><strong>整包恢复式烧录</strong>：用 Rockchip loader 工具（如 RKDevTool）加载 <code>update.img</code>（rkaf），一键写入全部分区；这是推荐的首要路径。</li>
 <li><strong>按分区修复</strong>：单独刷 <code>idbloader.img</code>（loader，扇区 0x40）+ <code>parameter.txt</code>（布局）+ <code>u-boot.itb</code> / <code>boot.img</code> / <code>rootfs.ext4</code>（各自分区），用于只损坏单一分区的现场。</li>
-<li>烧录前核对镜像 sha256 与《RK3588-兼容与依赖清单》中的锁定摘要一致；摘要不符的镜像不得烧录。</li>
+<li>整包恢复会覆盖全部分区。先备份数据并取得授权，再核对 update.img 与对应可信发布清单中的完整 SHA-256。依赖锁摘要不能校验镜像。缺少镜像摘要或校验不符时停止烧录。</li>
 </ul>
 <h2 id="恢复">恢复</h2>
 <ol>

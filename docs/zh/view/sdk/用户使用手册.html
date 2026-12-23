@@ -470,26 +470,14 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <td>—</td>
 </tr>
 <tr>
-<td><code>evoverse.model.provider</code></td>
-<td>AI 可选</td>
-<td><code>vscode-lm</code> 或 <code>openai-compatible</code></td>
-<td><code>vscode-lm</code></td>
-</tr>
-<tr>
 <td><code>evoverse.model.modelId</code></td>
 <td>AI 必填</td>
 <td>显式模型 ID；不会默认选择第一个模型</td>
-<td>由宿主/端点提供</td>
-</tr>
-<tr>
-<td><code>evoverse.model.baseUrl</code></td>
-<td>OpenAI-compatible 必填</td>
-<td>HTTPS API 根地址</td>
-<td><code>https://api.openai.com/v1/</code></td>
+<td>由宿主提供</td>
 </tr>
 </tbody>
 </table>
-<p>OpenAI-compatible API Key 通过命令 <code>EvoVerse: Set OpenAI-compatible API Key</code> 写入 SecretStorage，不要写入 <code>settings.json</code>。</p>
+<p>EvoVerse 使用 IDE 提供的模型。执行 <code>EvoVerse: Select AI Model</code> 选择宿主已授权的模型。列表为空时，可使用宿主聊天或继续使用无需 AI 的工程功能。旧版直连设置不再生效。如需清除以前单独保存在 SDK 中的密钥，请执行 <code>EvoVerse: Clear Legacy API Key</code> 并确认。此操作不影响宿主凭据。</p>
 <p>其他可选配置见 <a href="#21-配置项参考">第 21 章</a>。</p>
 <h3 id="3-4-平台差异">3.4 平台差异</h3>
 <table>
@@ -3037,7 +3025,7 @@ evoverse --help           # 显示 CLI 版本标识与当前可用子命令
 <p>执行身份统一为 <code>ExecutionIdentity</code>：界面只读显示缩写后的 <code>executionIdentityDigest</code>，不会要求用户填写 candidate/spec/Test IR/environment 等组件 digest。Provider 在 <code>prepare → freeze → execute</code> 边界核对真实工具环境；status/next/Workbench 投影复用已封存 manifest 和 receipt，不重复哈希候选树或大镜像。文件字节仍会在冻结、执行、晋升、安装与发布等信任边界重新校验，因此减少的是重复计算，不是完整性检查。</p>
 <p><strong>仿真等级先于规格（用户选择）</strong>：可靠迭代建立后、<code>spec.draft</code> 起草规格前，控制面要求先确认仿真等级（否则以 <code>SIMULATION_PROFILE_REQUIRED</code> 阻塞起草）。AI 依据固定风险规则给出推荐，由用户选择：<code>FPGA_FUNCTIONAL</code>（单时钟简单功能，如秒表、流水灯——最多 3 个核心阻塞场景 + 1 个关键边界 + 1 个集成冒烟）、<code>FPGA_INTEGRATION</code>（协议/FIFO/CDC/背压/跨行跨帧状态，如窗口化 ISP、DMA）、<code>HIGH_ASSURANCE</code>（高速复杂协议、存储控制、不可逆控制、安全相关），也可用 <code>CUSTOM</code> 显式划分阻塞/延期义务。选择低于推荐最低等级时必须记录 <code>acceptedRisks</code>；超出等级预算时控制面要求重新确认。规格按所选等级的预算编写；等级绑定设计迭代，改变等级需要新的迭代。<code>spec.draft</code> 提交的 <code>packagePath</code> 必须指向密封的可执行 2.0 规格包目录：服务端密封并记录 <code>specPackageDigest</code> 作为可靠身份，<code>specification.md</code> 由密封脚本确定性生成、仅供人工评审；Markdown 文件会被拒绝，旧 Markdown 规格需从可执行包重新起草迁移。仿真通过带等级限定（<code>FPGA_FUNCTIONAL_PASS</code> 等），延期事项不产生伪 PASS；<code>NATIVE_BUILD_PENDING</code> / <code>BOARD_VALIDATION_REQUIRED</code> 与仿真状态始终分开报告，功能级仿真通过不代表原生构建或硬件通过。</p>
 <p><code>candidate.deliver</code> 在可靠模式只冻结候选，不晋级基线，并执行 RTL Design Assurance（结构、时钟、复位、CDC、FSM、FIFO、完整性与协议契约）；服务会先检查 HDL/include/module/testbench 完整闭包，失败不写候选事实，修正后可安全重试。<code>verification.simulate</code> 显式选择 <code>iverilog</code> 或 <code>questa</code> 后端，所需身份摘要由服务端从冻结状态生成，按 elaboration、module-smoke、requirement、module-regression、subsystem、system 逐层运行并在首个失败层停止。只有当前候选仿真取得有效 PASS 且满足资格，<code>candidate.promote</code> 才安装基线。出现 <code>DUT_FAIL</code> 或 <code>CANDIDATE_COMPILE_FAILED</code> 时，Agent 记录失败需求和有界诊断；单一证据充分的原因可定向修复一次，多种原因或修复仍失败时提出工程选项（依据、下一步检查、代价和不确定性），由工程师选择或填写自己的判断。缺少仿真器或 vendor model 才报告 <code>CAPABILITY_UNAVAILABLE</code>。人工判断是待验证假设；新证据冲突时须明确反馈并重新沟通，不得将其视为 PASS。自动化夹具通过不等于实际 Questa、Efinity Native Build、烧录或实板通过——<code>build.native</code>、<code>hardware.program</code>、<code>hardware.validate</code> 的证据相互独立，必须分别报告。</p>
-<p><strong>模块契约与受控集成（模块候选）</strong>：可靠模块迭代在规格之下再冻结一层模块契约。可执行规格包内嵌 canonical 模块契约（闭合的 RTL/测试清单、top、依赖摘要、预算与候选可写路径），并确定性渲染出人工评审用的 <code>CONTRACT.md</code>：固定呈现系统/内部模块关系、接口、时钟/复位/状态与数据结构、算法公式与伪代码、预算、需求追踪、仿真与证据定义（仿真边界、时钟/复位刺激、BFM 角色、正常/边界/异常/恢复场景、oracle 与覆盖率）、Harness 场景以及风险与已决策事项；机器契约是唯一真值，文档缺节、过期或不一致都会阻塞资格化。用户批准 <code>CONTRACT.md</code> 后用 <code>contract.qualify</code>（<code>moduleId</code> + <code>approvedDocumentDigest</code>）完成契约资格化：结构完整性、需求/子句/孤测试追踪、仿真定义完整性、接口/时钟/复位/预算系统兼容与可行性检查，未决权衡产出 DecisionRequest 由工程师决策而非 Agent 代选；资格化还通过 Contract Harness 在真实仿真 provider 上以冻结执行身份隔离编译并 elaborate 契约声明源——该证据仅证明可编译/可展开，不构成算法功能、Native Build、编程或硬件证据。契约 digest 变化会使既有 Harness、候选与未晋升组合证据失效，必须重新资格化；未资格化时 <code>candidate.deliver</code> 被 <code>CONTRACT_QUALIFICATION_REQUIRED</code> 阻塞，Discovery Spike 标签的输入在规划阶段即被拒绝，不产生可复用 PASS。RTL Module 是契约的单一 top 设计单元；资格化与集成的单位是 Qualification Component，可包含多个周期耦合的 RTL Module，跨组件私有层次引用在候选冻结时被拒绝。MODULE 候选交付后 <code>candidate.promote</code> 只到达 <code>READY_FOR_INTEGRATION</code>（Workbench 候选行显示 readiness），不再直接安装基线；系统集成 Intent 冻结组件、接口与拓扑组合，完成系统仿真与策略要求的 Native Build 门后由控制面唯一晋升 <code>BASELINE_PROMOTED</code> 基线（状态阶梯 QUALIFIED → READY_FOR_INTEGRATION → INTEGRATION_CANDIDATE → BASELINE_PROMOTED）。集成暂存内不做原地修复：集成前失败与晋升后缺陷都通过新候选、新组合、新基线处理，历史事实 append-only。macOS 会话可完整验证控制面与 Icarus 仿真链；Efinity Native Build、烧录与硬件验证未实际执行时保持 <code>NATIVE_BUILD_PENDING</code> 等诚实状态，Workbench 证据向量（assurance / moduleSimulation / systemSimulation / nativeBuild / programming / hardwareValidation / maturity 七字段）独立呈现、互不升格。</p>
+<p><strong>模块候选与受控集成（模块候选）</strong>：可靠模块迭代的候选边界（受影响模块、可写路径）由 <code>intent.create</code> 的 scope 与 task 声明，候选只在该边界内实现；可执行规格包内嵌的模块身份用于推导候选 realization（模块/系统、是否要求 Native Build、wrapper 行为），未声明改动、跨组件私有层次引用或闭包缺口在候选冻结时失败关闭，Discovery Spike 标签的输入在规划阶段即被拒绝，不产生可复用 PASS。RTL Module 是候选的单一 top 设计单元，集成的单位是可包含多个周期耦合 RTL Module 的组件。MODULE 候选交付后 <code>candidate.promote</code> 只到达 <code>READY_FOR_INTEGRATION</code>（Workbench 候选行显示 readiness），不再直接安装基线；系统集成 Intent 冻结组件、接口与拓扑组合，完成系统仿真与策略要求的 Native Build 门后由控制面唯一晋升 <code>BASELINE_PROMOTED</code> 基线（状态阶梯 QUALIFIED → READY_FOR_INTEGRATION → INTEGRATION_CANDIDATE → BASELINE_PROMOTED）。集成暂存内不做原地修复：集成前失败与晋升后缺陷都通过新候选、新组合、新基线处理，历史事实 append-only。macOS 会话可完整验证控制面与 Icarus 仿真链；Efinity Native Build、烧录与硬件验证未实际执行时保持 <code>NATIVE_BUILD_PENDING</code> 等诚实状态，Workbench 证据向量（assurance / moduleSimulation / systemSimulation / nativeBuild / programming / hardwareValidation / maturity 七字段）独立呈现、互不升格。</p>
 <h3 id="20-2-agent-slash-命令">20.2 Agent Slash 命令</h3>
 <p>在 Trae AI 侧栏中使用 EvoVerse Agent 时，支持以下斜杠命令：</p>
 <table>
@@ -3172,6 +3160,7 @@ evoverse --help           # 显示 CLI 版本标识与当前可用子命令
 </tr>
 </tbody>
 </table>
+<p>工具路径和服务地址请在用户设置中配置。使用同一系统账户在 127.0.0.1 启动配套服务，重启后刷新。需要从 Workbench 构建时，在服务启动命令末尾添加 <code>--build-command</code> 和已确认的构建命令。</p>
 <blockquote>
 <p>项目复盘没有独立开关：默认设计流程为「可靠设计流程」时自动在工程 <code>AGENTS.md</code> 注入复盘指引，由 Agent 在里程碑/暂停/完成时调用 <code>evoverse-project-review</code> skill 记录到 <code>project-review/</code>；切换为「自由开发」时自动移除。绝不自动上传。</p>
 </blockquote>
@@ -3359,12 +3348,6 @@ evoverse --help           # 显示 CLI 版本标识与当前可用子命令
 <td><code>true</code></td>
 <td>保存 RTL/SDC 时检查</td>
 </tr>
-<tr>
-<td><code>evoverse.model.allowLocalHttp</code></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>仅为 localhost/loopback 开发端点允许 HTTP；远程端点仍要求 HTTPS</td>
-</tr>
 </tbody>
 </table>
 <hr />
@@ -3458,14 +3441,9 @@ evoverse --help           # 显示 CLI 版本标识与当前可用子命令
 <td>AI 建议仅供参考；RTL 修改需用户手动或通过 Agent 确认</td>
 </tr>
 <tr>
-<td><strong>远程内容预览</strong></td>
-<td>API Key 与远程内容处理无统一规范</td>
-<td>远程内容发送前可预览确认；API Key 仅写入 SecretStorage</td>
-</tr>
-<tr>
 <td><strong>模型选择</strong></td>
 <td>SDK 默认选用第一个可用模型</td>
-<td>需显式配置 <code>evoverse.model.modelId</code>；可选宿主 <code>vscode.lm</code> 或 OpenAI-compatible 端点</td>
+<td>需显式配置 <code>evoverse.model.modelId</code>，由宿主提供模型</td>
 </tr>
 </tbody>
 </table>

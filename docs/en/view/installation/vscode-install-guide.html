@@ -146,7 +146,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
 .next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
 @media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
-<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item on" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
+<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item on" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a><a class="pnav-item" href="../../cli-reference.html">CLI Reference</a><a class="pnav-item" href="../../mcp-reference.html">MCP Tool Reference</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../customer-portal.html">← Back to EvoVerse SDK</a>
 <span>Host steps to adjust when using VS Code.</span>
@@ -483,7 +483,7 @@ code --install-extension D:\packages\evoverse-rk3588-adapter-1.0.1.vsix
 </tr>
 </tbody>
 </table>
-<p>Prefer the native Chat Agent for writing files and running terminal commands, so multiple agents never auto-modify the same workspace concurrently. The native Chat Agent cannot act directly as <code>evoverse.model.provider</code>; to have both entry points use the same host model, select the model in native Chat and configure the built-in Runtime as <code>vscode-lm</code>.</p>
+<p>Prefer the native Chat Agent for writing files and running terminal commands, so multiple agents never auto-modify the same workspace concurrently.</p>
 <h3 id="10-2-evoverse-mcp">10.2 EvoVerse MCP</h3>
 <p>The first-run bootstrap in §6 has already registered the MCP; this section is the verification method and the manual fallback.</p>
 <p>Verify: after reloading, run <strong>MCP: List Servers</strong>:</p>
@@ -563,61 +563,7 @@ cat &quot;$HOME/evoverse-sdk/agent-rules/rules-rtl-style.md&quot; &gt;&gt; .gith
 </code></pre>
 <p>In Chat's Customizations/Diagnostics, confirm that both instruction files are loaded. Custom instructions influence Chat/Agent behavior but are not guaranteed to influence verbatim inline completion; the final authority remains EvoVerse's deterministic checks.</p>
 <h3 id="10-4-model-configuration-timing-diagnosis-build-ai">10.4 Model configuration (Timing Diagnosis / Build AI)</h3>
-<p><strong>Host model (<code>vscode-lm</code>)</strong>: install and sign in to GitHub Copilot → confirm in VS Code Chat that the target model is available → set <code>"evoverse.model.provider": "vscode-lm"</code> in Settings → run <code>EvoVerse: Select AI Model</code> and pick from the list the host actually returns (the exact Model ID is saved) → reload the window. EvoVerse never silently picks the first model; if you do not know the exact ID, confirm it with the picker first, or switch to OpenAI-compatible.</p>
-<p><strong>Bring your own API key (<code>openai-compatible</code>)</strong>: fits OpenAI, DeepSeek, Zhipu, MiniMax, or corporate gateways. The service must support the OpenAI Chat Completions format:</p>
-<pre><code class="language-jsonc">{
-  &quot;evoverse.model.provider&quot;: &quot;openai-compatible&quot;,
-  &quot;evoverse.model.modelId&quot;: &quot;&lt;endpoint-model-id&gt;&quot;,
-  &quot;evoverse.model.baseUrl&quot;: &quot;https://&lt;provider-host&gt;/v1/&quot;,
-  &quot;evoverse.model.allowLocalHttp&quot;: false
-}
-</code></pre>
-<p>Configuration steps:</p>
-<ol>
-<li>Obtain the API key, Base URL, and exact Model ID from your provider;</li>
-<li>Fill in the three values above;</li>
-<li>Run <code>EvoVerse: Set OpenAI-compatible API Key</code> — the key is stored in VS Code SecretStorage;</li>
-<li>Run <code>Developer: Reload Window</code>;</li>
-<li>On the first question, review the outgoing-size prompt and choose <strong>Send</strong>.</li>
-</ol>
-<p><code>baseUrl</code> takes only the API root path; EvoVerse appends <code>chat/completions</code> itself. Never put the key into settings, MCP, or the project repository. Local endpoints are limited to localhost/loopback addresses with <code>allowLocalHttp</code> explicitly enabled. Common services:</p>
-<table>
-<thead>
-<tr>
-<th>Service</th>
-<th><code>evoverse.model.baseUrl</code></th>
-<th>Example <code>modelId</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OpenAI API</td>
-<td><code>https://api.openai.com/v1/</code></td>
-<td>An OpenAI model ID actually available to the account</td>
-</tr>
-<tr>
-<td>DeepSeek</td>
-<td><code>https://api.deepseek.com/v1/</code></td>
-<td><code>deepseek-chat</code></td>
-</tr>
-<tr>
-<td>Zhipu BigModel</td>
-<td><code>https://open.bigmodel.cn/api/paas/v4/</code></td>
-<td>A GLM model ID actually available to the account</td>
-</tr>
-<tr>
-<td>MiniMax</td>
-<td><code>https://api.minimaxi.com/v1/</code></td>
-<td>A MiniMax model ID actually available to the account</td>
-</tr>
-<tr>
-<td>Corporate aggregation gateway</td>
-<td>The HTTPS <code>/v1/</code>-compatible root URL provided by the company</td>
-<td>The model ID published by the gateway</td>
-</tr>
-</tbody>
-</table>
-<p>The built-in Runtime currently has no native Anthropic Messages API Provider. To use Claude: select a Claude model actually exposed by VS Code under <code>vscode-lm</code>, or go through a gateway that offers OpenAI-compatible Chat Completions; do not paste an Anthropic-native Base URL into this section's configuration.</p>
+<p>EvoVerse uses models exposed by the IDE. Run <code>EvoVerse: Select AI Model</code> to choose a model authorized by your host. If the list is empty, use the IDE chat or continue with the engineering tools without AI. Legacy endpoint settings are ignored. To remove a previously saved SDK key, run <code>EvoVerse: Clear Legacy API Key</code> and confirm. This leaves host credentials unchanged.</p>
 <p><strong>Verify</strong>: open a project that has built successfully and contains a timing report → <code>Toolchain: Diagnose Timing Violations</code> → click <strong>Ask AI</strong> and confirm the streaming reply → ask a follow-up question to confirm multi-turn context → in the Build Report click <strong>Ask AI Agent</strong> and confirm you receive an answer with a build summary. The answer should cite the current report's WNS/TNS, clock domains, or critical paths; model suggestions are for analysis only and cannot replace simulation, CDC checks, and the Efinity timing report.</p>
 <h2 id="11-start-using">11. Start using</h2>
 <ol>
@@ -720,7 +666,7 @@ cat &quot;$HOME/evoverse-sdk/agent-rules/rules-rtl-style.md&quot; &gt;&gt; .gith
 </tr>
 <tr>
 <td>AI shows model unavailable</td>
-<td>Set the exact <code>evoverse.model.modelId</code> explicitly; check authorization or the endpoint's model names</td>
+<td>Set the exact <code>evoverse.model.modelId</code> explicitly; check host authorization and model availability</td>
 </tr>
 <tr>
 <td>MCP paths invalid under Remote/WSL</td>

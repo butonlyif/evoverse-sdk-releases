@@ -160,17 +160,17 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 .trae-prompt-copy{position:absolute;right:10px;top:10px;z-index:1;padding:5px 10px;border:1px solid rgba(255,255,255,.3);border-radius:6px;background:rgba(255,255,255,.1);color:#fff;font:700 12px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}
 .trae-prompt-copy:hover{background:var(--accent);border-color:var(--accent)}
 </style></head><body>
-<div class="topbar"><a class="brand" href="../../../customer-portal.html"><img src="../../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item on" href="../../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../../skills.html">Skills</a><a class="pnav-item" href="../../../boards.html">Boards and Materials</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
+<div class="topbar"><a class="brand" href="../../../customer-portal.html"><img src="../../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item on" href="../../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../../skills.html">Skills</a><a class="pnav-item" href="../../../boards.html">Boards and Materials</a><a class="pnav-item" href="../../../cli-reference.html">CLI Reference</a><a class="pnav-item" href="../../../mcp-reference.html">MCP Tool Reference</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1</p>
 <p class="doc-meta"><a href="../../../tutorials.html">← Back to Tutorials</a>
 <span>Generate the hardware IP first, then clear the RTL gates one by one.</span>
 <code>learn/ws-e1-sd-ddr-csi2/07-skills-and-mcp.md</code>
 <a href="../../../../learn/ws-e1-sd-ddr-csi2/07-skills-and-mcp.md">Markdown source</a></p>
 <h1>07 Skills and MCP</h1></header>
-<main class="article tutorial-article"><p class="reading-summary">Generate the hardware IP first, then clear the RTL gates one by one.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#what-you-say-to-trae">What you say to Trae</a><a class="toc-level-2" href="#what-trae-does-for-you">What Trae does for you</a><a class="toc-level-2" href="#what-you-need-to-confirm">What you need to confirm</a><a class="toc-level-2" href="#if-things-don-t-go-smoothly">If Things Don&#x27;t Go Smoothly</a><a class="toc-level-2" href="#pass-criteria">Pass criteria</a><a class="toc-level-2" href="#quick-reference-public-mcp-tools-11">Quick reference: public MCP tools (11)</a><a class="toc-level-2" href="#quick-reference-control-plane-actions-25">Quick reference: control-plane actions (25)</a><a class="toc-level-2" href="#quick-reference-built-in-skills-6">Quick reference: built-in Skills (6)</a></aside><div class="reading-content"><blockquote>
+<main class="article tutorial-article"><p class="reading-summary">Generate the hardware IP first, then clear the RTL gates one by one.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#what-you-say-to-trae">What you say to Trae</a><a class="toc-level-2" href="#what-trae-does-for-you">What Trae does for you</a><a class="toc-level-2" href="#what-you-need-to-confirm">What you need to confirm</a><a class="toc-level-2" href="#if-things-don-t-go-smoothly">If Things Don&#x27;t Go Smoothly</a><a class="toc-level-2" href="#pass-criteria">Pass criteria</a><a class="toc-level-2" href="#quick-reference-selected-mcp-tools">Quick reference: selected MCP tools</a><a class="toc-level-2" href="#quick-reference-control-plane-actions-25">Quick reference: control-plane actions (25)</a><a class="toc-level-2" href="#quick-reference-built-in-skills-6">Quick reference: built-in Skills (6)</a></aside><div class="reading-content"><blockquote>
 <p><strong>Purpose:</strong> Generate the hardware IP first, then clear the RTL gates one by one.</p>
 <p>EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p>With the mainline stages behind you, step back and look at every interface this path used: 11 public MCP tools, 25 control-plane actions, and 6 built-in Skills. Each step you took on the TJ180A484S toward SD card -&gt; DDR frame buffer -&gt; MIPI CSI-2 TX maps to one row of these tables and one piece of evidence. This chapter is advanced reference; action ids appear only here. The mainline chapters speak in intents and evidence.</p>
+<p>With the mainline stages behind you, step back and look at every interface this path used: selected MCP tools, control-plane actions, and Skills. Each step you took on the TJ180A484S toward SD card -&gt; DDR frame buffer -&gt; MIPI CSI-2 TX maps to one row of these tables and one piece of evidence. This chapter is advanced reference; action ids appear only here. The mainline chapters speak in intents and evidence.</p>
 </blockquote>
 <h2 id="what-you-say-to-trae">What you say to Trae</h2>
 <section class="trae-prompt"><button class="trae-prompt-copy" type="button" data-copy-trae-prompt>Copy</button><pre><code class="language-text">Take me through a pre-delivery review: across the seven stages — initialization, material, specification,
@@ -187,7 +187,7 @@ what evidence was left behind, and which boundaries are still unverified. Explai
 <h2 id="what-you-need-to-confirm">What you need to confirm</h2>
 <ul>
 <li>Every stage's conclusion is backed by a receipt or a file; "never done" and "never verified" have not been written up as "passed".</li>
-<li>You can explain what each of the 11 public MCP tools answers: three control-plane tools cover state, next step, and execution; <code>evoverse_health</code> covers health; the remaining seven <code>rk3588_*</code> tools cover the RK3588 environment and project builds.</li>
+<li>Explain how to inspect project state, choose the next action and check the RK3588 environment.</li>
 <li>Ordinary Agent conversation can explain and organize, but it cannot substitute for the receipts of <code>candidate.deliver</code> and <code>verification.simulate</code>.</li>
 </ul>
 <h2 id="if-things-don-t-go-smoothly">If Things Don't Go Smoothly</h2>
@@ -219,7 +219,7 @@ what evidence was left behind, and which boundaries are still unverified. Explai
 <li>You can point out where each action receipt lives in the <code>project_status</code> output.</li>
 <li>You can judge which stage the project currently sits at and which next action is permitted (the answer from <code>project_next</code>, not a guess).</li>
 </ul>
-<h2 id="quick-reference-public-mcp-tools-11">Quick reference: public MCP tools (11)</h2>
+<h2 id="quick-reference-selected-mcp-tools">Quick reference: selected MCP tools</h2>
 <table>
 <thead>
 <tr>
@@ -250,11 +250,7 @@ what evidence was left behind, and which boundaries are still unverified. Explai
 </tr>
 <tr>
 <td><code>rk3588_environment_prepare</code></td>
-<td>Prepare the RK3588 environment and return an inspectionToken for subsequent checks</td>
-</tr>
-<tr>
-<td><code>rk3588_environment_deploy</code></td>
-<td>Deploy the RK3588 toolchain / BSP (authorized via <code>acceptedLicenses</code>)</td>
+<td>Review the catalog and plan, install after approval, then verify status</td>
 </tr>
 <tr>
 <td><code>rk3588_project_generate</code></td>
@@ -347,12 +343,6 @@ what evidence was left behind, and which boundaries are still unverified. Explai
 <td>01 / 03</td>
 </tr>
 <tr>
-<td>Contract</td>
-<td><code>contract.qualify</code></td>
-<td>The user approves the deterministically rendered <code>CONTRACT.md</code> and the module contract becomes qualified (CONTRACT_QUALIFIED)</td>
-<td>As needed</td>
-</tr>
-<tr>
 <td>Candidate</td>
 <td><code>candidate.deliver</code></td>
 <td>Freeze the candidate and run Design Assurance, leaving the baseline unchanged</td>
@@ -361,7 +351,7 @@ what evidence was left behind, and which boundaries are still unverified. Explai
 <tr>
 <td>Candidate</td>
 <td><code>candidate.repair</code></td>
-<td>Repair a module candidate that did not pass (redeliver by moduleId and contract digest)</td>
+<td>Redeliver the repaired candidate with a <code>rootCauseHypothesis</code></td>
 <td>As needed</td>
 </tr>
 <tr>

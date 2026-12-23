@@ -163,7 +163,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <pre><code class="language-text">/efinity-project
 为 Ti60F225 新建一个 Efinity 工程，顶层模块是 top。先问我时钟、复位和板卡引脚，再生成工程并用本机 Efinity 完整编译验证。
 </code></pre>
-<p>Skill 优先选择器件匹配且已有编译证据的 Efinity 官方示例或 Catalog 基线，再通过 <code>efx_py</code> 修改原生 XML。若只能使用 <code>Configuration.New()</code>，生成的 XML 仍是候选，不能在完整编译前称为可用工程。新的接口设计在首次引导编译后，还会再编译一次验证 ISF 可以重复执行。</p>
+<p>Skill 先检索 Catalog 物料（<code>evoverse catalog search &lt;关键词&gt; --json</code>，或 <code>project_next</code> 的 <code>catalogGuidance</code>），取最接近需求且已有编译证据的 <code>baselineCandidates</code> 条目并借用其 <code>interfaceBlocks</code>；Catalog 对该器件没有候选时才回退到 Efinity 官方示例，再通过 <code>efx_py</code> 修改原生 XML。若只能使用 <code>Configuration.New()</code>，生成的 XML 仍是候选，不能在完整编译前称为可用工程。新的接口设计在首次引导编译后，还会再编译一次验证 ISF 可以重复执行。</p>
 <h2 id="修改现有工程">修改现有工程</h2>
 <pre><code class="language-text">/efinity-project
 检查这个工作区中的 Efinity 工程。把综合目标解释给我，再按速度优先调整设置；先预览修改，应用后重新完整编译。

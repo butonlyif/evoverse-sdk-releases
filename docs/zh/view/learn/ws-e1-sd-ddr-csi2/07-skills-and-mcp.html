@@ -167,10 +167,10 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>learn/ws-e1-sd-ddr-csi2/07-skills-and-mcp.md</code>
 <a href="../../../../learn/ws-e1-sd-ddr-csi2/07-skills-and-mcp.md">Markdown 源文件</a></p>
 <h1>07 Skills 与 MCP</h1></header>
-<main class="article tutorial-article"><p class="reading-summary">先生成硬件 IP，再逐项完成 RTL 门禁。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#你对-trae-说什么">你对 Trae 说什么</a><a class="toc-level-2" href="#trae-会帮你做什么">Trae 会帮你做什么</a><a class="toc-level-2" href="#你需要确认什么">你需要确认什么</a><a class="toc-level-2" href="#如果不顺利">如果不顺利</a><a class="toc-level-2" href="#通过条件">通过条件</a><a class="toc-level-2" href="#速查-公开-mcp-工具-11-个">速查：公开 MCP 工具（11 个）</a><a class="toc-level-2" href="#速查-控制面动作-25-个">速查：控制面动作（25 个）</a><a class="toc-level-2" href="#速查-内置-skill-6-个">速查：内置 Skill（6 个）</a></aside><div class="reading-content"><blockquote>
+<main class="article tutorial-article"><p class="reading-summary">先生成硬件 IP，再逐项完成 RTL 门禁。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#你对-trae-说什么">你对 Trae 说什么</a><a class="toc-level-2" href="#trae-会帮你做什么">Trae 会帮你做什么</a><a class="toc-level-2" href="#你需要确认什么">你需要确认什么</a><a class="toc-level-2" href="#如果不顺利">如果不顺利</a><a class="toc-level-2" href="#通过条件">通过条件</a><a class="toc-level-2" href="#速查-常用-mcp-工具">速查：常用 MCP 工具</a><a class="toc-level-2" href="#速查-控制面动作-25-个">速查：控制面动作（25 个）</a><a class="toc-level-2" href="#速查-内置-skill-6-个">速查：内置 Skill（6 个）</a></aside><div class="reading-content"><blockquote>
 <p><strong>本页用途</strong>：先生成硬件 IP，再逐项完成 RTL 门禁。</p>
 <p>适用 EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p>主线阶段走完后，回头看清这条路径用到的全部接口：11 个公开 MCP 工具、25 个控制面动作、6 个内置 Skill。你在 TJ180A484S 上完成 SD card -&gt; DDR frame buffer -&gt; MIPI CSI-2 TX 的每一步，都对应这张表里的一行和一条证据。本章是高级参考，动作 id 只在这里出现；主线章节只用意图与证据说话。</p>
+<p>主线阶段走完后，回头看清这条路径用到的全部接口：常用 MCP 工具、控制面动作和内置 Skill。你在 TJ180A484S 上完成 SD card -&gt; DDR frame buffer -&gt; MIPI CSI-2 TX 的每一步，都对应这张表里的一行和一条证据。本章是高级参考，动作 id 只在这里出现；主线章节只用意图与证据说话。</p>
 </blockquote>
 <h2 id="你对-trae-说什么">你对 Trae 说什么</h2>
 <section class="trae-prompt"><button class="trae-prompt-copy" type="button" data-copy-trae-prompt>复制</button><pre><code class="language-text">带我做一次交付前回顾：按初始化、物料、规格、候选与仿真、固件、集成、
@@ -187,7 +187,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <h2 id="你需要确认什么">你需要确认什么</h2>
 <ul>
 <li>每个阶段的结论都有回执或文件支撑，"没做过"和"没验证"没有被写成"通过"。</li>
-<li>你能说清 11 个公开 MCP 工具各自回答什么问题：控制面 3 个管状态、下一步、执行；<code>evoverse_health</code> 管健康；其余 7 个 <code>rk3588_*</code> 管 RK3588 环境与工程构建。</li>
+<li>你能说明怎样查询工程状态、确认下一步操作和检查 RK3588 环境。</li>
 <li>普通 Agent 对话可以解释和整理，但不能替代 <code>candidate.deliver</code> 与 <code>verification.simulate</code> 的回执。</li>
 </ul>
 <h2 id="如果不顺利">如果不顺利</h2>
@@ -219,7 +219,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li>你能指出每个动作回执在 <code>project_status</code> 输出里的位置。</li>
 <li>你能判断当前工程停在哪个阶段、下一步允许动作是什么（<code>project_next</code> 的答案，不是猜测）。</li>
 </ul>
-<h2 id="速查-公开-mcp-工具-11-个">速查：公开 MCP 工具（11 个）</h2>
+<h2 id="速查-常用-mcp-工具">速查：常用 MCP 工具</h2>
 <table>
 <thead>
 <tr>
@@ -250,11 +250,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tr>
 <tr>
 <td><code>rk3588_environment_prepare</code></td>
-<td>准备 RK3588 环境，返回 inspectionToken 供后续检查</td>
-</tr>
-<tr>
-<td><code>rk3588_environment_deploy</code></td>
-<td>部署 RK3588 工具链 / BSP（<code>acceptedLicenses</code> 授权）</td>
+<td>查看目录与计划，确认许可后安装，再复核状态</td>
 </tr>
 <tr>
 <td><code>rk3588_project_generate</code></td>
@@ -347,12 +343,6 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <td>01 / 03</td>
 </tr>
 <tr>
-<td>契约</td>
-<td><code>contract.qualify</code></td>
-<td>用户批准确定性渲染的 <code>CONTRACT.md</code>，模块契约资格化（CONTRACT_QUALIFIED）</td>
-<td>按需</td>
-</tr>
-<tr>
 <td>候选</td>
 <td><code>candidate.deliver</code></td>
 <td>冻结候选并执行 Design Assurance，基线保持不变</td>
@@ -361,7 +351,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <tr>
 <td>候选</td>
 <td><code>candidate.repair</code></td>
-<td>修复未通过的模块候选（按 moduleId 与契约 digest 重新交付）</td>
+<td>按 <code>rootCauseHypothesis</code> 重新交付修复后的候选</td>
 <td>按需</td>
 </tr>
 <tr>

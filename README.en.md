@@ -25,17 +25,20 @@ Browse online before downloading (same content as inside the packages):
 
 | Language | Package | Size | SHA256 (first 8) |
 |----------|---------|------|------------------|
-| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 16.26 MB | `B84D1629` |
-| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 16.06 MB | `FE336D2C` |
+| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 18.44 MB | `44EACEB9` |
+| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 18.41 MB | `F5818771` |
 
 - Full checksums: [SHA256SUMS-v1.0.1.txt](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/SHA256SUMS-v1.0.1.txt)
 - All versions: [Releases](https://github.com/butonlyif/evoverse-sdk-releases/releases)
 
 ## Installation
 
-1. Extract the package
-2. Follow `START-HERE.md` inside the package to install the extensions (3 VSIXes) and configure the Efinity / RK3588 toolchains
-3. On Windows run `scripts/deploy.ps1`; on Linux/macOS run `scripts/deploy.sh`
+<!-- install:start -->
+Extract the package and run one command from its root directory for your IDE.
+
+- trae: `python deploy.py --host trae`
+- vscode: `python deploy.py --host vscode`
+<!-- install:end -->
 
 ## Requirements
 
@@ -53,7 +56,7 @@ Browse online before downloading (same content as inside the packages):
 | `evoverse-rk3588-adapter` VSIX | RK3588 development environment and adapter |
 | `docs/` | 77 customer documents + offline documentation portal site (same content as the online version) |
 | `Skills/` | 6 Agent Skills (RTL / Efinity / RK3588 / Design Spec / Board Create / Project Review) |
-| `scripts/` | Deploy scripts (`deploy.ps1` / `deploy.sh`) and tooling scripts |
+| `deploy.py` | Cross-platform installer |
 
 ## Community
 

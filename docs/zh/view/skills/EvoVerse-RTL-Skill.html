@@ -178,8 +178,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
     S[&quot;project_status 只读检查&lt;br/&gt;读 revision 与活动 Intent&quot;] --&gt; A[&quot;意图 intent.create&quot;]
     A --&gt; B[&quot;仿真等级 simulation.profile.select&lt;br/&gt;先于规格，由用户选择&quot;]
     B --&gt; C[&quot;规格 spec.draft&lt;br/&gt;按所选等级预算编写&quot;]
-    C --&gt; D[&quot;契约资格 contract.qualify&quot;]
-    D --&gt; E[&quot;候选交付 candidate.deliver&lt;br/&gt;暂存目录冻结候选 + RTL Design Assurance&quot;]
+    C --&gt; E[&quot;候选交付 candidate.deliver&lt;br/&gt;暂存目录冻结候选 + RTL Design Assurance&quot;]
     E --&gt; F{&quot;Assurance 与仿真 PASS？&quot;}
     F -- &quot;否：DUT_FAIL&quot; --&gt; G[&quot;诊断&lt;br/&gt;candidate.repair 同轮定向修复一次&lt;br/&gt;或 diagnostic.options.propose → choice.select&quot;]
     G --&gt; E
@@ -189,7 +188,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </pre>
 <ol>
 <li>读取工程、规格和依赖，不修改任何文件。用 <code>project_status</code> 读取当前 <code>revision</code> 与活动 Intent。</li>
-<li>用 <code>project_next</code> 读取当前允许的动作，确定 <code>intent.create</code>（新增量）等前置动作；向客户展示范围与选定动作，客户确认后用 <code>project_execute</code> 执行，<code>expectedRevision</code> 必须等于最近一次读到的 revision。</li>
+<li>用 <code>project_next</code> 读取当前允许的动作，确定 <code>intent.create</code>（新增量）等前置动作；向客户展示范围与选定动作，客户确认后用 <code>project_execute</code> 执行，<code>expectedRevision</code> 必须等于最近一次读到的 revision。物料顺序固定为 Catalog → 厂商 IP → 开源：<code>project_next</code> 返回的 <code>catalogGuidance</code> 是第一物料入口，先按 <code>baselineCandidates</code> 选最接近需求的基线（候选的 <code>structure</code> 只是摘要：工具 / top / elaboration 结果与计数，模块端口、时钟复位、实例树用 <code>evoverse catalog search &lt;设计标识&gt; --json</code> 读取），再按 <code>interfaceBlocks</code> 借块（<code>splittable=false</code> / <code>keepTogetherWith</code> 的块整体搬运）；Catalog 没有合适块时直接查厂商 IP，最后才是开源；<code>remaining.ipRequest</code> 只是本意图已登记请求的回显，不是查询前提。客户自带设计可用 <code>evoverse material register --path &lt;目录&gt; --name &lt;标识&gt;</code> 登记为私有物料，登记后 <code>project_next</code> 的 <code>customerMaterials</code> 会列出它：<code>demo</code> 与 Catalog demo 一起比较（同等条件 Catalog 优先），<code>ip</code> 与厂商 IP 并列，不带验证结论；接口结构来自 slang 静态解析，未安装 slang 时只按身份与设计说明比较。slang 可执行文件放在 <code>&lt;EVOVERSE_HOME&gt;/tools/slang/slang.exe</code> 或通过 <code>SLANG_EXE</code> 指定，不随包分发。</li>
 <li><strong>仿真等级先于规格（用户选择）</strong>：可靠迭代在 <code>spec.draft</code> 起草规格前必须先确认仿真等级，否则控制面以 <code>SIMULATION_PROFILE_REQUIRED</code> 阻塞起草。Agent 从用户需求、材料与拓扑提取 <code>riskFacts</code> 提交 <code>simulation.profile.select</code>；控制面按固定风险规则给出推荐（<code>FPGA_FUNCTIONAL</code> / <code>FPGA_INTEGRATION</code> / <code>HIGH_ASSURANCE</code>），向客户解释后由用户选择（低于推荐最低等级必须记录 <code>acceptedRisks</code>）。规格按所选等级的预算编写；超出预算时控制面要求超出预算重新确认，不得静默裁剪或扩大范围。</li>
 <li>把完整声明的文件集写到本地暂存目录（绝不直接写正式 RTL），用 <code>project_execute</code> 执行 <code>candidate.deliver</code>：一次提交完整候选集。可靠模式在这一步只冻结候选并执行 RTL Design Assurance，不晋级基线。</li>
 <li>用 <code>project_execute</code> 执行 <code>verification.simulate</code>，显式选择 <code>iverilog</code> 或 <code>questa</code> 后端；服务按所选等级的阻塞义务编译候选 RTL 与保留的 TB、BFM、Oracle，并保存候选绑定证据。当前候选取得有效 PASS 且满足资格后，执行 <code>candidate.promote</code> 才安装可靠基线。等级限定的仿真通过（如 <code>FPGA_FUNCTIONAL_PASS</code>）不是硬件结论。</li>

@@ -159,7 +159,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </blockquote>
 <h2 id="它是什么-不是什么">它是什么、不是什么</h2>
 <ul>
-<li><strong>是</strong>：EvoVerse SDK 内置的 Engineering Workbench，通过 HTTP service 调用与 CLI <strong>同一个实现</strong>（<code>evoverse_engineering.service.api</code>）。两个入口行为逐位一致，<code>status()</code> 的「下一个合法动作」是服务端真值，任何界面不得自行推断生命周期。</li>
+<li><strong>是</strong>：EvoVerse SDK 内置的 Engineering Workbench，通过 HTTP service 调用与 CLI <strong>同一个实现</strong>（<code>evoverse_engineering.service.api</code>）。HTTP 构建只采用启动服务时指定的命令，<code>status()</code> 的「下一个合法动作」是服务端真值，任何界面不得自行推断生命周期。</li>
 <li><strong>不是</strong>：一个独立实现，也不拥有任何派生状态。页面每次渲染都从工具目录的实时状态刷新；未测的循环如实显示「未完成」，绝不会被总结成 PASS。</li>
 </ul>
 <h2 id="前置条件">前置条件</h2>
@@ -254,13 +254,17 @@ evoverse-engineering --home &lt;目录&gt; application build --cmd gcc --cmd-arg
 evoverse-engineering --home &lt;目录&gt; application diagnose
 evoverse-engineering --home &lt;目录&gt; application freeze
 evoverse-engineering --home &lt;目录&gt; status
-evoverse-engineering --home &lt;目录&gt; serve --host 127.0.0.1 --port 8765   # 本地 HTTP service
+evoverse-engineering serve --home &lt;目录&gt; --host 127.0.0.1 --port 8765
+# 如需通过 Workbench 构建，改用下面的启动方式。末尾命令按已批准的工程调整。
+evoverse-engineering serve --home &lt;目录&gt; --port 8765 --build-command gcc hello.c -o hello.exe
 </code></pre>
 <h2 id="常见问题">常见问题</h2>
 <p><strong>页面显示「python interpreter with evoverse_engineering is not available」</strong>
 Python 不在 PATH 或包不可导入。安装 Python 3.11+，或在 <code>evoverse.pythonPath</code> 设置里指定解释器；确认 <code>&lt;EVOVERSE_HOME&gt;/engineering</code> 与 <code>&lt;EVOVERSE_HOME&gt;/knowledge</code> 存在（SDK 首次激活自动部署），或 <code>pip install -e</code> 独立安装（含 <code>pymupdf</code> 核心依赖）。</p>
 <p><strong>Workbench 没有出现 Engineering 工作区</strong>
-确认 EvoVerse SDK 扩展已启用，并检查 <code>evoverse.engineering.serviceUrl</code> 指向的 Engineering service 是否可用。Engineering 页面由 SDK 内置，不依赖额外 adapter。</p>
+服务和 IDE 必须使用同一台机器、同一用户账户及配套版本。只支持 127.0.0.1，端口在用户设置中指定。会话凭据由服务自动创建并在重启时更换，不要复制进工作区。重启后刷新 Workbench；若操作中途断开，请先核对工程状态再决定是否重试。</p>
+<p>构建按钮只请求执行本次服务预设的命令。未配置时会返回 <code>BUILD_COMMAND_NOT_CONFIGURED</code>，请使用 CLI 单独构建，或在启动服务时将 <code>--build-command</code> 和参数放在最后。仅启动可信工程并核对待批准的设计。</p>
+<p>确认 EvoVerse SDK 扩展已启用，并检查 <code>evoverse.engineering.serviceUrl</code> 指向的 Engineering service 是否可用。Engineering 页面由 SDK 内置，不依赖额外 adapter。</p>
 <p><strong>扫描页 ingest 报 RECOGNITION_GAPS / RASTER_READER_UNAVAILABLE</strong>
 这是如实行为：光栅页需要 OCR provider。安装 tesseract 后用 <code>material ingest --pdf ... --ocr tesseract</code>（缺失时显式报 <code>NO_OCR_PROVIDER</code>，不会假装读出）。</p>
 <p><strong>CLI / 页面 / Agent 三边状态不一致</strong>

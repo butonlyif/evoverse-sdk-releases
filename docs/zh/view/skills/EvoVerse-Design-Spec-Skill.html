@@ -211,7 +211,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <ul>
 <li><strong>库存快照</strong>：<code>ip.inventory.refresh</code> 由服务端执行，不接受调用方输入；它从当前工具链重新盘点 Efinity IP 库存，生成绑定当前器件、封装、Efinity 版本与库存摘要的不可变快照。换了器件或工具版本，旧快照即失效，依赖它的决策必须重算。</li>
 <li><strong>节点决策</strong>：<code>ip.plan</code> 按节点提交 <code>nodeId</code> 加一个选择（<code>realizationKind</code> / <code>candidateId</code> / 可读工程理由），并为每个未选中的相关候选给出否决理由。候选清单、兼容性、风险级别与必需证据门全部由服务端从当前快照推导并写入 <code>planning/ip-decisions.json</code>。</li>
-<li><strong>候选来源只有六类封闭枚举</strong>：<code>EFINITY_HARD_IP</code>、<code>EFINITY_SOFT_IP</code>、<code>CATALOG_VERIFIED_IP</code>、<code>EXISTING_MODULE</code>、<code>CUSTOM_RTL</code>、<code>OPEN_SOURCE</code>。未知可用性、不支持当前器件或工具版本、风险无法归类（<code>UNCLASSIFIED</code>）、选择 <code>INCOMPATIBLE</code> / <code>UNVERIFIED</code> 候选，一律阻断，不会静默回退到生成 RTL。</li>
+<li><strong>候选来源只有六类封闭枚举</strong>：<code>EFINITY_HARD_IP</code>、<code>EFINITY_SOFT_IP</code>、<code>CATALOG_VERIFIED_IP</code>、<code>EXISTING_MODULE</code>、<code>CUSTOM_RTL</code>、<code>OPEN_SOURCE</code>。Catalog 候选（<code>CATALOG_VERIFIED_IP</code>，见 <code>project_next</code> 的 <code>catalogGuidance</code>）是第一物料：先于厂商 IP、开源与生成 RTL 作为基线或接口块来源。未知可用性、不支持当前器件或工具版本、风险无法归类（<code>UNCLASSIFIED</code>）、选择 <code>INCOMPATIBLE</code> / <code>UNVERIFIED</code> 候选，一律阻断，不会静默回退到生成 RTL。</li>
 <li><strong>风险只升不降</strong>：风险级别（<code>IP_L1</code> / <code>IP_L2</code> / <code>IP_L3</code> / <code>RTL_L2</code> / <code>RTL_L3</code>）由服务端封闭规则表按具体 IP 与配置推导，Agent 只能解释结果，不能指定、降低或替代。</li>
 </ul>
 <p>证据边界固定，任何对话都不能豁免：</p>

@@ -25,6 +25,14 @@
     {
       "id": "boards",
       "label": "Boards and Materials"
+    },
+    {
+      "id": "cli",
+      "label": "CLI Reference"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP Tool Reference"
     }
   ],
   "documents": [
@@ -249,6 +257,16 @@
       "page": "view/learn/ws-e1-sd-ddr-csi2/06-build-and-display-verification.html"
     },
     {
+      "id": "engineering-workbench-guide",
+      "title": "Engineering Workbench guide",
+      "summary": "Review board material, derive an environment and recover an application from saved evidence.",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk",
+      "order": 17,
+      "page": "view/sdk/engineering-workbench-guide.html"
+    },
+    {
       "id": "rk3588-offline-environment",
       "title": "RK3588 Offline Environment Deployment Guide",
       "summary": "Obtaining the WS-E2 dual offline packages, the fixed directory, one-shot deployment, health states, install locations and troubleshooting.",
@@ -307,6 +325,16 @@
       "task": "skills",
       "order": 19,
       "page": "view/skills/firmware-builder-skill.html"
+    },
+    {
+      "id": "rk3588-vendor-build-contract",
+      "title": "Vendor kernel and U-Boot build requirements",
+      "summary": "Diagnose WS-E2 build failures against the tested Rockchip source revisions.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 19,
+      "page": "view/rk3588/vendor-build-contract.html"
     },
     {
       "id": "ws-e2-fpga-rk3588-system",
@@ -377,6 +405,56 @@
       "task": "rk3588-board-activation",
       "order": 25,
       "page": "view/learn/ws-e2-rk3588-board-activation/README.html"
+    },
+    {
+      "id": "rk3588-board-form-matrix",
+      "title": "RK3588 board layouts",
+      "summary": "Find platform files for modular and standalone boards.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 26,
+      "page": "view/rk3588/board-form-matrix.html"
+    },
+    {
+      "id": "rk3588-on-device-dev-access",
+      "title": "On-device development access",
+      "summary": "Set up board identity, public-key access and offline dependencies.",
+      "product": "rk3588-adapter",
+      "type": "task-guide",
+      "task": "adapter",
+      "order": 27,
+      "page": "view/rk3588/on-device-dev-access.html"
+    },
+    {
+      "id": "rk3588-dev-image-recovery",
+      "title": "Development images and recovery",
+      "summary": "Identify the correct recovery image and diagnose failures before application testing.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 28,
+      "page": "view/rk3588/dev-image-recovery.html"
+    },
+    {
+      "id": "rk3588-compat-dependency-list",
+      "title": "Host compatibility and locked dependencies",
+      "summary": "Select a supported host and compare the two board profiles.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 29,
+      "page": "view/rk3588/compat-dependency-list.html"
+    },
+    {
+      "id": "rk3588-device-acceptance-log",
+      "title": "Device acceptance log",
+      "summary": "Record reproducible board tests and distinguish candidates from qualified configurations.",
+      "product": "rk3588-adapter",
+      "type": "reference",
+      "task": "adapter",
+      "order": 30,
+      "page": "view/rk3588/device-acceptance-log.html"
     },
     {
       "id": "rtl-baseline-bootstrap",

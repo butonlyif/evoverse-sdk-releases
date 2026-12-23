@@ -153,8 +153,64 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/RK3588-兼容与依赖清单.md</code>
 <a href="../../../rk3588/RK3588-兼容与依赖清单.md">Markdown 源文件</a></p>
 <h1>RK3588 兼容与依赖清单</h1></header>
-<main class="article"><p class="reading-summary">WS-E2 与 WED-23588 的逐板锁定组件版本、构建工具链、依赖锁约束与如实未验证项。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#目标架构与-abi">目标架构与 ABI</a><a class="toc-level-2" href="#逐板锁定组件">逐板锁定组件</a><a class="toc-level-2" href="#模型-npu-运行时-wed-23588-计划项">模型 / NPU 运行时（WED-23588 计划项）</a><a class="toc-level-2" href="#依赖获取与锁约束">依赖获取与锁约束</a><a class="toc-level-2" href="#如实未验证项">如实未验证项</a></aside><div class="reading-content"><p>本文列出两条已入库板卡（WS-E2、WED-23588）的锁定组件版本、构建工具链与依赖获取约束。烧录与恢复见《RK3588-开发镜像与恢复说明》；资格判定见《RK3588-真机验收记录》。</p>
+<main class="article"><p class="reading-summary">WS-E2 与 WED-23588 的逐板锁定组件版本、构建工具链、依赖锁约束与如实未验证项。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#按任务选择宿主">按任务选择宿主</a><a class="toc-level-3" href="#复现已有镜像的最小应用">复现已有镜像的最小应用</a><a class="toc-level-2" href="#目标架构与-abi">目标架构与 ABI</a><a class="toc-level-2" href="#逐板锁定组件">逐板锁定组件</a><a class="toc-level-2" href="#模型-npu-运行时-wec-23588-计划项">模型 / NPU 运行时（WEC-23588 计划项）</a><a class="toc-level-2" href="#依赖获取与锁约束">依赖获取与锁约束</a><a class="toc-level-2" href="#如实未验证项">如实未验证项</a></aside><div class="reading-content"><p>本文列出两条已入库板卡（WS-E2、WEC-23588）的锁定组件版本、构建工具链与依赖获取约束。烧录与恢复见《RK3588-开发镜像与恢复说明》；资格判定见《RK3588-真机验收记录》。</p>
 <p>数据来源：平台仓 <code>packs/&lt;board&gt;/dependencies.lock</code> 与 <code>platform.yaml</code>（本文摘要以锁文件为准）；下表"摘要"列给出锁文件自身摘要，任何不一致以平台仓当前锁文件为准并更新本文。</p>
+<h2 id="按任务选择宿主">按任务选择宿主</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>Ubuntu 24.04 x86_64</th>
+<th>Windows x64</th>
+<th>macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDE 与状态诊断</td>
+<td>使用同机 Adapter</td>
+<td>可查看环境和证据</td>
+<td>可查看环境和证据，未实测</td>
+</tr>
+<tr>
+<td>准备与安装签名环境</td>
+<td>使用 Docker Engine 和配套发布目录</td>
+<td>仅查询状态，不能执行安装计划</td>
+<td>仅查询状态，不能执行安装计划</td>
+</tr>
+<tr>
+<td>已有场景镜像的应用交叉编译</td>
+<td>需要已验证工具链、镜像和板卡资料</td>
+<td>Docker Linux 容器下已验证两板控制台应用</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>WS-E2 最小系统固件</td>
+<td>环境通过验证后按教程预检和构建</td>
+<td>未验证</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>烧录、启动、板级接口</td>
+<td>需实板和单独授权</td>
+<td>需实板和单独授权</td>
+<td>未验证</td>
+</tr>
+</tbody>
+</table>
+<p>安装要求适用于运行 Adapter 的机器。Windows 远程连接 Ubuntu 时，请核对扩展实际运行位置。安装受限不代表已安装的场景镜像不能使用。Docker 可用也不代表已具备目标板的 BSP 和工具链。</p>
+<h3 id="复现已有镜像的最小应用">复现已有镜像的最小应用</h3>
+<p>在已激活配套扩展、同步 Catalog 并安装工具链镜像的环境中创建独立目录。把下列内容保存为 <code>apps/hello/application.json</code>。WEC-23588 使用 <code>wec-23588</code>，WS-E2 使用 <code>ws-e2</code>。镜像版本以本机已验证的工具链回执为准。</p>
+<pre><code class="language-json">{&quot;application&quot;:{&quot;id&quot;:&quot;hello&quot;,&quot;target&quot;:{&quot;boardId&quot;:&quot;wec-23588&quot;,&quot;soc&quot;:&quot;rk3588&quot;,&quot;architecture&quot;:&quot;aarch64&quot;,&quot;interfaces&quot;:[&quot;console.output&quot;]}},&quot;build&quot;:{&quot;host&quot;:&quot;docker:image:rk3588-toolchain:2026.09&quot;}}
+</code></pre>
+<p>在该目录依次执行以下命令。只在已有匹配场景镜像时使用 <code>--skip-build</code>。若镜像缺失，先查阅<a href="RK3588-离线环境部署指南.html">离线环境部署指南</a>，确认物料与构建成本。</p>
+<pre><code class="language-text">evoverse rk3588 env-derive --application apps/hello/application.json --skip-build
+evoverse rk3588 app-generate --application apps/hello/application.json
+evoverse rk3588 app-build --application apps/hello/application.json
+evoverse rk3588 app-test --application apps/hello/application.json
+</code></pre>
+<p>如提示 Adapter 不可用，先打开 IDE 激活扩展。缺少板卡资料时核对板型标识和 Catalog 同步状态，不手写硬件事实。编译成功后核对 ELF64、AArch64 和 ABI 结果。容器测试成功但仍需板级验证时，最后一步退出码为 3，显示 <code>SW_CONTAINER_TESTED</code> 和 <code>BOARD_VALIDATION_REQUIRED</code>。此时没有证明目标程序已在板上运行。</p>
+<p>在 Catalog 0.9.10 的控制台示例中，两板生成的程序都需要 GLIBC 2.34。WEC-23588 清单声明 GLIBC 2.44，检查结果为 <code>COMPATIBLE</code>。WS-E2 的目标 ABI 尚未记录，结果为 <code>UNKNOWN</code>。部署前应向系统提供方确认实际根文件系统的版本，不能用容器的版本代替。</p>
 <h2 id="目标架构与-abi">目标架构与 ABI</h2>
 <table>
 <thead>
@@ -184,7 +240,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <tr>
 <th>组件</th>
 <th>WS-E2（pack <code>ws-e2@rk3588j-evm/7e9ff1f9</code>）</th>
-<th>WED-23588（pack <code>wec-23588@wec-23588/7f42e537</code>）</th>
+<th>WEC-23588（pack <code>wec-23588@wec-23588/7f42e537</code>）</th>
 </tr>
 </thead>
 <tbody>
@@ -251,7 +307,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tbody>
 </table>
 <p>两板共享同一组上游源 commit 与固件二进制，差异在 BSP 资产（superproject bundle）、rootfs overlay 与分区布局——跨板<strong>不得</strong>直接复用镜像字节；资格判定按板独立进行。</p>
-<h2 id="模型-npu-运行时-wed-23588-计划项">模型 / NPU 运行时（WED-23588 计划项）</h2>
+<h2 id="模型-npu-运行时-wec-23588-计划项">模型 / NPU 运行时（WEC-23588 计划项）</h2>
 <table>
 <thead>
 <tr>

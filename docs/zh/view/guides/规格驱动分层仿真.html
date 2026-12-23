@@ -296,7 +296,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
   不用裸 <code>&gt;</code> 重定向采集 vvp 输出（见 agent-rules harness 规则）。</li>
 </ul>
 <h2 id="7-使用入口">7. 使用入口</h2>
-<p>控制面动作共 25 个（<code>spec.draft</code>、<code>simulation.profile.select</code>、<code>candidate.deliver</code>、<code>verification.simulate</code>、<code>build.native</code>、<code>hardware.program</code>、<code>hardware.validate</code>、<code>candidate.promote</code>、<code>contract.qualify</code> 等），全部由服务端控制面持有。CLI 与 MCP 是同一控制面的两个入口。</p>
+<p>控制面动作共 29 个（<code>spec.draft</code>、<code>simulation.profile.select</code>、<code>candidate.deliver</code>、<code>verification.simulate</code>、<code>build.native</code>、<code>hardware.program</code>、<code>hardware.validate</code>、<code>candidate.promote</code> 等），全部由服务端控制面持有。CLI 与 MCP 是同一控制面的两个入口。</p>
 <p>CLI 用 <code>evoverse verification</code> 子命令（六个子命令：<code>project-status</code> / <code>project-next</code> / <code>project-execute</code> / <code>state</code> / <code>facts</code> / <code>reconcile</code>）：</p>
 <pre><code class="language-text">evoverse verification project-status --project &lt;project&gt; --json
 evoverse verification project-next --project &lt;project&gt; --json

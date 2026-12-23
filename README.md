@@ -25,17 +25,20 @@ EvoVerse SDK 是面向 Efinix FPGA（Efinity 工具链）与 RK3588 嵌入式平
 
 | 语言 | 交付包 | 大小 | SHA256（前 8 位） |
 |------|--------|------|-------------------|
-| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 16.26 MB | `B84D1629` |
-| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 16.06 MB | `FE336D2C` |
+| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 18.44 MB | `44EACEB9` |
+| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 18.41 MB | `F5818771` |
 
 - 完整校验值见 Release 附件 [SHA256SUMS-v1.0.1.txt](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/SHA256SUMS-v1.0.1.txt)
 - 查看全部版本：[Releases](https://github.com/butonlyif/evoverse-sdk-releases/releases)
 
 ## 安装
 
-1. 解压交付包
-2. 阅读包内 `START-HERE.md`，按引导完成扩展安装（3 个 VSIX）与 Efinity / RK3588 工具链配置
-3. Windows 用户可直接运行包内 `scripts/deploy.ps1`，Linux/macOS 运行 `scripts/deploy.sh`
+<!-- install:start -->
+解压后在包根目录按宿主选择一条命令运行。
+
+- trae: `python deploy.py --host trae`
+- vscode: `python deploy.py --host vscode`
+<!-- install:end -->
 
 ## 环境要求
 
@@ -53,7 +56,7 @@ EvoVerse SDK 是面向 Efinix FPGA（Efinity 工具链）与 RK3588 嵌入式平
 | `evoverse-rk3588-adapter` VSIX | RK3588 开发环境与适配器 |
 | `docs/` | 77 篇客户文档 + 离线文档门户站点（与在线版内容一致） |
 | `Skills/` | 6 个 Agent Skills（RTL / Efinity / RK3588 / Design Spec / Board Create / Project Review） |
-| `scripts/` | 部署脚本（`deploy.ps1` / `deploy.sh`）与工具脚本 |
+| `deploy.py` | 跨平台安装入口 |
 
 ## 社区
 

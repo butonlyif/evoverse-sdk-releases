@@ -483,7 +483,7 @@ code --install-extension D:\packages\evoverse-rk3588-adapter-1.0.1.vsix
 </tr>
 </tbody>
 </table>
-<p>推荐用原生 Chat Agent 执行写文件和终端命令，避免多个 Agent 同时自动修改同一工作区。原生 Chat Agent 不能直接充当 <code>evoverse.model.provider</code>；若要两个入口用同一宿主模型，原生 Chat 选定模型后把内置 Runtime 配成 <code>vscode-lm</code>。</p>
+<p>推荐用原生 Chat Agent 执行写文件和终端命令，避免多个 Agent 同时自动修改同一工作区。</p>
 <h3 id="10-2-evoverse-mcp">10.2 EvoVerse MCP</h3>
 <p>§6 的首启引导已自动注册 MCP；本节是验证方法与手动兜底。</p>
 <p>验证：重载后执行 <strong>MCP: List Servers</strong>：</p>
@@ -563,61 +563,7 @@ cat &quot;$HOME/evoverse-sdk/agent-rules/rules-rtl-style.md&quot; &gt;&gt; .gith
 </code></pre>
 <p>在 Chat 的 Customizations/Diagnostics 中确认两份指令均已加载。自定义指令影响 Chat/Agent，不保证影响逐字 inline completion；最终仍以 EvoVerse 的确定性检查为准。</p>
 <h3 id="10-4-模型配置-timing-diagnosis-build-ai">10.4 模型配置（Timing Diagnosis / Build AI）</h3>
-<p><strong>宿主模型（<code>vscode-lm</code>）</strong>：安装并登录 GitHub Copilot → VS Code Chat 中确认目标模型可用 → Settings 设 <code>"evoverse.model.provider": "vscode-lm"</code> → 执行 <code>EvoVerse: Select AI Model</code> 从宿主实际返回的列表中选择（会保存准确 Model ID）→ 重载窗口。EvoVerse 不会静默选第一个模型；不知道准确 ID 就先用选择器确认，或改用 OpenAI-compatible。</p>
-<p><strong>自带 API Key（<code>openai-compatible</code>）</strong>：适用于 OpenAI、DeepSeek、智谱、MiniMax 或企业网关。要求服务支持 OpenAI Chat Completions 格式：</p>
-<pre><code class="language-jsonc">{
-  &quot;evoverse.model.provider&quot;: &quot;openai-compatible&quot;,
-  &quot;evoverse.model.modelId&quot;: &quot;&lt;endpoint-model-id&gt;&quot;,
-  &quot;evoverse.model.baseUrl&quot;: &quot;https://&lt;provider-host&gt;/v1/&quot;,
-  &quot;evoverse.model.allowLocalHttp&quot;: false
-}
-</code></pre>
-<p>配置步骤：</p>
-<ol>
-<li>从服务商取得 API Key、Base URL 和准确 Model ID；</li>
-<li>填上面三项；</li>
-<li>执行 <code>EvoVerse: Set OpenAI-compatible API Key</code>，密钥写入 VS Code SecretStorage；</li>
-<li>执行 <code>Developer: Reload Window</code>；</li>
-<li>第一次问答时核对发送规模提示，选 <strong>Send</strong>。</li>
-</ol>
-<p><code>baseUrl</code> 只填 API 根路径，EvoVerse 自行追加 <code>chat/completions</code>。密钥不要放进 settings、MCP 或项目仓库。本地端点仅限 localhost/回环地址且显式打开 <code>allowLocalHttp</code>。常用服务：</p>
-<table>
-<thead>
-<tr>
-<th>服务</th>
-<th><code>evoverse.model.baseUrl</code></th>
-<th><code>modelId</code> 示例</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OpenAI API</td>
-<td><code>https://api.openai.com/v1/</code></td>
-<td>账号实际可用的 OpenAI 模型 ID</td>
-</tr>
-<tr>
-<td>DeepSeek</td>
-<td><code>https://api.deepseek.com/v1/</code></td>
-<td><code>deepseek-chat</code></td>
-</tr>
-<tr>
-<td>智谱 BigModel</td>
-<td><code>https://open.bigmodel.cn/api/paas/v4/</code></td>
-<td>账号实际可用的 GLM 模型 ID</td>
-</tr>
-<tr>
-<td>MiniMax</td>
-<td><code>https://api.minimaxi.com/v1/</code></td>
-<td>账号实际可用的 MiniMax 模型 ID</td>
-</tr>
-<tr>
-<td>企业聚合网关</td>
-<td>企业提供的 HTTPS <code>/v1/</code> 兼容根地址</td>
-<td>网关公布的模型 ID</td>
-</tr>
-</tbody>
-</table>
-<p>当前内置 Runtime 没有原生 Anthropic Messages API Provider。要用 Claude：在 <code>vscode-lm</code> 中选 VS Code 实际暴露的 Claude 模型，或走提供 OpenAI-compatible Chat Completions 的网关；不能把 Anthropic 原生 Base URL 填进本节配置。</p>
+<p>EvoVerse 使用 IDE 提供的模型。执行 <code>EvoVerse: Select AI Model</code> 选择宿主已授权的模型。列表为空时，可使用宿主聊天或继续使用无需 AI 的工程功能。旧版直连设置不再生效。如需清除以前单独保存在 SDK 中的密钥，请执行 <code>EvoVerse: Clear Legacy API Key</code> 并确认。此操作不影响宿主凭据。</p>
 <p><strong>验证</strong>：打开一个已成功构建、含时序报告的工程 → <code>Toolchain: Diagnose Timing Violations</code> → 点 <strong>Ask AI</strong> 确认流式返回 → 继续追问确认多轮上下文 → Build Report 点 <strong>询问 AI Agent</strong> 确认收到带构建摘要的回答。回答应引用当前报告的 WNS/TNS、时钟域或关键路径；模型建议只用于分析，不能替代仿真、CDC 检查和 Efinity 时序报告。</p>
 <h2 id="11-开始使用">11. 开始使用</h2>
 <ol>
@@ -720,7 +666,7 @@ cat &quot;$HOME/evoverse-sdk/agent-rules/rules-rtl-style.md&quot; &gt;&gt; .gith
 </tr>
 <tr>
 <td>AI 显示 model unavailable</td>
-<td>显式设置准确 <code>evoverse.model.modelId</code>，检查授权或端点模型名称</td>
+<td>显式设置准确 <code>evoverse.model.modelId</code>，检查宿主授权和可用模型列表</td>
 </tr>
 <tr>
 <td>Remote/WSL 中 MCP 路径无效</td>
