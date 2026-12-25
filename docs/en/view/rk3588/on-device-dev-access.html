@@ -153,16 +153,119 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/on-device-dev-access.md</code>
 <a href="../../../rk3588/on-device-dev-access.md">Markdown source</a></p>
 <h1>On-device development access</h1></header>
-<main class="article"><p class="reading-summary">Set up board identity, public-key access and offline dependencies.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#connect-an-authorized-board">Connect an authorized board</a><a class="toc-level-2" href="#install-dependencies-and-test">Install dependencies and test</a></aside><div class="reading-content"><h2 id="connect-an-authorized-board">Connect an authorized board</h2>
+<main class="article"><p class="reading-summary">Set up board identity, public-key access and offline dependencies.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#scope-and-two-paths">Scope and two paths</a><a class="toc-level-2" href="#prerequisites">Prerequisites</a><a class="toc-level-2" href="#customer-network-access">Customer network access</a><a class="toc-level-2" href="#dependency-acquisition-two-sources-one-install-entry">Dependency acquisition: two sources, one install entry</a><a class="toc-level-2" href="#evidence-layering-what-counts-as-board-ready">Evidence layering: what counts as &quot;board-ready&quot;</a><a class="toc-level-2" href="#as-is-boundary-as-of-2026-12-12">As-is boundary (as of 2026-12-12)</a></aside><div class="reading-content"><p>This document answers: after you get an RK3588 board, how to bring it into EvoVerse's on-device
+development flow — launch an on-device native build in Trae, install locked dependencies, and run
+the application. Image contents and recovery operations are in <em>RK3588 development images and
+recovery</em>; locked versions are in <em>RK3588 compatibility and dependency list</em>; hardware judgment and
+the current qualification status are in <em>RK3588 device acceptance log</em>.</p>
+<h2 id="scope-and-two-paths">Scope and two paths</h2>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Form</th>
+<th>Recommended path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-E2 (ws-e2 module + rk3588j-evm carrier)</td>
+<td>module+carrier</td>
+<td>Path B: self-built pack image</td>
+<td>The platform repository <code>packs/ws-e2</code> build is byte-reproducible; dual-board pack cold-cache materialization passed in practice. Only try path A after obtaining an exactly matching, development-capable ready-made image.</td>
+</tr>
+<tr>
+<td>WED-23588 (Yanzhi, catalog <code>wec-23588</code> v10)</td>
+<td>standalone single board</td>
+<td>Path A: vendor image</td>
+<td>The vendor update.img ships with system and SSH2; the self-built <code>packs/wec-23588</code> candidate image is published (<code>UNQUALIFIED_NO_BOOT</code>), hardware qualification not yet judged.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Path A (vendor image)</strong>: flash the vendor image per <em>RK3588 development images and recovery</em>,
+  record the image source (<code>manufacturer_document</code> / <code>web_page</code> of <code>sources.yaml</code>) in the Board
+  Create handoff (keep <code>UNVERIFIED</code> until bytes and sha256 are in hand), and declare the development
+  entry in <code>environment_requirement</code> (<code>remote-development</code> capability + <code>compatibility_scope</code>: SSH
+  service, non-privileged development account, native arm64 toolchain).</li>
+<li><strong>Path B (self-built pack image)</strong>: built by the Board Platform Pack Builder consuming the
+  matching pack of the platform repository; the build receipt records the base image, valid DTBs,
+  partition layout and output digests. The development user space (SSH/compiler/network services)
+  still awaits BSP compatibility evidence; the current ws-e2 baseline is a busybox+serial minimal
+  system (see the "as-is boundary" section of the recovery note).</li>
+</ul>
+<p>Both paths share the same downstream entry points: environment dependency installation, Workbench
+native build (Activation Pack), application run and receipt.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Host: Windows (PowerShell) or macOS; Trae CN / VS Code and the EvoVerse SDK Customer Package
+  installed (SDK v1.0.1+, including the rk3588-adapter VSIX).</li>
+<li>Catalog synced: board material (including <code>platforms/rk3588/</code> platform material and BSP manifest)
+  locatable via <code>evoverse catalog status</code>.</li>
+<li>Network: images and in-image components never embed private keys, fixed passwords, or repository
+  credentials; development credentials are imported on site (see next section).</li>
+</ul>
+<h2 id="customer-network-access">Customer network access</h2>
 <ol>
-<li>Install the RK3588 adapter and check <code>evoverse catalog status</code>. Confirm the <a href="board-form-matrix.html">board layout</a> and the running image revision.</li>
-<li>For a development image with provisioning enabled, find the DHCP lease and verify the SSH host fingerprint locally. A static address requires the matching image profile. Confirm the non-root development user exists.</li>
-<li>Import the authorized engineer's public key through authorized_keys.import. Keep private keys on the workstation. Set ACT_SSH_TARGET and ACT_DEV_USER for the Activation Pack. The remote-account-entry check uses SSH BatchMode. On refusal, verify the account and imported key before retrying.</li>
+<li><strong>Address acquisition</strong>: the development image obtains an address via DHCP by default; the
+   static configuration entry is pre-set as a commented entry in the image profile — switch it per
+   the on-site network plan and rebuild the image (without breaking the image byte contract).</li>
+<li><strong>Development account</strong>: the image's first boot creates a non-privileged development account
+   (POSIX-safe username, non-root); the device-side <code>ssh-keygen -A</code> generates the local host
+   identity.</li>
+<li><strong>On-site public-key import</strong>: the image pre-sets an <code>authorized_keys.import</code> on-site import
+   entry — after registering the authorized engineer's public key there, the <code>remote-account-entry</code>
+   step of the Activation Pack verifies login with a public-key-only BatchMode SSH (<code>ACT_SSH_TARGET</code>
+   / <code>ACT_DEV_USER</code> gating; when no target is set it continues per the typed guidance; a refused
+   login is a typed failure pointing to the import entry).</li>
 </ol>
-<h2 id="install-dependencies-and-test">Install dependencies and test</h2>
-<p>Use an authorized HTTPS or internal source. For ACQUIRE_NETWORK_UNREACHABLE, restore connectivity or import a locked .evopkg with its transitive dependencies from a connected PC. Verify the lock and target ABI before installation.</p>
-<p>Run the native build in Workbench, launch the application and save its exit status and output. Record SSH, install, build and functional checks separately in the <a href="device-acceptance-log.html">acceptance log</a>.</p>
-<p>IMAGE_READY covers static checks only. A stale receipt or a changed board revision cannot establish READY for a new plan. A previous PASS applies only to the original baseline.</p><nav class="next-reading"><small>Continue along this task path</small><a href="dev-image-recovery.html"><span>Read next</span><b>Development images and recovery</b><em>→</em></a></nav></div></div></main>
+<h2 id="dependency-acquisition-two-sources-one-install-entry">Dependency acquisition: two sources, one install entry</h2>
+<p>Environment dependencies (build toolchain, runtime libraries, model runtimes) are chosen from one
+of two sources at the <strong>same install entry</strong>:</p>
+<ul>
+<li><strong>On-device pull</strong>: pull offline packages from an authorized HTTPS source or an internal source; a
+  network failure returns a locatable failure (<code>ACQUIRE_NETWORK_UNREACHABLE</code>), and an interrupted
+  transfer can be retried (206 resumable transfer).</li>
+<li><strong>PC offline import</strong>: on a PC, import the <code>.evopkg</code> offline package with its transitive
+  dependencies and the lock identifier, and carry it into the isolated network with the image /
+  deployment material.</li>
+</ul>
+<p>Both sources run the same set of checks before install: target identity, package identity
+(inspection token, including sha256 and signature verification), integrity. The target package
+install tool is invoked only after administrator authorization. Any tampering (token and package
+set inconsistency) is rejected before any staging directory is created
+(<code>INSPECTION_TOKEN_PACKAGE_SET_STALE</code>). Three dependency classes are distinguished per project:
+directly installable packages, on-device compilable sources, and external pre-built artifacts.</p>
+<h2 id="evidence-layering-what-counts-as-board-ready">Evidence layering: what counts as "board-ready"</h2>
+<p>System evidence is layered as PLAN → BUILD → IMAGE → DEVICE → APPLICATION (the aggregate records
+<code>hardwareStatus</code> in parallel):</p>
+<ul>
+<li><strong>IMAGE_READY is a purely static judgment</strong> (boot chain, DTS, kernel modules, rootfs runtime
+  closure, required assets, application artifacts, package manifest — a seven-part closure + platform
+  baseline qualification), <strong>not equal to the image being able to boot</strong>; boot qualification belongs
+  to the DEVICE layer and needs real hardware.</li>
+<li>A baseline of the wrong board / wrong revision (cast as <code>UNQUALIFIED_CANDIDATE</code>), a wrong image
+  (closure binding drifted from the current system input digest), or a stale receipt (bound to
+  another plan) cannot promote any layer to READY; an old PASS only proves the old baseline.</li>
+<li>A successful SSH login alone does not constitute an application pass; a natively cross-compiled
+  artifact cannot impersonate an on-device native build (the build receipt digest must equal the
+  artifact bytes read back on the device).</li>
+</ul>
+<p>Regression tests lock down the above adversarial semantics (systemReadiness/imageReadiness suites).</p>
+<h2 id="as-is-boundary-as-of-2026-12-12">As-is boundary (as of 2026-12-12)</h2>
+<p>The following items have <strong>not yet been executed on any real hardware</strong>; do not cite them as
+"verified" at the customer site:</p>
+<ul>
+<li>WS-E2 serial boot, network address acquisition, SSH login, reconnection after reboot (the catalog
+  <code>platform-development.json</code> qualification is still <code>NO_BOARD</code>).</li>
+<li>WED-23588 vendor image flash and boot; flash and boot of the self-built candidate image
+  (<code>UNQUALIFIED_NO_BOOT</code>).</li>
+<li>Real-hardware drills of on-device pull and isolated-network import; RKNN model on-device run (NPU
+  capability registration must come after on-device RKNN passes).</li>
+<li>On-site re-verification of power-loss reboot and dependency-acquisition failure behavior.</li>
+</ul>
+<p>The execution order and judgment rules of the on-site steps are in <em>RK3588 device acceptance log</em>.</p><nav class="next-reading"><small>Continue along this task path</small><a href="dev-image-recovery.html"><span>Read next</span><b>Development images and recovery</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

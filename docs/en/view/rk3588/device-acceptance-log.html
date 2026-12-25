@@ -153,41 +153,152 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/device-acceptance-log.md</code>
 <a href="../../../rk3588/device-acceptance-log.md">Markdown source</a></p>
 <h1>Device acceptance log</h1></header>
-<main class="article"><p class="reading-summary">Record reproducible board tests and distinguish candidates from qualified configurations.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#current-evidence">Current evidence</a><a class="toc-level-2" href="#record-a-run">Record a run</a></aside><div class="reading-content"><h2 id="current-evidence">Current evidence</h2>
+<main class="article"><p class="reading-summary">Record reproducible board tests and distinguish candidates from qualified configurations.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#qualification-judgment-rules">Qualification judgment rules</a><a class="toc-level-2" href="#acceptance-checklist-fill-per-record">Acceptance checklist (fill per record)</a><a class="toc-level-2" href="#current-status-2026-12-12">Current status (2026-12-12)</a><a class="toc-level-2" href="#change-history">Change history</a></aside><div class="reading-content"><p>This document is the <strong>living record</strong> of RK3588 board hardware qualification: after each real
+hardware operation (flash, serial boot, SSH, dependency install, on-device build, application run,
+NPU), append a dated record per the "acceptance checklist"; a state with no record is always treated
+as unverified. There is currently no completed hardware acceptance involved — the physical steps of
+both boards are all NOT_RUN (no board / untested), and this document first establishes the rules and
+the current state.</p>
+<h2 id="qualification-judgment-rules">Qualification judgment rules</h2>
+<ul>
+<li><strong>Deliverable</strong>: after reproducing on a second device of the same model and revision following the
+  customer documents (access guide + image &amp; recovery note + dependency list), the corresponding
+  image and flow are listed as deliverable.</li>
+<li><strong>Single-device candidate</strong>: with only one sample unit, complete the single-device integration
+  first and publish it as a "single-device integrated candidate", not claiming deliverable.</li>
+<li><strong>Qualification registration</strong>: board-level qualification follows the qualification field of
+  catalog <code>platforms/rk3588/platform-development.json</code>; the image static qualification
+  (IMAGE_READY) does not equal the ability to boot, which belongs to DEVICE-layer real-hardware
+  evidence.</li>
+</ul>
+<h2 id="acceptance-checklist-fill-per-record">Acceptance checklist (fill per record)</h2>
 <table>
 <thead>
 <tr>
-<th>Board</th>
-<th>Flash and boot</th>
-<th>SSH and installation</th>
-<th>Native build and run</th>
-<th>NPU</th>
-<th>Recovery</th>
+<th>#</th>
+<th>Check item</th>
+<th>Recorded content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>WS-E2 with RK3588J-EVM</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
+<td>1</td>
+<td>Board model and revision</td>
+<td>device label / purchase part number / PCB silkscreen ↔ catalog board_id + revision correspondence</td>
 </tr>
 <tr>
-<td>WEC-23588</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
-<td>NOT_RUN</td>
+<td>2</td>
+<td>Image</td>
+<td>image source (vendor / self-built pack), file sha256, consistency with the dependency list locked digest</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flash</td>
+<td>tool and method (full update.img / per-partition), result</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Serial boot</td>
+<td>baud rate, key loader/kernel log lines, whether the console is reached</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Network</td>
+<td>acquisition method (DHCP/static), address, connectivity</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SSH</td>
+<td>port, public-key-only login (BatchMode) result, development account (non-root)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reconnection after reboot</td>
+<td>whether SSH auto-recovers after power-loss reboot, whether the host identity is stable</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dependency install</td>
+<td>drill of both pull/import sources, package versions, install receipt</td>
+</tr>
+<tr>
+<td>9</td>
+<td>On-device build</td>
+<td>Workbench native build entry, build receipt digest (artifact bytes read back on device)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Application run</td>
+<td>input/output and key probe results, exit code</td>
+</tr>
+<tr>
+<td>11</td>
+<td>NPU/RKNN (if applicable)</td>
+<td>model on-device run result — register the NPU application capability only after it passes</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Reproduction</td>
+<td>whether this unit's result has been reproduced on a second same-model same-revision device (decides deliverable / single-device candidate)</td>
 </tr>
 </tbody>
 </table>
-<p>No physical test record is available for either board. Container results do not change these entries.</p>
-<h2 id="record-a-run">Record a run</h2>
-<p>Keep a local copy. For each attempt, record the date, board model and revision, unit identifier, image SHA-256, dependency lock, host and tool versions. For each step record the expected result, observation, status and local evidence path. Include serial boot output, application exit status and a measured peripheral result where relevant. Remove credentials before sharing any excerpt.</p>
-<p>A successful test on one unit establishes a single-device candidate. Reproduce the procedure on a second unit of the same model and revision using the <a href="on-device-dev-access.html">access guide</a>, <a href="dev-image-recovery.html">recovery procedure</a> and <a href="compat-dependency-list.html">dependency list</a> before claiming repeatability.</p></div></div></main>
+<p>On failure: snapshot the serial log and the build/run receipt before fixing and retrying; bind the
+image digest to every attempt to prevent results being attributed to the wrong unit.</p>
+<h2 id="current-status-2026-12-12">Current status (2026-12-12)</h2>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Catalog qualification</th>
+<th>Completed</th>
+<th>Unverified (NOT_RUN)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-E2</td>
+<td><code>NO_BOARD</code></td>
+<td>pack build byte-reproducible; dual-board pack cold-cache materialization tested (no board side); IMAGE static layering and adversarial regression tests</td>
+<td>serial boot, network, SSH, reconnection after reboot, real-hardware dependency install, on-device build, application run, NPU</td>
+</tr>
+<tr>
+<td>WED-23588</td>
+<td>v3 candidate published (<code>UNQUALIFIED_NO_BOOT</code>)</td>
+<td>update.img (581,777,412 B) and boot.img (42,391,552 B) built; partition layout (boot 64 MiB) enlarged per measured evidence</td>
+<td>flash, boot, and all physical steps in the table above</td>
+</tr>
+</tbody>
+</table>
+<p>A no-board session only verifies software actions and result judgments; real-hardware evidence must
+each bind the exact board model, revision, image and application version.</p>
+<h2 id="change-history">Change history</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-06</td>
+<td>WEC-23588 v3 platform candidate published (UNQUALIFIED_NO_BOOT); update.img/boot.img build facts recorded</td>
+<td>platform repository publish receipt (tag <code>platform-development-2026.12.6-candidate.1</code>)</td>
+</tr>
+<tr>
+<td>2026-12-10</td>
+<td>ws-e2 pack build reproducibility confirmed</td>
+<td>platform repository DAYLOG</td>
+</tr>
+<tr>
+<td>2026-12-12</td>
+<td>dual-board pack cold-cache prepare/preflight MATERIALIZED (no board side); four SDK-side access documents recorded</td>
+<td>SDK repository DAYLOG; this document</td>
+</tr>
+</tbody>
+</table></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

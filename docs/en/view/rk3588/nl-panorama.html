@@ -223,9 +223,15 @@ qualifications and closure composition are in the
 <li>Delivery shape: exactly three VSIXes
   (<code>evoverse-hw.evoverse-{sdk,efinity-adapter,rk3588-adapter}</code>, v1.0.1).</li>
 <li>Offline packages: the dual offline packages publish to
-  <code>&lt;EVOVERSE_HOME&gt;/downloads/rk3588/</code>, and the Adapter's built-in materials
-  engine handles installation and verification (see the
-  <a href="offline-environment-deployment.html">Offline Environment Deployment Guide</a>).</li>
+  <code>&lt;EVOVERSE_HOME&gt;/downloads/rk3588/</code>; the environment manager handles
+  installation and handshake (see the
+  <a href="offline-environment-deployment.html">Offline Environment Deployment Guide</a>).
+  The dual offline packages cover only the WS-E2 firmware-side materials engine;
+  the application cross-compilation chain builds the scene image on top of the
+  already-installed official toolchain image (<code>rk3588-toolchain</code> <code>.evopkg</code>) —
+  when it is missing, the standalone <code>evoverse-env-image</code> Skill generates it
+  without pulling from the public network — and the offline scene image is
+  delivered via <code>docker save/load</code>.</li>
 <li>Board-less development: the three no-board journeys (ubuntu-camera-npu /
   buildroot-production-vision / vpu-file-transcode) replay under lock with zero
   network; docker-gated stages record <code>NOT_RUN_RESOURCE</code>.</li>

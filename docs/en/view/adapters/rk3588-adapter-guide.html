@@ -438,6 +438,11 @@ scenario-driven chain (§10–§11) with its <code>platform.*</code> / <code>gen
 <td>Recipe-selected generation (§11): CPU console / file-input NPU / camera RKISP→RGA→RKNN→OpenCV→DRM hardware pipeline, ELF64 AArch64 + compile evidence; <code>app-generate</code> also emits the design document <code>design/DESIGN.md</code> (machine authority <code>design/application-design.json</code>) and the independent test spec <code>tests/application-tests.json</code>; <code>app-test</code> writes <code>evidence/test-result.json</code> with <code>testGate</code> PASS / FAIL / BLOCKED, and the board obligation stays <code>BOARD_VALIDATION_REQUIRED</code> without a device (§11.8)</td>
 </tr>
 <tr>
+<td>Environment cleanup</td>
+<td><code>rk3588 scene-prune --workspace &lt;ws&gt; [--yes]</code></td>
+<td>Lists <code>rk3588-scene-env:*</code> images no longer referenced by any scene receipt in this workspace; deletes only with <code>--yes</code> (in-use images are protected)</td>
+</tr>
+<tr>
 <td>Firmware build</td>
 <td>headless <code>firmware.builder.prepare</code> → <code>materialize</code> → <code>preflight</code> → <code>build</code> → <code>report</code> (Workbench <strong>应用交付 → 固件构建</strong> card)</td>
 <td>Firmware artifacts composed over the read-only Board Platform Pack baseline (<code>firmware/{board-base,overrides,workspace}</code>) + build conclusion <code>BASELINE_REPRODUCED</code> / <code>CUSTOM_IMAGE_BUILT</code>; hardware state is shown separately as <code>NOT_RUN</code>. The pack input comes from the catalog identity chain (<code>bsp-identity.json</code> must be MINTED → <code>evoverse platform pack-from-catalog</code> / <code>cast-lock --identity</code> / <code>candidate resolve --bsp-identity</code>) or is provided directly</td>

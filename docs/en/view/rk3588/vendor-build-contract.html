@@ -153,14 +153,117 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/vendor-build-contract.md</code>
 <a href="../../../rk3588/vendor-build-contract.md">Markdown source</a></p>
 <h1>Vendor kernel and U-Boot build requirements</h1></header>
-<main class="article"><p class="reading-summary">Diagnose WS-E2 build failures against the tested Rockchip source revisions.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#reproduce-the-build-inputs">Reproduce the build inputs</a><a class="toc-level-2" href="#kernel">Kernel</a><a class="toc-level-2" href="#boot-artifacts">Boot artifacts</a></aside><div class="reading-content"><h2 id="reproduce-the-build-inputs">Reproduce the build inputs</h2>
-<p>The WS-E2 reference used kernel develop-6.1 at 77168c8d5, U-Boot next-dev at 1c535d65, rkbin at 3e288fe8 and aarch64-linux-gnu-gcc 13.3.0. Check these revisions before applying the following observations to another BSP.</p>
-<h2 id="kernel">Kernel</h2>
-<p>Use rockchip_linux_defconfig with the rk3588.config fragment. Keep the merged configuration in the selected output tree, run olddefconfig there and build Image and dtbs. Check the board DTB by name. The reference build produced Linux 6.1.172 and 77 DTBs.</p>
-<h2 id="boot-artifacts">Boot artifacts</h2>
-<p>Use rk3588_defconfig. The vendor decode_bl31.py reads bl31.elf and tee.bin from the source root. Setting BL31 alone leaves the script without its input. The packager uses mkimage in rksd format for TPL and appends SPL to create idbloader.img. The vendor makefile has no standalone target for that image.</p>
-<p>Check that the host provides mkbootimg. This configuration uses Android boot images with the DTB as the second payload. AVB acceptance without vbmeta remains unverified. Keep boot logs separate from build results.</p>
-<p>Physical boot verification for this build remains NOT_RUN.</p><nav class="next-reading"><small>Continue along this task path</small><a href="dev-env/README.html"><span>Read next</span><b>RK3588 Minimal Cross-Compilation Environment (Windows + WSL2)</b><em>→</em></a></nav></div></div></main>
+<main class="article"><p class="reading-summary">Diagnose WS-E2 build failures against the tested Rockchip source revisions.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#1-host-dependencies-c9-fact-boundary">1. Host dependencies (C9 fact boundary)</a><a class="toc-level-2" href="#2-vendor-kernel-build-contract">2. vendor kernel build contract</a><a class="toc-level-2" href="#3-vendor-u-boot-build-contract">3. vendor u-boot build contract</a><a class="toc-level-2" href="#4-toolchain-bsp-compatibility-gate-c10-remediation-direction">4. Toolchain × BSP compatibility gate (C10 remediation direction)</a><a class="toc-level-2" href="#5-ws-e2-working-sample">5. ws-e2 working sample</a></aside><div class="reading-content"><blockquote>
+<p>Applies to EvoVerse SDK v1.0.1 · 2026-11-28</p>
+<p>Source: ws-e2 public-source BSP rebuild, verified on hardware (kernel develop-6.1@77168c8d5,
+u-boot next-dev@1c535d65, rkbin@3e288fe8, buildroot 2026.08.1, cross toolchain
+aarch64-linux-gnu-gcc 13.3.0).
+This document records the <strong>build contract</strong> of the vendor tree — behaviors that appear in no
+<code>--help</code> output and are costly to discover by trial and error. The Adapter build flow and field
+engineering should both follow this document. Corresponds to review items C10/C11/C12
+(project-review/2026-11-10-ws-e2-rk3588-env-migration).</p>
+</blockquote>
+<h2 id="1-host-dependencies-c9-fact-boundary">1. Host dependencies (C9 fact boundary)</h2>
+<p>The platform-builder image of the rk3588-ai environment (Ubuntu 24.04 baseline, 137 packages)
+provides <strong>only the cross compiler aarch64-linux-gnu-gcc 13.3.0 and no host build tools</strong>.
+Completing a vendor kernel/u-boot build requires:</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Host dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kernel/u-boot common</td>
+<td><code>make</code>, <code>gcc</code> (host build of scripts/tools), <code>bc</code>, <code>bison</code>, <code>flex</code>, <code>pkg-config</code>, <code>rsync</code>, <code>libssl-dev</code></td>
+</tr>
+<tr>
+<td>kernel dtb</td>
+<td><code>device-tree-compiler</code> (dtc)</td>
+</tr>
+<tr>
+<td>u-boot FIT</td>
+<td>dtc + <code>swig</code> (if enabled)</td>
+</tr>
+<tr>
+<td>idbloader packaging</td>
+<td><code>tools/mkimage</code> shipped with the u-boot tree (no apt version needed)</td>
+</tr>
+<tr>
+<td>boot.img (Android bootimg)</td>
+<td><code>mkbootimg</code> (Ubuntu package <code>mkbootimg</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>A container recipe that installs only the cross compiler will fail the platform build with a
+cascade of missing host tools — the image requirement list goes into the manifest, and the verify
+stage should check "the image can independently complete a vendor kernel defconfig build"
+(C9 remediation direction).</p>
+<h2 id="2-vendor-kernel-build-contract">2. vendor kernel build contract</h2>
+<p>Entry point: <code>rockchip_linux_defconfig</code> + <code>rk3588.config</code> fragment merge (the fragment is at
+<code>arch/arm64/configs/rk3588.config</code>, applied by kconfig merge).</p>
+<ol>
+<li><strong>merge_config.sh must be invoked inside the O= directory</strong> (C12):
+   <code>merge_config.sh</code> writes the merged result to <code>$KCONFIG_CONFIG</code> (default <code>.config</code>, i.e. the
+   <strong>current working directory</strong>). Invoking it at the source tree root writes <code>kernel/.config</code>
+   into the source tree → any subsequent <code>make O=</code> triggers the <code>outputmakefile</code> "The source tree
+   is not clean" check failure. The correct approach:
+   <code>bash
+   make O=$O rockchip_linux_defconfig
+   cd "$O" &amp;&amp; "$K/scripts/kconfig/merge_config.sh" -m .config "$K/arch/arm64/configs/rk3588.config"
+   make olddefconfig &amp;&amp; make -j"$(nproc)" Image dtbs</code></li>
+<li><strong>O= and in-tree pollution block each other</strong>: after any failure/interruption, run
+   <code>make mrproper</code> (source tree) and delete the O= directory first, restore a clean baseline, then
+   locate the real cause; do not retry on a dirty tree by switching channels.</li>
+<li>kernel does <strong>not enable -Werror</strong> by default and tolerates gcc 13/14 warnings (vendor 6.1.172
+   builds clean with gcc 13.3 in practice).</li>
+</ol>
+<h2 id="3-vendor-u-boot-build-contract">3. vendor u-boot build contract</h2>
+<p>Entry point: <code>rk3588_defconfig</code> (variants use <code>rk3588-*.config</code> fragments). Verified constraints:</p>
+<ol>
+<li><strong>the vendor tree ships -Werror, incompatible with gcc 13.3</strong> (C10):</li>
+<li><code>common/edid.c</code>: <code>-Wmaybe-uninitialized</code> (new analysis in gcc 13)</li>
+<li><code>common/command.c</code>: <code>-Wenum-int-mismatch</code> (new warning class in gcc 13)
+   Workaround: <code>make KCFLAGS="-Wno-error"</code> (warnings stay visible, non-fatal). <strong>The build receipt
+   must record this relaxation.</strong></li>
+<li><strong>FIT assembly reads hard-coded files</strong> (C11): <code>arch/arm/mach-rockchip/make_fit_atf.sh</code> →
+   <code>decode_bl31.py</code> reads <code>./bl31.elf</code> and <code>./tee.bin</code> from the <strong>source tree root</strong> — the make
+   variable <code>BL31=</code> does not reach the script. Before building, copy them in per vendor convention:
+   <code>bash
+   cp rkbin/bin/rk35/rk3588_bl31_v1.56.elf u-boot/bl31.elf
+   cp rkbin/bin/rk35/rk3588_bl32_v1.23.bin u-boot/tee.bin</code></li>
+<li><strong><code>idbloader.img</code> has no make rule</strong> (C11): the vendor fork leaves packaging to the SDK layer.
+   TPL+SPL are both built from in-tree sources (the rk3588 in-tree TPL includes the sdram driver,
+   so the non-rkbin ddr blob route also works). Packaging command:
+   <code>bash
+   ./tools/mkimage -n rk3588 -T rksd -d tpl/u-boot-tpl.bin idbloader.img
+   cat spl/u-boot-spl.bin &gt;&gt; idbloader.img</code>
+   idbloader is written to eMMC sector 0x40 (64); <code>u-boot.itb</code> (produced by <code>make u-boot.itb</code>) is
+   written to the uboot partition. Vendor alternative route: ROCKCHIP_TPL pointing at the rkbin ddr
+   blob (<code>rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.24.bin</code>).</li>
+<li><strong>O= is supported but blocked by in-tree residue</strong> (C12): <code>prepare3</code> checks the same as kernel;
+   after failure run <code>make distclean</code>.</li>
+<li><strong>boot flow is Android bootimg</strong>: <code>rk3588_defconfig</code> includes <code>CONFIG_ANDROID_BOOTLOADER</code> +
+   <code>CONFIG_CMD_BOOT_ANDROID</code> (no extlinux bootmethod) — the boot partition content must be an
+   mkbootimg product, with the dtb via <code>--second</code>. Note <code>CONFIG_ANDROID_AVB=y</code>: whether a bare
+   boot.img without vbmeta is rejected by AVB is a board-level bring-up item to verify (ws-e2
+   hardware NOT_RUN).</li>
+</ol>
+<h2 id="4-toolchain-bsp-compatibility-gate-c10-remediation-direction">4. Toolchain × BSP compatibility gate (C10 remediation direction)</h2>
+<p>The environment identity (container digest / toolchain sha) and BSP identity (commit) are not
+currently checked against each other — "bound successfully ≠ buildable". This section's contract
+should be encoded into the Adapter preflight:
+- u-boot: detect the vendor tree <code>-Werror</code> / toolchain warning-class combination, or uniformly
+  preset <code>KCFLAGS=-Wno-error</code> and record it in the receipt;
+- kernel: gcc 13/14 verified usable in practice, no relaxation needed;
+- when upgrading the vendor commit or a toolchain major version, this table must be re-verified.</p>
+<h2 id="5-ws-e2-working-sample">5. ws-e2 working sample</h2>
+<p>A complete executable sample is in the Catalog deliverable
+<code>boards/ws-e2/carriers/rk3588j-evm/bsp/</code> (bundle + manifest + board-ws-e2 BR2_EXTERNAL tree,
+buildroot <code>LINUX_OVERRIDE_SRCDIR</code> consuming the pinned kernel). 2026-11-11 smoke evidence: kernel
+Image 6.1.172 + 77 dtbs; idbloader.img/u-boot.itb sha256 in that directory's manifest.</p><nav class="next-reading"><small>Continue along this task path</small><a href="dev-env/README.html"><span>Read next</span><b>RK3588 Minimal Cross-Compilation Environment (Windows + WSL2)</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

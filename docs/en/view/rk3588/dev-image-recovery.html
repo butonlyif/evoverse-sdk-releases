@@ -153,16 +153,91 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/dev-image-recovery.md</code>
 <a href="../../../rk3588/dev-image-recovery.md">Markdown source</a></p>
 <h1>Development images and recovery</h1></header>
-<main class="article"><p class="reading-summary">Identify the correct recovery image and diagnose failures before application testing.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#before-writing-storage">Before writing storage</a><a class="toc-level-2" href="#restore-an-authorized-device">Restore an authorized device</a></aside><div class="reading-content"><h2 id="before-writing-storage">Before writing storage</h2>
-<p>Confirm the board label, revision, carrier and recovery procedure with the supplier. The wec-23588 v10 candidate v3 is UNQUALIFIED_NO_BOOT. Neither board has a recorded recovery test. Have a known recovery medium and a backup of device data available. A full restore replaces all partitions.</p>
-<p>Obtain the full SHA-256 for the exact update.img from its trusted release manifest. Compare it with the local file, for example with <code>Get-FileHash .\update.img -Algorithm SHA256</code> in PowerShell. Stop if the digest is unavailable or differs. Dependency lock hashes identify build inputs only.</p>
-<h2 id="restore-an-authorized-device">Restore an authorized device</h2>
+<main class="article"><p class="reading-summary">Identify the correct recovery image and diagnose failures before application testing.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#where-images-come-from">Where images come from</a><a class="toc-level-2" href="#as-is-boundary-of-the-current-candidate-images">As-is boundary of the current candidate images</a><a class="toc-level-2" href="#development-image-content-contract-when-the-option-takes-effect">Development image content contract (when the option takes effect)</a><a class="toc-level-2" href="#flashing">Flashing</a><a class="toc-level-2" href="#recovery">Recovery</a></aside><div class="reading-content"><p>This document explains where EvoVerse RK3588 images come from, what is inside them, and how to
+flash and recover them. The access flow is in <em>RK3588 on-device development access</em>; locked version
+numbers and digests are in <em>RK3588 compatibility and dependency list</em>.</p>
+<h2 id="where-images-come-from">Where images come from</h2>
+<p>Self-built images are built by the <strong>Board Platform Pack Builder</strong>: it consumes the platform
+repository <code>packs/&lt;board&gt;/</code> (<code>platform.yaml</code> + <code>dependencies.lock</code> + board DTS/partitions/rootfs
+overlay), and runs the buildroot/u-boot flow inside a pinned build container
+(<code>evoverse/rk-image-builder:2026.12.1</code>, sha256 <code>696a10d1…</code>). The build receipt records the base
+image, valid DTBs, partition layout and output digests; each build verifies the source closure
+against <code>dependencies.lock</code> (lock digest in the compatibility and dependency list).</p>
+<p>Five standard artifacts: <code>idbloader.img</code>, <code>u-boot.itb</code>, <code>boot.img</code>, <code>rootfs.ext4</code> and the combined
+<code>update.img</code> (rkaf format); the partition layout is defined by <code>parameter.txt</code> inside the pack (the
+loader is flashed to eMMC sector 0x40, outside the parameter partitions).</p>
+<p><strong>Build host (the only verified path)</strong>: the build runs inside WSL2 on a Windows host — install a
+native Docker Engine (containerd image store) inside the WSL distro <code>Ubuntu-24.04</code> and set it as
+the <code>wsl</code> default distro (<code>wsl --set-default Ubuntu-24.04</code>); the Builder uses the <code>wsl</code> channel. The
+build image with the pinned digest <code>696a10d1…</code> keeps its identity only under that store engine; a
+Windows-side Docker Desktop engine (classic store) re-serializes the image identity digest after
+<code>docker load</code>, so the pin check inevitably fails — <strong>not supported</strong>. Rebuilding repeatedly in a
+Docker engine to compare reproducibility (dual build) has not been executed and is outside this
+version's declared scope.</p>
+<h2 id="as-is-boundary-of-the-current-candidate-images">As-is boundary of the current candidate images</h2>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Status</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WS-E2</td>
+<td>minimal baseline (build bytes reproducible)</td>
+<td>busybox + serial console; <strong>no SSH, no network services, no on-device compiler</strong> — the development user-space selection awaits BSP compatibility evidence before being locked in, then enabled through the pack build options</td>
+</tr>
+<tr>
+<td>WED-23588 (wec-23588 v10)</td>
+<td>v3 candidate published, <code>UNQUALIFIED_NO_BOOT</code></td>
+<td>update.img 581,777,412 B (flash/boot not yet tested); boot partition 64 MiB (boot.img ≈ 42 MiB, ~24.7 MiB headroom)</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>remote-development</code> image option is already ready on the SDK adapter side (runtime manifest /
+profile / rootfs closure): when enabled, the image references network services, account
+initialization, the native compiler and dependencies from the runtime manifest, and the rootfs
+reserves toolchain-scale capacity (about 384 MiB; a shortfall in the layout fails closed with an
+mke2fs sizing failure). The pack/builder-side wiring and the corresponding defconfig fragment have
+not landed — until then, any "development image" claim holds only for vendor images (path A).</p>
+<h2 id="development-image-content-contract-when-the-option-takes-effect">Development image content contract (when the option takes effect)</h2>
+<ul>
+<li>Network entry: DHCP by default; the static configuration is pre-set in the profile as a commented
+  entry.</li>
+<li>First boot: creates a non-privileged development account (non-root); device-side <code>ssh-keygen -A</code>
+  generates the local host identity; <code>authorized_keys.import</code> is the on-site import entry.</li>
+<li><strong>The image has zero private keys, zero fixed passwords, zero repository credentials</strong> —
+  development credentials exist only after on-site import.</li>
+</ul>
+<h2 id="flashing">Flashing</h2>
+<ul>
+<li><strong>Full-restore flashing</strong>: use a Rockchip loader tool (e.g. RKDevTool) to load <code>update.img</code>
+  (rkaf) and write all partitions in one go; this is the recommended primary path.</li>
+<li><strong>Per-partition repair</strong>: flash <code>idbloader.img</code> (loader, sector 0x40) + <code>parameter.txt</code> (layout) +
+  <code>u-boot.itb</code> / <code>boot.img</code> / <code>rootfs.ext4</code> (their respective partitions) individually, for the
+  case where only a single partition is damaged.</li>
+<li>Full restore overwrites all partitions. Back up data and obtain authorization first, then verify
+  the complete SHA-256 of update.img against the matching trusted release manifest. Dependency lock
+  digests cannot verify the image. Stop flashing when the image digest is missing or does not match.</li>
+</ul>
+<h2 id="recovery">Recovery</h2>
 <ol>
-<li>Follow the matching board manual to enter loader or maskrom mode. Verify the target in the Rockchip loader tool.</li>
-<li>With explicit approval for erasing the device, use the matching RKAF update.img for a full restore. Partition repair requires the exact partition layout and matching component images.</li>
-<li>Capture the serial log on restart. If boot fails, preserve the loader and kernel output with the image digest and stop before SSH or application tests.</li>
+<li><strong>Enter loader/maskrom mode</strong>: enter per the recovery key / shorting method in the board manual
+   (WED-23588: the corresponding section of Yanzhi's <em>WED-23588 product operation manual</em>; WS-E2:
+   the recovery medium note in the carrier manual). The correspondence between manual and sample
+   unit is determined by the device label, purchase part number, PCB silkscreen and vendor
+   confirmation.</li>
+<li><strong>Re-flash update.img</strong>: a full write restores the factory partition contents; both self-built
+   and vendor images can be recovered this way.</li>
+<li><strong>Boot-layer diagnosis</strong>: if it still fails to boot after re-flashing, stop at boot-layer
+   diagnosis (serial loader/kernel log) and do not continue downstream steps; record the serial log
+   and the image digest together into the acceptance log.</li>
 </ol>
-<p>For a provisioned development image, verify DHCP, the new host identity and <a href="on-device-dev-access.html">public-key access</a> after recovery.</p><nav class="next-reading"><small>Continue along this task path</small><a href="compat-dependency-list.html"><span>Read next</span><b>Host compatibility and locked dependencies</b><em>→</em></a></nav></div></div></main>
+<p><strong>As-is boundary</strong>: the above flash and recovery steps currently have no real-hardware execution
+record — "using an authorized sample unit and recovery medium to actually exercise the recovery
+path" is an on-site step (see the current status of <em>RK3588 device acceptance log</em>).</p><nav class="next-reading"><small>Continue along this task path</small><a href="compat-dependency-list.html"><span>Read next</span><b>Host compatibility and locked dependencies</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

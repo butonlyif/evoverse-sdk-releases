@@ -127,7 +127,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">教程中心</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="skills.html">Skills</a><a class="pnav-item" href="boards.html">板卡与物料</a><a class="pnav-item on" href="cli-reference.html">CLI 参考</a><a class="pnav-item" href="mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1 · Trae 优先</p><h1>CLI 参考 · evoverse 命令</h1><p>全部子命令逐条说明：用途、参数与完整用法，自动与 CLI 保持同步。</p>
 <label><span class="sr-only">搜索文档</span><input id="search" class="search" type="search" placeholder="搜索当前产品文档…"></label></header>
-<main><section class="group"><h2>evoverse CLI · 36 个子命令</h2><p>本页自动采集自 CLI 的 --help 输出，与随扩展安装的 CLI 保持一致。左侧目录按任务域分类，点击跳转，也可自上而下逐条阅读。</p></section><div class="book"><aside class="book-toc" aria-label="目录"><h4>工程与板卡创建</h4><a href="#cli-new-board">new-board</a><a href="#cli-new-carrier">new-carrier</a><a href="#cli-new-jacket">new-jacket</a><a href="#cli-new-demo">new-demo</a><a href="#cli-new-project">new-project</a><a href="#cli-new-riscv-project">new-riscv-project</a><a href="#cli-new-software">new-software</a><a href="#cli-import-board">import-board</a><a href="#cli-import-local">import-local</a><h4>构建与工程文件</h4><a href="#cli-build">build</a><a href="#cli-add-file">add-file</a><a href="#cli-sync-sources">sync-sources</a><a href="#cli-rtl-deps">rtl-deps</a><a href="#cli-ip">ip</a><a href="#cli-design">design</a><a href="#cli-gen-bsp">gen-bsp</a><h4>验证与设计保证</h4><a href="#cli-validate">validate</a><a href="#cli-harness">harness</a><a href="#cli-assurance">assurance</a><a href="#cli-verification">verification</a><a href="#cli-baseline">baseline</a><a href="#cli-adapter">adapter</a><h4>Catalog 同步与物料</h4><a href="#cli-sync">sync</a><a href="#cli-catalog">catalog</a><a href="#cli-migrate-catalog-branding">migrate-catalog-branding</a><h4>元数据与查询</h4><a href="#cli-extract">extract</a><a href="#cli-set-meta">set-meta</a><a href="#cli-list">list</a><a href="#cli-tree">tree</a><a href="#cli-info">info</a><h4>其他命令</h4><a href="#cli-rk3588">rk3588</a><a href="#cli-platform">platform</a><a href="#cli-bind-system-project">bind-system-project</a><a href="#cli-program">program</a><a href="#cli-material">material</a><a href="#cli-platform-precheck">platform-precheck</a></aside><div class="book-main"><h2 class="entry-group">工程与板卡创建</h2><section class="entry" id="cli-new-board" data-search="new-board 脚手架生成新的核心板卡，可选继承自既有板卡"><h3><code>evoverse new-board</code></h3><p>脚手架生成新的核心板卡，可选继承自既有板卡</p><pre>usage: evoverse new-board [-h] [--from-board FROM_BOARD]
+<main><section class="group"><h2>evoverse CLI · 37 个子命令</h2><p>本页自动采集自 CLI 的 --help 输出，与随扩展安装的 CLI 保持一致。左侧目录按任务域分类，点击跳转，也可自上而下逐条阅读。</p></section><div class="book"><aside class="book-toc" aria-label="目录"><h4>工程与板卡创建</h4><a href="#cli-new-board">new-board</a><a href="#cli-new-carrier">new-carrier</a><a href="#cli-new-jacket">new-jacket</a><a href="#cli-new-demo">new-demo</a><a href="#cli-new-project">new-project</a><a href="#cli-new-riscv-project">new-riscv-project</a><a href="#cli-new-software">new-software</a><a href="#cli-import-board">import-board</a><a href="#cli-import-local">import-local</a><h4>构建与工程文件</h4><a href="#cli-build">build</a><a href="#cli-add-file">add-file</a><a href="#cli-sync-sources">sync-sources</a><a href="#cli-rtl-deps">rtl-deps</a><a href="#cli-ip">ip</a><a href="#cli-design">design</a><a href="#cli-gen-bsp">gen-bsp</a><h4>验证与设计保证</h4><a href="#cli-validate">validate</a><a href="#cli-harness">harness</a><a href="#cli-assurance">assurance</a><a href="#cli-verification">verification</a><a href="#cli-baseline">baseline</a><a href="#cli-adapter">adapter</a><h4>Catalog 同步与物料</h4><a href="#cli-sync">sync</a><a href="#cli-catalog">catalog</a><a href="#cli-migrate-catalog-branding">migrate-catalog-branding</a><h4>元数据与查询</h4><a href="#cli-extract">extract</a><a href="#cli-set-meta">set-meta</a><a href="#cli-list">list</a><a href="#cli-tree">tree</a><a href="#cli-info">info</a><h4>其他命令</h4><a href="#cli-rk3588">rk3588</a><a href="#cli-platform">platform</a><a href="#cli-semantic">semantic</a><a href="#cli-bind-system-project">bind-system-project</a><a href="#cli-program">program</a><a href="#cli-material">material</a><a href="#cli-platform-precheck">platform-precheck</a></aside><div class="book-main"><h2 class="entry-group">工程与板卡创建</h2><section class="entry" id="cli-new-board" data-search="new-board 脚手架生成新的核心板卡，可选继承自既有板卡"><h3><code>evoverse new-board</code></h3><p>脚手架生成新的核心板卡，可选继承自既有板卡</p><pre>usage: evoverse new-board [-h] [--from-board FROM_BOARD]
                           [--carrier-name CARRIER_NAME] [--jackets JACKETS]
                           [--force]
                           id
@@ -373,15 +373,22 @@ positional arguments:
   path
 
 options:
-  -h, --help  show this help message and exit</pre></section><section class="entry" id="cli-set-meta" data-search="set-meta 将 LLM 提取的元数据持久化到 SDK 私有缓存 （&lt;EVOVERSE_HOME&gt;/.cache/board-meta/...）"><h3><code>evoverse set-meta</code></h3><p>将 LLM 提取的元数据持久化到 SDK 私有缓存 （&lt;EVOVERSE_HOME&gt;/.cache/board-meta/...）</p><pre>usage: evoverse set-meta [-h] [--json JSON] [--stdin] path
+  -h, --help  show this help message and exit</pre></section><section class="entry" id="cli-set-meta" data-search="set-meta 将 LLM 提取的元数据持久化到 SDK 私有缓存 （&lt;EVOVERSE_HOME&gt;/.cache/board-meta/...）；--material 改为随物料落盘语义层 &lt;条目目录&gt;/&lt;目录名&gt;.semantic.json；--ip --vlnv 写入 adapter 自带的 Efinity IP 语义层"><h3><code>evoverse set-meta</code></h3><p>将 LLM 提取的元数据持久化到 SDK 私有缓存 （&lt;EVOVERSE_HOME&gt;/.cache/board-meta/...）；--material 改为随物料落盘语义层 &lt;条目目录&gt;/&lt;目录名&gt;.semantic.json；--ip --vlnv 写入 adapter 自带的 Efinity IP 语义层</p><pre>usage: evoverse set-meta [-h] [--json JSON] [--json-file JSON_FILE] [--stdin]
+                         [--material] [--ip] [--vlnv VLNV]
+                         [path]
 
 positional arguments:
-  path         Catalog 条目目录
+  path                  Catalog 条目目录（--ip 时可省略）
 
 options:
-  -h, --help   show this help message and exit
-  --json JSON  包含提取字段的 JSON 字符串
-  --stdin      改为从 stdin 读取 JSON</pre></section><section class="entry" id="cli-list" data-search="list 列出 catalog 中指定类别的板卡/物料"><h3><code>evoverse list</code></h3><p>列出 catalog 中指定类别的板卡/物料</p><pre>usage: evoverse list [-h] [--board BOARD] [--carrier CARRIER] kind
+  -h, --help            show this help message and exit
+  --json JSON           包含提取字段的 JSON 字符串
+  --json-file JSON_FILE
+                        从 UTF-8 JSON 文件读取 payload（长内容或含中文时用它，避免命令行长度与编码问题）
+  --stdin               改为从 stdin 读取 JSON
+  --material            写入随物料发布的语义层文件，而不是 SDK 私有缓存
+  --ip                  写入 adapter 的 Efinity IP 语义层（ip-semantic.json）
+  --vlnv VLNV           --ip 时的 IP 标识：vendor/library/name</pre></section><section class="entry" id="cli-list" data-search="list 列出 catalog 中指定类别的板卡/物料"><h3><code>evoverse list</code></h3><p>列出 catalog 中指定类别的板卡/物料</p><pre>usage: evoverse list [-h] [--board BOARD] [--carrier CARRIER] kind
 
 positional arguments:
   kind
@@ -431,7 +438,17 @@ positional arguments:
   platform_args
 
 options:
-  -h, --help     show this help message and exit</pre></section><section class="entry" id="cli-bind-system-project" data-search="bind-system-project "><h3><code>evoverse bind-system-project</code></h3><p></p><pre>usage: evoverse bind-system-project [-h] --project PROJECT
+  -h, --help     show this help message and exit</pre></section><section class="entry" id="cli-semantic" data-search="semantic 查询语义层（Catalog 物料 + Efinity IP）——生成新物料语义时先查它，而不是读原始代码"><h3><code>evoverse semantic</code></h3><p>查询语义层（Catalog 物料 + Efinity IP）——生成新物料语义时先查它，而不是读原始代码</p><pre>usage: evoverse semantic [-h] [--catalog-root CATALOG_ROOT] [--json]
+                         terms [terms ...]
+
+positional arguments:
+  terms                 关键词（全部命中才返回；匹配简介/介绍/功能/接口）
+
+options:
+  -h, --help            show this help message and exit
+  --catalog-root CATALOG_ROOT
+                        Catalog 根（默认用受信副本；生成 catalog 语义时可指向开发仓）
+  --json                JSON 输出</pre></section><section class="entry" id="cli-bind-system-project" data-search="bind-system-project "><h3><code>evoverse bind-system-project</code></h3><p></p><pre>usage: evoverse bind-system-project [-h] --project PROJECT
 
 options:
   -h, --help         show this help message and exit

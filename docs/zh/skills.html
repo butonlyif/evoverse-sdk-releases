@@ -127,7 +127,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <div class="topbar"><a class="brand" href="customer-portal.html"><img src="assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="tutorials.html">教程中心</a><a class="pnav-item" href="efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item on" href="skills.html">Skills</a><a class="pnav-item" href="boards.html">板卡与物料</a><a class="pnav-item" href="cli-reference.html">CLI 参考</a><a class="pnav-item" href="mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav></div>
 <header><p class="tag">EvoVerse SDK v1.0.1 · Trae 优先</p><h1>Skills · Agent 技能参考</h1><p>每个 Skill 的完整说明：触发场景、工作流与约束。</p>
 <label><span class="sr-only">搜索文档</span><input id="search" class="search" type="search" placeholder="搜索当前产品文档…"></label></header>
-<main><div class="book"><aside class="book-toc" aria-label="目录"><h4>Agent Skills · 10</h4><a href="#skill-efinity-build-review">efinity-build-review</a><a href="#skill-efinity-knowledge">efinity-knowledge</a><a href="#skill-efinity-netlist-debug">efinity-netlist-debug</a><a href="#skill-efinity-project">efinity-project</a><a href="#skill-evoverse-board-create">evoverse-board-create</a><a href="#skill-evoverse-design-spec">evoverse-design-spec</a><a href="#skill-evoverse-env-image">evoverse-env-image</a><a href="#skill-evoverse-firmware-builder">evoverse-firmware-builder</a><a href="#skill-evoverse-project-review">evoverse-project-review</a><a href="#skill-evoverse-rtl">evoverse-rtl</a></aside><div class="book-main"><section class="entry" id="skill-efinity-build-review" data-search="efinity-build-review Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects."><h3><code>efinity-build-review</code></h3><p>Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects.</p><div class="doc-body"><p>Produce one evidence-bound, rendered review for the exact native Efinity project the user selected. Analysis is an intermediate stage, not the deliverable.</p>
+<main><div class="book"><aside class="book-toc" aria-label="目录"><h4>Agent Skills · 11</h4><a href="#skill-efinity-build-review">efinity-build-review</a><a href="#skill-efinity-knowledge">efinity-knowledge</a><a href="#skill-efinity-netlist-debug">efinity-netlist-debug</a><a href="#skill-efinity-project">efinity-project</a><a href="#skill-evoverse-board-create">evoverse-board-create</a><a href="#skill-evoverse-design-spec">evoverse-design-spec</a><a href="#skill-evoverse-env-image">evoverse-env-image</a><a href="#skill-evoverse-firmware-builder">evoverse-firmware-builder</a><a href="#skill-evoverse-project-review">evoverse-project-review</a><a href="#skill-evoverse-rtl">evoverse-rtl</a><a href="#skill-evoverse-semantic-layer">evoverse-semantic-layer</a></aside><div class="book-main"><section class="entry" id="skill-efinity-build-review" data-search="efinity-build-review Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects."><h3><code>efinity-build-review</code></h3><p>Use when a user wants an AI review of an existing Efinity build, including project meaning, compile status, timing, constraints, resources, artifacts, code-correlated paths, or safe next-step recommendations for EvoVerse or customer-owned native projects.</p><div class="doc-body"><p>Produce one evidence-bound, rendered review for the exact native Efinity project the user selected. Analysis is an intermediate stage, not the deliverable.</p>
 <h2 id="completion-contract">Completion contract</h2>
 <p>Run this state machine in one turn unless a blocking condition below applies:</p>
 <p><code>SELECT → COLLECT → COMPOSE → FINALIZE → DELIVER</code></p>
@@ -1289,7 +1289,84 @@ asks for a firmware image.</p>
 <pre><code class="language-text">Use evoverse-rtl. Implement video_fifo from docs/fifo-spec.md. Only change
 rtl/video_fifo.sv and create sim/video_fifo_tb.sv; rtl/common is read-only.
 </code></pre>
-<p>The first successful state change must be a control-plane action via <code>project.execute</code> (e.g. <code>intent.create</code>) — never a direct write to an RTL file.</p></div></section></div></div></main>
+<p>The first successful state change must be a control-plane action via <code>project.execute</code> (e.g. <code>intent.create</code>) — never a direct write to an RTL file.</p></div></section><section class="entry" id="skill-evoverse-semantic-layer" data-search="evoverse-semantic-layer Generate the semantic layer (.semantic.json) for a Catalog material item or an Efinity IP. Use when the user asks to add semantics for new material, summarize a board, demo, jacket, or IP, or refresh a stale semantic layer. Do not use for editing board.yaml, RTL, or IP configuration."><h3><code>evoverse-semantic-layer</code></h3><p>Generate the semantic layer (.semantic.json) for a Catalog material item or an Efinity IP. Use when the user asks to add semantics for new material, summarize a board, demo, jacket, or IP, or refresh a stale semantic layer. Do not use for editing board.yaml, RTL, or IP configuration.</p><div class="doc-body"><p>Turn a material item or an IP into a one-page semantic layer that an LLM reads
+instead of the raw md / RTL / board.yaml. The semantic layer is a distilled
+summary — never authoritative. Authoritative facts stay in <code>board.yaml</code>, RTL,
+and <code>ip describe</code>.</p>
+<h2 id="choose-the-target-first">Choose the target first</h2>
+<p>Exactly one of:</p>
+<ul>
+<li>Catalog material (board / carrier / jacket / demo / ip / baseline) — lands
+  beside the item as <code>&lt;item-dir&gt;/&lt;item-name&gt;.semantic.json</code>, ships with the
+  catalog release.</li>
+<li>Efinity IP — upserts into the adapter's bundled
+  <code>products/efinity-adapter/extension/bundled/knowledge/efinity-kb/ip-semantic.json</code>,
+  ships with the adapter VSIX. Never into the catalog.</li>
+</ul>
+<h2 id="consult-existing-semantics-before-reading-code">Consult existing semantics before reading code</h2>
+<p>Run <code>evoverse semantic &lt;keyword&gt;</code> first. It searches both Catalog and IP
+semantics and returns only items matching every keyword. When generating a
+Catalog semantic, point <code>--catalog-root</code> at the development checkout (e.g.
+<code>d:/work/trae_projects/evoverse-catalog</code>) to see not-yet-published semantics.</p>
+<h2 id="catalog-material-flow">Catalog material flow</h2>
+<ol>
+<li>Locate the item directory — <code>evoverse catalog status --json</code> reports the
+   trusted catalog <code>location</code>; the item lives under <code>&lt;catalog&gt;/boards/&lt;id&gt;/</code>
+   or nested <code>jackets/&lt;id&gt;/</code>, <code>demos/&lt;id&gt;/</code>, <code>ips/&lt;id&gt;/</code>.</li>
+<li>Read the source — <code>&lt;id&gt;.md</code> body, <code>board.yaml</code> (<code>development_targets</code>),
+   <code>hardware.yaml</code> (interfaces / clocks / memory), and the RTL top ports.
+   <code>evoverse extract &lt;dir&gt;</code> gives the md body as a reference.</li>
+<li>Write the semantic JSON (fields below). Top-level RTL ports become
+   <code>interfaces</code> with <code>input</code> / <code>output</code> / <code>inout</code>.</li>
+<li>Land it — <code>evoverse set-meta &lt;dir&gt; --material --json-file &lt;file&gt;.json</code>.
+   Validation runs first; a failure exits 1 and writes nothing.</li>
+</ol>
+<h2 id="efinity-ip-flow">Efinity IP flow</h2>
+<ol>
+<li><code>evoverse ip list --family &lt;Titanium|Trion&gt; --device &lt;device&gt;</code> for the vlnv
+   list.</li>
+<li><code>evoverse ip describe --vlnv &lt;v/l/n&gt; --family &lt;F&gt;</code> for <code>defaultPorts</code> and
+   <code>params</code>.</li>
+<li>Normalize directions — <code>in</code> to <code>input</code>, <code>out</code> to <code>output</code>. Omit <code>width</code>
+   when it is <code>null</code> (a null width fails validation).</li>
+<li>Write the JSON — <code>summary</code> / <code>introduction</code> / <code>features</code> / <code>interfaces</code>
+   from defaultPorts, optional <code>parameters</code> from params, optional <code>devices</code>
+   string array.</li>
+<li>Land it — <code>evoverse set-meta --ip --vlnv &lt;v/l/n&gt; --json-file &lt;file&gt;.json</code>.
+   Idempotent: upserted by vlnv, then sorted.</li>
+</ol>
+<h2 id="schema">Schema</h2>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;kind&quot;: &quot;board | carrier | jacket | demo | ip | baseline&quot;,
+  &quot;summary&quot;: &quot;one line, at most 60 chars&quot;,
+  &quot;introduction&quot;: &quot;paragraph&quot;,
+  &quot;features&quot;: [&quot;...&quot;],
+  &quot;interfaces&quot;: [
+    { &quot;name&quot;: &quot;clk&quot;, &quot;direction&quot;: &quot;input&quot;, &quot;width&quot;: 1, &quot;description&quot;: &quot;...&quot; }
+  ],
+  &quot;parameters&quot;: [
+    { &quot;name&quot;: &quot;BAUD&quot;, &quot;default&quot;: &quot;115200&quot;, &quot;description&quot;: &quot;...&quot; }
+  ]
+}
+</code></pre>
+<p>Required: <code>summary</code>, <code>introduction</code>, <code>features</code> (non-empty string array),
+<code>interfaces</code> (non-empty; each <code>name</code> non-empty, <code>direction</code> in input / output /
+inout, integer <code>width</code> or omitted). <code>parameters</code> is optional and IP-only.
+<code>kind</code> is required for <code>--material</code>; <code>devices</code> (string array) is optional for
+<code>--ip</code>. <code>id</code> is filled automatically from the directory name on <code>--material</code> —
+do not hand-write it.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Semantic is distilled, not fact. When md disagrees with RTL / ISF / SDC,
+  record the discrepancy in <code>introduction</code>; never edit the upstream source.</li>
+<li>IP semantics belong to the adapter, never the catalog.</li>
+<li><code>--ip</code> is idempotent by vlnv; <code>--material</code> overwrites the same-name file.</li>
+</ul>
+<h2 id="verify">Verify</h2>
+<p><code>python -m pytest sdk/cli/semantic_meta_test.py -q</code> regresses the whole flow.
+After landing, reopen the board detail / design detail view to confirm the
+summary / intro / features / interfaces render.</p></div></section></div></div></main>
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 <script>
 const input=document.getElementById('search');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll('[data-search]').forEach(e=>e.classList.toggle('hidden',q&&!e.dataset.search.toLowerCase().includes(q)));});

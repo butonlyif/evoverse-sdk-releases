@@ -153,29 +153,133 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/board-form-matrix.md</code>
 <a href="../../../rk3588/board-form-matrix.md">Markdown source</a></p>
 <h1>RK3588 board layouts</h1></header>
-<main class="article"><p class="reading-summary">Find platform files for modular and standalone boards.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#choose-the-hardware-revision-first">Choose the hardware revision first</a><a class="toc-level-2" href="#diagnose-missing-material">Diagnose missing material</a></aside><div class="reading-content"><h2 id="choose-the-hardware-revision-first">Choose the hardware revision first</h2>
-<p>Use the synced Catalog reported by <code>evoverse catalog status</code>. Match the assembly label and carrier revision before selecting material.</p>
+<main class="article"><p class="reading-summary">Find platform files for modular and standalone boards.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#directory-layouts-of-the-two-forms">Directory layouts of the two forms</a><a class="toc-level-2" href="#consumer-matrix-code-anchors">Consumer matrix (code anchors)</a><a class="toc-level-2" href="#which-form-to-choose-for-a-new-board">Which form to choose for a new board</a><a class="toc-level-2" href="#legacy-sealed-do-not-create-platforms-environment-on-new-boards">legacy sealed: do not create platforms/environment/ on new boards</a></aside><div class="reading-content"><p>This document answers a question that could previously only be answered by archaeology in the code:
+<strong>when an RK3588 board enters the EvoVerse Catalog, how many legal directory forms are there? Which
+path does each SDK / Catalog validation chain read under which form?</strong></p>
+<p>Authoritative definition (established 2026-12-06): RK3588 boards do <strong>not require a carriers
+layer</strong> — both module+carrier and standalone single-board are legal forms. Examples: WS-E2
+(module+carrier) and wec-23588 (standalone, catalogued since Catalog v0.9.9).</p>
+<h2 id="directory-layouts-of-the-two-forms">Directory layouts of the two forms</h2>
+<p>Let the board ID be <code>&lt;boardId&gt;</code> (in the standalone form <code>carrierId == moduleId == boardId</code>):</p>
 <table>
 <thead>
 <tr>
-<th>Assembly</th>
-<th>Platform directory relative to the Catalog tree</th>
+<th>Content</th>
+<th>module+carrier form</th>
+<th>standalone single-board form</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>WS-E2 module with RK3588J-EVM carrier</td>
-<td><code>boards/ws-e2/carriers/rk3588j-evm/platforms/rk3588/</code></td>
+<td>Board home page</td>
+<td><code>boards/&lt;boardId&gt;/wec-xxx.md</code></td>
+<td><code>boards/&lt;boardId&gt;/&lt;boardId&gt;.md</code></td>
 </tr>
 <tr>
-<td>WEC-23588 standalone board</td>
-<td><code>boards/wec-23588/platforms/rk3588/</code></td>
+<td>Board facts (board/hardware/topology/sources/pinout)</td>
+<td><code>boards/&lt;boardId&gt;/carriers/&lt;carrierId&gt;/</code></td>
+<td>held directly by <code>boards/&lt;boardId&gt;/</code></td>
+</tr>
+<tr>
+<td>Platform material (platform.yaml / platform-build-request.yaml / profile.template.json / DTS / platform-material.json)</td>
+<td><code>.../carriers/&lt;carrierId&gt;/platforms/rk3588/</code></td>
+<td><code>boards/&lt;boardId&gt;/platforms/rk3588/</code></td>
+</tr>
+<tr>
+<td>BSP baseline (manifest.json / loaders / layouts)</td>
+<td><code>.../carriers/&lt;carrierId&gt;/bsp/</code></td>
+<td><code>boards/&lt;boardId&gt;/bsp/</code></td>
+</tr>
+<tr>
+<td>Platform release descriptor (platform-development.json, registered after a Platform Release publish)</td>
+<td><code>.../carriers/&lt;carrierId&gt;/platforms/rk3588/platform-development.json</code></td>
+<td><code>boards/&lt;boardId&gt;/platforms/rk3588/platform-development.json</code></td>
+</tr>
+<tr>
+<td>Runtime recipe (reference-projects)</td>
+<td><code>.../carriers/&lt;carrierId&gt;/reference-projects/rk3588/&lt;id&gt;/runtime-project.json</code></td>
+<td><code>boards/&lt;boardId&gt;/reference-projects/rk3588/&lt;id&gt;/runtime-project.json</code></td>
+</tr>
+<tr>
+<td>Offline environment declaration (<code>platforms/environment/</code>, <strong>legacy sealed</strong>, do not create on new boards, see below)</td>
+<td><code>.../carriers/&lt;carrierId&gt;/platforms/environment/</code></td>
+<td><code>boards/&lt;boardId&gt;/platforms/environment/</code></td>
+</tr>
+<tr>
+<td>Generated manual</td>
+<td><code>.../carriers/&lt;carrierId&gt;/docs/generated/board-manual.md</code></td>
+<td><code>boards/&lt;boardId&gt;/docs/generated/board-manual.md</code></td>
 </tr>
 </tbody>
 </table>
-<p>For a module, select the actual carrier. A standalone board has no carriers layer and uses the board ID for the carrier ID during platform discovery.</p>
-<h2 id="diagnose-missing-material">Diagnose missing material</h2>
-<p>Look for platform.yaml, the board DTS and platform-material.json in the selected directory. Platform release discovery uses platform-development.json. A missing release descriptor can block activation even when a schematic exists. Check Catalog synchronization and request the matching release if necessary. Leave the legacy platforms/environment directory absent on new boards.</p><nav class="next-reading"><small>Continue along this task path</small><a href="on-device-dev-access.html"><span>Read next</span><b>On-device development access</b><em>→</em></a></nav></div></div></main>
+<p>Judgment rule: the <code>boards/&lt;boardId&gt;/carriers/</code> directory <strong>exists</strong> → carrier form; it does not
+exist and the material sits at the board root → standalone form. When both forms coexist, the
+carrier form takes precedence (preserving the deployed catalog behavior).</p>
+<h2 id="consumer-matrix-code-anchors">Consumer matrix (code anchors)</h2>
+<table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Location</th>
+<th>Form support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog publish validation (environment declaration / BSP manifest / runtime recipe / platform-development.json / platform-material location)</td>
+<td>evoverse-catalog <code>scripts/validate_catalog.py</code> (per-board discovery glob, five standalone locations supported since 2026-12-06)</td>
+<td>both forms</td>
+</tr>
+<tr>
+<td>Adapter identity resolution</td>
+<td>rk3588-adapter <code>src/lifecycle/catalogProjectIdentity.ts</code> <code>resolveCarrierMaterialRoot</code>: <code>carriers/&lt;carrierId&gt;/</code> present → preferred; otherwise fall back to <code>boards/&lt;boardId&gt;/</code> when <code>carrierId === boardId</code>; when both are missing return by the original path (preserving the ENOENT material-missing flow)</td>
+<td>both forms</td>
+</tr>
+<tr>
+<td>Adapter project / authority / context resolution</td>
+<td><code>src/runtime/rk3588/catalogProject.ts</code> and three other places, all unified through <code>resolveCarrierMaterialRoot</code></td>
+<td>both forms</td>
+</tr>
+<tr>
+<td>SDK platform release discovery (<code>findCatalogPlatform</code> in platform prepare / activate)</td>
+<td>sdk/extension <code>src/platform/catalogPlatform.ts</code> <code>listCatalogPlatforms</code>: scans <code>carriers/&lt;c&gt;/platforms/rk3588/</code>; for boards without carriers falls back to scanning <code>boards/&lt;boardId&gt;/platforms/rk3588/</code> (carrierId taken as moduleId)</td>
+<td>both forms</td>
+</tr>
+<tr>
+<td>SDK catalog UI (Workbench board browsing)</td>
+<td>sdk/extension <code>src/extension.ts</code> <code>collectBoard</code>: <code>carriers/</code> present → one holder per carrier; absent → the single board itself holds constraints/pinout/jackets/demos, <code>kind: standalone</code></td>
+<td>both forms</td>
+</tr>
+<tr>
+<td>SDK environment declaration discovery (per-board discovery, no board hard-coding)</td>
+<td><code>authorityInventory</code> (rk3588-adapter) scans <code>boards/*/carriers/*/platforms/environment/</code></td>
+<td>carrier form (environment itself is legacy sealed, see next section)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="which-form-to-choose-for-a-new-board">Which form to choose for a new board</h2>
+<ul>
+<li><strong>Default to standalone single-board</strong>: a schematic-derived integrated board (e.g. wec-23588) has
+  no separate SoC module and carrier structure; place material directly under <code>boards/&lt;boardId&gt;/</code>.
+  The platform-material.json produced by the Board Create generator has
+  <code>moduleId == carrierId == boardId</code>.</li>
+<li><strong>module+carrier</strong>: use only when the board really is a "core module + carrier" product structure
+  (e.g. ws-e2 = ws-e2 module + rk3588j-evm carrier).</li>
+<li>Do not wrap a single board in a carriers layer just to "look like ws-e2" — the Adapter
+  identity/authority chain and platform release discovery both require <code>carrierId == boardId</code> for a
+  single board; wrapping at the wrong layer causes <code>PLATFORM_CATALOG_TARGET_MISSING</code> /
+  <code>RK_PROJECT_MATERIAL_MISSING</code>.</li>
+</ul>
+<h2 id="legacy-sealed-do-not-create-platforms-environment-on-new-boards">legacy sealed: do not create <code>platforms/environment/</code> on new boards</h2>
+<p><code>platforms/environment/</code> (offline-packages.json + health-policy.json + evopkg dual offline
+packages) is a <strong>legacy flow sealed since SDK 1.0.0</strong>: the environment deployment manager no longer
+consumes it, and deploy rejects it outright with <code>ENVIRONMENT_MANAGER_REQUIRED</code>; environment supply
+now goes through the release assets flow of the Adapter built-in material engine. The Catalog
+validator emits a WARNING for a new board that has this directory (ws-e2's existing environment is
+intentionally preserved historical material). <strong>Never create <code>platforms/environment/</code> for a new
+board</strong> — a new board's toolchain/BSP identity is recorded in <code>bsp/manifest.json</code> (with the
+toolchainSha256/containerDigest semantic contract; see the materialization.notes of that file and
+the Catalog repository contract document).</p><nav class="next-reading"><small>Continue along this task path</small><a href="on-device-dev-access.html"><span>Read next</span><b>On-device development access</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

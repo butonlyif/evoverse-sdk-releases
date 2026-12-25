@@ -153,43 +153,236 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>rk3588/compat-dependency-list.md</code>
 <a href="../../../rk3588/compat-dependency-list.md">Markdown source</a></p>
 <h1>Host compatibility and locked dependencies</h1></header>
-<main class="article"><p class="reading-summary">Select a supported host and compare the two board profiles.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#choose-a-host-by-task">Choose a host by task</a><a class="toc-level-2" href="#compare-the-reference-packs">Compare the reference packs</a></aside><div class="reading-content"><h2 id="choose-a-host-by-task">Choose a host by task</h2>
-<p>Use Ubuntu 24.04 x86_64 with Docker Engine and the matching release directory to prepare and install a signed environment. Windows and macOS support status inspection only for that operation. With a previously prepared image, Windows x64 with Linux containers has built console applications for both boards. macOS execution remains unverified.</p>
-<h2 id="compare-the-reference-packs">Compare the reference packs</h2>
+<main class="article"><p class="reading-summary">Select a supported host and compare the two board profiles.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#choose-a-host-by-task">Choose a host by task</a><a class="toc-level-3" href="#reproduce-the-minimal-application-of-an-existing-image">Reproduce the minimal application of an existing image</a><a class="toc-level-2" href="#target-architecture-and-abi">Target architecture and ABI</a><a class="toc-level-2" href="#per-board-locked-components">Per-board locked components</a><a class="toc-level-2" href="#model-npu-runtime-wec-23588-planned-item">Model / NPU runtime (WEC-23588 planned item)</a><a class="toc-level-2" href="#dependency-acquisition-and-lock-constraints">Dependency acquisition and lock constraints</a><a class="toc-level-2" href="#honestly-unverified-items">Honestly unverified items</a></aside><div class="reading-content"><p>This document lists the locked component versions, build toolchain and dependency-acquisition
+constraints for the two catalogued boards (WS-E2, WEC-23588). Flashing and recovery are in <em>RK3588
+development images and recovery</em>; qualification judgment is in <em>RK3588 device acceptance log</em>.</p>
+<p>Data source: the platform repository <code>packs/&lt;board&gt;/dependencies.lock</code> and <code>platform.yaml</code> (this
+document's summary is based on the lock file); the "digest" column below gives the lock file's own
+digest. Any inconsistency is resolved in favor of the platform repository's current lock file, and
+this document is updated accordingly.</p>
+<h2 id="choose-a-host-by-task">Choose a host by task</h2>
 <table>
 <thead>
 <tr>
-<th>Input</th>
-<th>WS-E2</th>
-<th>WEC-23588</th>
+<th>Task</th>
+<th>Ubuntu 24.04 x86_64</th>
+<th>Windows x64</th>
+<th>macOS</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Pack revision</td>
-<td>7e9ff1f9</td>
-<td>7f42e537</td>
+<td>IDE and status diagnosis</td>
+<td>use the same-machine Adapter</td>
+<td>can view environment and evidence</td>
+<td>can view environment and evidence, untested</td>
 </tr>
 <tr>
-<td>dependencies.lock SHA-256 prefix</td>
-<td>f619ad01</td>
-<td>0bb25e8b</td>
+<td>Prepare and install a signed environment</td>
+<td>use Docker Engine and the matching release directory</td>
+<td>query status only, cannot execute the install plan</td>
+<td>query status only, cannot execute the install plan</td>
 </tr>
 <tr>
-<td>Root filesystem configuration</td>
-<td>ws-e2_rk3588j_defconfig</td>
-<td>wec23588_rk3588_defconfig</td>
+<td>Cross-compile an application against an existing scenario image</td>
+<td>needs a verified toolchain, image and board material</td>
+<td>both boards' console applications verified under Docker Linux containers</td>
+<td>unverified</td>
 </tr>
 <tr>
-<td>User space C library</td>
-<td>Unknown</td>
-<td>glibc 2.44 in the v3 sysroot</td>
+<td>WS-E2 minimal system firmware</td>
+<td>after the environment passes verification, preflight and build per the tutorial</td>
+<td>unverified</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Flash, boot, board-level interfaces</td>
+<td>needs real hardware and separate authorization</td>
+<td>needs real hardware and separate authorization</td>
+<td>unverified</td>
 </tr>
 </tbody>
 </table>
-<p>Both reference packs pin kernel 77168c8d, U-Boot 1c535d65, Buildroot 7fdeadb3 and rkbin 3e288fe8. The image builder is evoverse/rk-image-builder:2026.12.1 with aarch64-buildroot-linux-gnu GCC 15.3.0.</p>
-<p>Use complete hashes from the matching lock for dependencies. Prefixes above aid identification only. Verify the application ABI against the target sysroot. An unknown ABI requires further evidence. NPU runtime compatibility and physical operation remain unverified.</p>
-<p>If app-test returns BOARD_VALIDATION_REQUIRED after a successful container run, retain the report and schedule a separate test on the matching board.</p><nav class="next-reading"><small>Continue along this task path</small><a href="device-acceptance-log.html"><span>Read next</span><b>Device acceptance log</b><em>→</em></a></nav></div></div></main>
+<p>The install requirements apply to the machine running the Adapter. When Windows connects to Ubuntu
+remotely, verify where the extension actually runs. "Install restricted" does not mean an already
+installed scenario image cannot be used. Docker being available also does not mean the target
+board's BSP and toolchain are present.</p>
+<h3 id="reproduce-the-minimal-application-of-an-existing-image">Reproduce the minimal application of an existing image</h3>
+<p>In an environment where the matching extension is activated, the Catalog is synced and the
+toolchain image is installed, create a standalone directory. Save the following as
+<code>apps/hello/application.json</code>. WEC-23588 uses <code>wec-23588</code>, WS-E2 uses <code>ws-e2</code>. The image version is
+per the locally verified toolchain receipt.</p>
+<pre><code class="language-json">{&quot;application&quot;:{&quot;id&quot;:&quot;hello&quot;,&quot;target&quot;:{&quot;boardId&quot;:&quot;wec-23588&quot;,&quot;soc&quot;:&quot;rk3588&quot;,&quot;architecture&quot;:&quot;aarch64&quot;,&quot;interfaces&quot;:[&quot;console.output&quot;]}},&quot;build&quot;:{&quot;host&quot;:&quot;docker:image:rk3588-toolchain:2026.09&quot;}}
+</code></pre>
+<p>Run the following commands in order in that directory. Use <code>--skip-build</code> only when a matching
+scenario image already exists. If the image is missing, first consult the
+<a href="offline-environment-deployment.html">offline environment deployment guide</a> to confirm the material
+and build cost.</p>
+<pre><code class="language-text">evoverse rk3588 env-derive --application apps/hello/application.json --skip-build
+evoverse rk3588 app-generate --application apps/hello/application.json
+evoverse rk3588 app-build --application apps/hello/application.json
+evoverse rk3588 app-test --application apps/hello/application.json
+</code></pre>
+<p>If the Adapter is reported unavailable, first open the IDE to activate the extension. When board
+material is missing, verify the board identifier and Catalog sync status; do not hand-write hardware
+facts. After a successful compile, verify the ELF64, AArch64 and ABI results. When the container
+test succeeds but board-level validation is still required, the last step exits with code 3 and
+shows <code>SW_CONTAINER_TESTED</code> and <code>BOARD_VALIDATION_REQUIRED</code>. At this point there is no proof the
+target program has run on the board.</p>
+<p>In the Catalog 0.9.10 console sample, programs generated for both boards require GLIBC 2.34. The
+WEC-23588 manifest declares GLIBC 2.44 and the check result is <code>COMPATIBLE</code>. The WS-E2 target ABI is
+not yet recorded, so the result is <code>UNKNOWN</code>. Before deployment, confirm the actual root filesystem
+version with the system provider; do not substitute the container's version.</p>
+<h2 id="target-architecture-and-abi">Target architecture and ABI</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target architecture</td>
+<td>ARM64 (aarch64)</td>
+</tr>
+<tr>
+<td>Cross toolchain</td>
+<td><code>aarch64-buildroot-linux-gnu</code>, gcc 15.3.0 (Buildroot -g7fdeadb3)</td>
+</tr>
+<tr>
+<td>Build container</td>
+<td><code>evoverse/rk-image-builder:2026.12.1</code>, sha256 <code>696a10d13310476255b38fbbc5b1e37473750b07d5c779212be9e00b572dd759</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="per-board-locked-components">Per-board locked components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>WS-E2 (pack <code>ws-e2@rk3588j-evm/7e9ff1f9</code>)</th>
+<th>WEC-23588 (pack <code>wec-23588@wec-23588/7f42e537</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>catalog revision</td>
+<td><code>catalog@ad2924c+ws-e2-v01</code></td>
+<td><code>catalog@1fb0393+wec-23588-v10</code></td>
+</tr>
+<tr>
+<td>platform material digest</td>
+<td><code>86ad9ae8…</code></td>
+<td><code>bc50e4c7…</code></td>
+</tr>
+<tr>
+<td>dependencies.lock digest</td>
+<td><code>f619ad01…</code></td>
+<td><code>0bb25e8b…</code></td>
+</tr>
+<tr>
+<td>qualification lock digest</td>
+<td><code>6c54bd92…</code></td>
+<td><code>508e5f02…</code></td>
+</tr>
+<tr>
+<td>BSP asset release tag</td>
+<td><code>bsp-ws-e2-7e9ff1f9</code></td>
+<td><code>bsp-wec-23588-7f42e537</code></td>
+</tr>
+<tr>
+<td>kernel</td>
+<td>rockchip-linux <code>develop-6.1</code> @ <code>77168c8d</code> (bundle sha256 <code>09607a57…</code>)</td>
+<td>same (same commit, same bundle digest)</td>
+</tr>
+<tr>
+<td>u-boot</td>
+<td>rockchip-linux <code>next-dev</code> @ <code>1c535d65</code> (bundle sha256 <code>be63643d…</code>)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>buildroot</td>
+<td>tag <code>2026.08.1</code> @ <code>7fdeadb3</code> (bundle sha256 <code>f32f08a3…</code>)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>rkbin</td>
+<td><code>master</code> @ <code>3e288fe8</code> (bundle sha256 <code>1270178b…</code>)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>firmware binaries</td>
+<td>bl31 v1.56 / bl32 v1.23 / ddr v1.24 / spl v1.14 (same set of sha256 for both boards)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>rootfs defconfig</td>
+<td><code>ws-e2_rk3588j_defconfig</code></td>
+<td><code>wec23588_rk3588_defconfig</code></td>
+</tr>
+<tr>
+<td>C library (user space)</td>
+<td>minimal baseline, not separately recorded</td>
+<td>glibc 2.44 (v3 sysroot export record)</td>
+</tr>
+</tbody>
+</table>
+<p>Both boards share the same set of upstream source commits and firmware binaries; the differences
+are the BSP assets (superproject bundle), rootfs overlay and partition layout — image bytes must
+<strong>not</strong> be reused directly across boards; qualification is judged per board independently.</p>
+<h2 id="model-npu-runtime-wec-23588-planned-item">Model / NPU runtime (WEC-23588 planned item)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Version</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RKNN toolchain</td>
+<td>2.2.0</td>
+<td>locked as authoritative input; <strong>on-device run unverified</strong>, NPU application capability registration must come after on-device RKNN passes</td>
+</tr>
+<tr>
+<td>RKNN driver</td>
+<td>0.9.8</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Application SDK</td>
+<td><code>rk3588-ai@2026.11.2</code> (application part)</td>
+<td>DEFERRED (deferred registration)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependency-acquisition-and-lock-constraints">Dependency acquisition and lock constraints</h2>
+<ul>
+<li><strong>Image build dependencies</strong>: at build time, verify the source closure and bundle sha256 item by
+  item against <code>dependencies.lock</code> (including lockDigest); a digest mismatch rejects the build, and
+  "nearest substitute" is not allowed.</li>
+<li><strong>Environment dependency install</strong>: goes through the release assets flow of the Adapter built-in
+  material engine; the catalog <code>platforms/environment/</code> directory is a legacy material sealed since
+  SDK 1.0.0, only ws-e2's existing copy is preserved — <strong>do not create it on new boards</strong>; the
+  toolchain/BSP identity is recorded in <code>bsp/manifest.json</code>.</li>
+<li><strong>Install integrity</strong> (guaranteed by the adapter, violations are all typed failures): source
+  switch uses the same lock; network loss <code>ACQUIRE_NETWORK_UNREACHABLE</code>; transfer interruption is
+  retryable with 206 resumable transfer; token and package set inconsistency
+  <code>INSPECTION_TOKEN_PACKAGE_SET_STALE</code> (rejected before any staging directory is created); missing
+  packages are reported by fileName as <code>TOOLCHAIN_PACKAGE_REQUIRED</code> / <code>BSP_PACKAGE_REQUIRED</code>;
+  administrator authorization (<code>acceptedLicenses</code> + deployer <code>LICENSE_ACCEPTANCE_REQUIRED</code>) precedes
+  the target package install tool invocation.</li>
+</ul>
+<h2 id="honestly-unverified-items">Honestly unverified items</h2>
+<ul>
+<li>The component compatibility of both boards' images on real hardware (serial, network, SSH, NPU) is
+  untested; this list locks only "build input" facts.</li>
+<li>The WS-E2 development user space (distribution, SSH service, compiler package set) is not yet
+  selected/locked — once selected, this list is amended with the corresponding entries and digests.</li>
+<li>The RKNN/NPU row can only be promoted to "verified" after on-device passes.</li>
+</ul><nav class="next-reading"><small>Continue along this task path</small><a href="device-acceptance-log.html"><span>Read next</span><b>Device acceptance log</b><em>→</em></a></nav></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 

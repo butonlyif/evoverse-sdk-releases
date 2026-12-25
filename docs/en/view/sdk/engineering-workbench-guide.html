@@ -153,21 +153,122 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <code>sdk/engineering-workbench-guide.md</code>
 <a href="../../../sdk/engineering-workbench-guide.md">Markdown source</a></p>
 <h1>Engineering Workbench guide</h1></header>
-<main class="article"><p class="reading-summary">Review board material, derive an environment and recover an application from saved evidence.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#start-with-the-board">Start with the board</a><a class="toc-level-2" href="#continue-from-the-last-snapshot">Continue from the last snapshot</a></aside><div class="reading-content"><h2 id="start-with-the-board">Start with the board</h2>
-<p>Open Engineering Workbench with the tool home used for this project. The panels read saved board, environment and application snapshots. Reopening a panel does not rerun a build. Keep the JSON records and their referenced artifacts together.</p>
-<p>For a new design, ingest the schematic PDF and review unresolved questions against the exact drawing revision. Use OCR for scanned pages. For example, replace HOME_DIR and BOARD.pdf in these commands with your own paths.</p>
-<pre><code class="language-text">evoverse-engineering --home HOME_DIR material ingest --pdf BOARD.pdf
-evoverse-engineering --home HOME_DIR material questions
-</code></pre>
-<p>Confirm each answer against the PDF digest. If the part number is ambiguous, obtain the supplier record before freezing the material.</p>
-<h2 id="continue-from-the-last-snapshot">Continue from the last snapshot</h2>
+<main class="article"><p class="reading-summary">Review board material, derive an environment and recover an application from saved evidence.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#what-it-is-and-is-not">What it is and is not</a><a class="toc-level-2" href="#prerequisites">Prerequisites</a><a class="toc-level-2" href="#an-actual-workbench-journey">An actual Workbench journey</a><a class="toc-level-2" href="#environment-design-and-editing-format">Environment design and editing format</a><a class="toc-level-2" href="#customer-content-integration">Customer content integration</a><a class="toc-level-2" href="#tool-visibility-rules">Tool visibility rules</a><a class="toc-level-2" href="#reports-and-recovery">Reports and recovery</a><a class="toc-level-2" href="#the-precise-boundary-between-software-evidence-and-hardware-qualification">The precise boundary between software evidence and hardware qualification</a><a class="toc-level-2" href="#honesty-boundaries-as-stated-in-the-current-version">Honesty boundaries (as stated in the current version)</a><a class="toc-level-2" href="#cli-command-quick-reference">CLI command quick reference</a><a class="toc-level-2" href="#faq">FAQ</a></aside><div class="reading-content"><blockquote>
+<p><strong>What this page is for</strong>: the Workbench integration of the three-loop engineering toolchain (PDF schematic → environment → application): status projection, explicit actions, CLI commands, and honesty boundaries.</p>
+<p>The Workbench integration surface for the Board-to-Environment-to-Application three-loop engineering toolchain. The adapter projects the toolchain's three frozen snapshots (board material / environment / application) into the Workbench and offers explicit customer actions; the authoritative facts always live in the JSON files and the content-addressed artifact store of the tool home.</p>
+</blockquote>
+<h2 id="what-it-is-and-is-not">What it is and is not</h2>
+<ul>
+<li><strong>Is</strong>: the Engineering Workbench built into EvoVerse SDK, which calls <strong>the same implementation</strong> as the CLI (<code>evoverse_engineering.service.api</code>) through an HTTP service. HTTP builds only adopt the command specified when the service is started; the "next legal action" from <code>status()</code> is the server-side truth, and no interface may infer the lifecycle on its own.</li>
+<li><strong>Is not</strong>: an independent implementation, and it owns no derived state. Every page render refreshes from the live state in the tool home; loops that have not been tested are truthfully shown as "not complete" and are never summarized as PASS.</li>
+</ul>
+<h2 id="prerequisites">Prerequisites</h2>
 <ol>
-<li>State the operating system and required capabilities. Review the proposed environment and revise missing dependencies before accepting it. A replayed proposal only documents a design.</li>
-<li>Select the frozen environment for your application. For an existing project, integrate changes in that project and rebuild the affected target.</li>
-<li>After a failure, reopen the same tool home and inspect the last report. Check the input digest, missing material and tool availability before repeating the failed action. If a required interface is absent from the platform, request platform support.</li>
+<li>Install EvoVerse SDK; Engineering Workbench is built in and needs no extra VSIX.</li>
+<li>Python 3.11+ on PATH, with <code>pymupdf</code> installed (a core dependency, shipped via <code>pip install</code> or the SDK runtime). The Python packages ship with the SDK (<code>&lt;EVOVERSE_HOME&gt;/engineering</code> plus the <code>&lt;EVOVERSE_HOME&gt;/knowledge</code> knowledge seeds); you can also <code>pip install -e products/engineering-toolchain</code> for a standalone install.</li>
+<li>A tool home: defaults to <code>&lt;workspace&gt;/.evoverse</code>, or any directory you choose (<code>--home</code>).</li>
 </ol>
-<p>A container test proves only the tested software behavior. Keep native builds, installation, boot and observed peripheral behavior as separate results.</p>
-<p>Approve the environment plan before execution. Probe the tools and freeze only observed capabilities. Discovery alone cannot prove a workload will run. Without a board, target checks remain <code>NOT_RUN (NO_BOARD)</code> even after a software PASS.</p></div></div></main>
+<h2 id="an-actual-workbench-journey">An actual Workbench journey</h2>
+<p>The three loops advance along a fixed lifecycle ladder; each step has exactly one "next legal action", given by <code>status().nextAction</code>, and boundaries that require customer confirmation carry a <code>requires_confirmation</code> flag.</p>
+<p><strong>Loop 1 — board material (PDF → frozen board view)</strong></p>
+<ol>
+<li><code>material ingest --pdf &lt;schematic&gt;.pdf</code>: multi-page schematics are recognized through dual vector/raster channels into components, pins, nets, cross-page references, and power/clock/reset observations; pages that cannot be recognized are truthfully reported as <code>RECOGNITION_GAPS</code>, never silently turned into an empty board.</li>
+<li><code>material questions</code>: a real schematic produces hundreds of real questions — unresolved parts (<code>UNRESOLVED_PART</code>, needs a part number) and same-name cross-page net conflicts (<code>SCOPE_CONFLICT</code>, needs confirmation to merge or keep separate). <strong>Answers change the frozen board view</strong>: merging nets changes the topology, and part-number choices become component facts.</li>
+<li><code>material freeze</code>: once all questions are closed, freeze the <code>board_material</code> snapshot (view / BOM / part resolutions / capability facts, all digest-bound). Re-freezing the material truthfully marks research and later snapshots that depend on it as stale.</li>
+</ol>
+<p><strong>Loop 2 — environment (intent → researched, customer-editable environment)</strong></p>
+<ol>
+<li><code>environment intent --goal "..."</code>: a natural-language intent (for example "build a verification environment for a host-side C/C++ application").</li>
+<li><code>environment research</code>: first query the versioned knowledge base (RK3588 scenarios and resources, board-level component knowledge), then do active network research on gaps and stale observations; every accepted resource carries its source, version, license, and evidence. For offline/deterministic runs use <code>--replay-file</code> to replay fixed responses; real network research is a separate harness layer.</li>
+<li><code>environment design-propose</code>: the <strong>model generates</strong> the environment design (design Markdown + structured installation steps). The output is structurally validated — steps may only reference candidates in the research workspace, customer resources must not be dropped, and every sourced installation step must declare its visibility projection and verification probe.</li>
+<li><code>environment design-revise</code>: customer revision (ACCEPT / DELETE / REPLACE / ADD, with the customer's own words); revisions enter the digest chain and require re-approval after each revision.</li>
+<li><code>environment approve</code> (confirmation boundary) → <code>environment execute</code>: installation steps are really executed through the <strong>explicit environment executor</strong> → <code>environment probe</code>: tool probing (<code>--tools gcc python</code>) → <code>environment freeze</code>: freeze only the <strong>actually observed</strong> facts — each capability advances along the PRESENT / DISCOVERABLE / INVOKABLE / SMOKE_VERIFIED / WORKLOAD_VERIFIED ladder, each requiring its own evidence; target-side state without a board is always <code>NOT_RUN (NO_BOARD)</code>.</li>
+</ol>
+<p><strong>Loop 3 — application (approve design → generate → build → attribute → freeze)</strong></p>
+<ol>
+<li><code>application design-propose</code>: the model generates an application design from the frozen material + environment (required sections: requirements and non-goals, the software/hardware responsibility boundary, board-level resource mapping, dependency and environment availability, a phased implementation plan, a test plan, risks and customer questions, and the verification boundary); dependencies are checked against the environment snapshot, and unavailable dependencies become blockers rather than invented facts.</li>
+<li><code>application design-revise</code> + <code>application approve</code> (confirmation boundary).</li>
+<li><code>application generate-model</code> (or the expert <code>application generate --files</code>, explicitly marked as non-generated): the model produces a file manifest + build/test commands; commands must reference tools visible in the environment snapshot, and out-of-bounds generation is rejected.</li>
+<li><code>application build</code>: really build inside the frozen environment (e.g. <code>gcc hello.c -o hello.exe</code>), and the artifact can then be run as a test.</li>
+<li><code>application diagnose</code> after injecting a fault: <strong>attribution comes only from stored evidence</strong> — source/environment digest comparison + measured health probes + a controlled replay experiment when necessary. Source changed but the environment did not and the probe is healthy → <code>CODE_DEFECT</code>; environment changed but the source did not and the probe fails → <code>ENVIRONMENT_DEFECT</code>; evidence is mixed and no controlled experiment is available → <code>UNDETERMINED</code> (a legitimate state; freezing is refused until attribution is resolved).</li>
+<li><code>application freeze</code>: freeze the <code>application</code> snapshot that binds the approved design, source, environment, build evidence, and attribution; attributed failures are also truthfully frozen (not only successes).</li>
+</ol>
+<h2 id="environment-design-and-editing-format">Environment design and editing format</h2>
+<ul>
+<li><strong>Design documents</strong> are free Markdown (research notes, risks, licenses, manual steps); only the <strong>ordered step list</strong> is structured (order is execution semantics). Each step: <code>run</code> (argv, with an <code>&lt;envhome&gt;</code> placeholder available), <code>creates</code> (declared artifacts), <code>note</code>, <code>source</code> (research candidate id), <code>capabilities</code>, <code>visibility</code>, <code>probe</code>.</li>
+<li><strong>Revision format</strong>: <code>design-revise --kind ACCEPT|DELETE|REPLACE|ADD --note "customer's own words"</code>; content revisions require a new <code>--design-md-file</code> / <code>--steps-file</code>; any revision clears the approval flag (conservative policy: re-approve after revision).</li>
+<li><strong>Expert direct entry</strong> (<code>environment design --design-md-file ... --steps-file ...</code>) is kept as an explicit expert channel; the artifact is marked <code>origin=expert_import</code>, and no interface may treat it as a model-generated result.</li>
+</ul>
+<h2 id="customer-content-integration">Customer content integration</h2>
+<ul>
+<li>Customer-private toolchains / SDKs / installers (such as an already-installed MSYS2 GCC) can enter the design as <strong>sourceless steps</strong>: mark the step's <code>note</code> truthfully as "customer-host private resource"; the executor still runs it, but the environment snapshot lists it under <code>manual_steps</code> (source-attributed) and never treats it as a sourced public resource.</li>
+<li>Customer-private resources can also be injected through the research channel (private resource); in that case design validation forces the step argv to keep the customer URL verbatim.</li>
+<li>Customer answers to material questions directly change the frozen board view (merge/split nets, choose part numbers) — never just "note it down".</li>
+</ul>
+<h2 id="tool-visibility-rules">Tool visibility rules</h2>
+<ul>
+<li>"Installed" does not mean "visible": a tool is only discovered by the environment through the <strong>visibility projection</strong> declared in the approved design (<code>PATH += &lt;envhome&gt;/toolchain/bin</code>, and the same for INCLUDE / LIBRARY / RUNTIME).</li>
+<li>All install, probe, build, and diagnose commands run through the same <strong>explicit environment executor</strong>: bare tool names are only resolved within the environment's projected paths, and <strong>the host PATH is never consulted</strong> — a tool present on the host but not projected is truthfully reported as "not found".</li>
+<li>Projected paths must not escape the environment root (<code>..</code> is rejected); the execution cwd is subject to the same containment constraint.</li>
+<li>Every <code>environment probe</code> leaves an evidence artifact; failing to detect a tool is a <strong>fact</strong> (ABSENT), not an error.</li>
+</ul>
+<h2 id="reports-and-recovery">Reports and recovery</h2>
+<ul>
+<li>Three reports (material / environment / application) are rendered authoritatively from frozen snapshots and are deterministic and reproducible; the environment report includes the visibility notes, resource sources and licenses, a question list, and reproducible re-run commands; the application report includes the design/implementation/test plans, the precise environment binding, build/test results, attribution, and the hardware boundary.</li>
+<li>Recovery: the tool home is pure file state — copy the tool home to migrate or back it up; stale snapshots (upstream material/environment re-frozen) are truthfully shown in <code>status()</code> and block freezing; re-run the corresponding loop.</li>
+<li>After a timeout/disconnect, re-read <code>status()</code> and continue from <code>nextAction</code>; the managed flow has no internal state that needs manual bypass.</li>
+</ul>
+<h2 id="the-precise-boundary-between-software-evidence-and-hardware-qualification">The precise boundary between software evidence and hardware qualification</h2>
+<ul>
+<li><strong>Software evidence</strong> (compile/build/test really executed and traced inside the local environment) is strictly separated from <strong>hardware qualification</strong> (flash, power-on, on-board run): without a board the target-side state is <strong>always</strong> <code>NOT_RUN (NO_BOARD)</code>; build success, install success, and healthy probes never raise it to pass.</li>
+<li>Attribution classification describes only the software-side evidence chain; <code>ENVIRONMENT_DEFECT</code> refers to a development-environment defect and has nothing to do with the board.</li>
+<li>Hardware qualification requires separately initiating a real board activity (not provided in this version, and receipts are never forged).</li>
+</ul>
+<h2 id="honesty-boundaries-as-stated-in-the-current-version">Honesty boundaries (as stated in the current version)</h2>
+<ul>
+<li>Compile/build success ≠ install success ≠ on-board success; verification that was not executed is always <code>NOT_RUN</code>, and pages and reports never show it as PASS.</li>
+<li>Until blocking questions are fully answered, Loop 1 cannot freeze (<code>MATERIAL_BLOCKED</code>); if the design digest does not match, approval is refused (<code>DIGEST_MISMATCH</code>).</li>
+<li>Raster pages without an OCR provider are truthfully reported as <code>RASTER_READER_UNAVAILABLE</code> (not an empty board); a missing OCR provider (tesseract) and model provider are reported as explicit unavailable, and deterministic replay is a separate test layer from real provider qualification.</li>
+<li>Attribution rules are evidence-based (see Loop 3 step 5 above); <code>UNDETERMINED</code> is a legitimate state, never a forced attribution.</li>
+<li>Hardware verification (flash / on-board run) is out of scope in the current version: <code>NOT_RUN</code>.</li>
+</ul>
+<h2 id="cli-command-quick-reference">CLI command quick reference</h2>
+<pre><code class="language-powershell">evoverse-engineering --home &lt;dir&gt; material ingest --pdf &lt;schematic.pdf&gt; [--ocr tesseract]
+evoverse-engineering --home &lt;dir&gt; material questions
+evoverse-engineering --home &lt;dir&gt; material answer --id &lt;question-ID&gt; --choice confirmed --pdf-digest &lt;digest&gt; [--part-number &lt;part-number&gt;]
+evoverse-engineering --home &lt;dir&gt; material freeze
+evoverse-engineering --home &lt;dir&gt; environment intent --goal &quot;...&quot; [--capability ...]
+evoverse-engineering --home &lt;dir&gt; environment research [--replay-file &lt;.json&gt;] [--as-of &lt;ISO-date&gt;]
+evoverse-engineering --home &lt;dir&gt; environment design-propose [--replay-file &lt;model-replay.json&gt;]
+evoverse-engineering --home &lt;dir&gt; environment design-revise --kind REPLACE --note &quot;...&quot; [--design-md-file ...] [--steps-file ...]
+evoverse-engineering --home &lt;dir&gt; environment approve --expected-digest &lt;design-digest&gt;
+evoverse-engineering --home &lt;dir&gt; environment execute
+evoverse-engineering --home &lt;dir&gt; environment probe --tools gcc python
+evoverse-engineering --home &lt;dir&gt; environment freeze
+evoverse-engineering --home &lt;dir&gt; application design-propose [--replay-file &lt;model-replay.json&gt;]
+evoverse-engineering --home &lt;dir&gt; application design-revise --kind REPLACE --note &quot;...&quot; [--design-md-file ...] [--deps-file ...]
+evoverse-engineering --home &lt;dir&gt; application approve --expected-digest &lt;design-digest&gt;
+evoverse-engineering --home &lt;dir&gt; application generate-model [--replay-file &lt;model-replay.json&gt;]
+evoverse-engineering --home &lt;dir&gt; application generate --files &lt;files.json&gt;   # expert direct entry (marked non-generated)
+evoverse-engineering --home &lt;dir&gt; application build --cmd gcc --cmd-arg hello.c --cmd-arg -o --cmd-arg hello.exe
+evoverse-engineering --home &lt;dir&gt; application diagnose
+evoverse-engineering --home &lt;dir&gt; application freeze
+evoverse-engineering --home &lt;dir&gt; status
+evoverse-engineering serve --home &lt;dir&gt; --host 127.0.0.1 --port 8765
+# To build through the Workbench, switch to the launch form below. Adjust the trailing command to match the approved project.
+evoverse-engineering serve --home &lt;dir&gt; --port 8765 --build-command gcc hello.c -o hello.exe
+</code></pre>
+<h2 id="faq">FAQ</h2>
+<p><strong>The page shows "python interpreter with evoverse_engineering is not available"</strong>
+Python is not on PATH or the package cannot be imported. Install Python 3.11+, or point to an interpreter in the <code>evoverse.pythonPath</code> setting; confirm <code>&lt;EVOVERSE_HOME&gt;/engineering</code> and <code>&lt;EVOVERSE_HOME&gt;/knowledge</code> exist (auto-deployed on the SDK's first activation), or <code>pip install -e</code> for a standalone install (with the <code>pymupdf</code> core dependency).</p>
+<p><strong>The Engineering workspace does not appear in the Workbench</strong>
+The service and the IDE must run on the same machine, under the same user account, with matching versions. Only 127.0.0.1 is supported; the port is set in the user settings. Session credentials are created automatically by the service and rotated on restart — do not copy them into the workspace. Refresh the Workbench after a restart; if an operation drops mid-way, check the project state before deciding to retry.</p>
+<p>The build button only requests the command preset for this service session. When none is configured it returns <code>BUILD_COMMAND_NOT_CONFIGURED</code> — build separately through the CLI, or put <code>--build-command</code> and its arguments last when starting the service. Only launch trusted projects and review the design pending approval.</p>
+<p>Confirm the EvoVerse SDK extension is enabled, and check that the Engineering service pointed to by <code>evoverse.engineering.serviceUrl</code> is available. The Engineering page is built into the SDK and does not depend on an extra adapter.</p>
+<p><strong>The scan page reports RECOGNITION_GAPS / RASTER_READER_UNAVAILABLE on ingest</strong>
+This is truthful behavior: raster pages need an OCR provider. Install tesseract and use <code>material ingest --pdf ... --ocr tesseract</code> (when missing it explicitly reports <code>NO_OCR_PROVIDER</code> — it never pretends to read).</p>
+<p><strong>CLI / page / Agent disagree on state</strong>
+There is no disagreement — all three read the same tool home. Refresh the page; if they still disagree, check whether <code>--home</code> points to different directories.</p></div></div></main>
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 
