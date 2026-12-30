@@ -179,7 +179,7 @@
     {
       "id": "efinity-adapter-guide",
       "title": "Efinity Adapter 使用指南",
-      "summary": "Workbench 六 Tab、编译流程、纯 CLI 调试闭环与命令清单。",
+      "summary": "Workbench 四个 Tab、编译流程、纯 CLI 调试闭环与命令清单。",
       "product": "efinity-adapter",
       "type": "reference",
       "task": "adapter",
@@ -257,16 +257,6 @@
       "page": "view/learn/ws-e1-sd-ddr-csi2/06-build-and-display-verification.html"
     },
     {
-      "id": "engineering-workbench-guide",
-      "title": "Engineering Workbench 使用指南",
-      "summary": "三循环工程工具链（PDF 原理图→环境→应用）的 Workbench 接入：状态投影、显式动作、CLI 命令与诚实性边界。",
-      "product": "sdk",
-      "type": "reference",
-      "task": "sdk",
-      "order": 17,
-      "page": "view/sdk/Engineering-Workbench使用指南.html"
-    },
-    {
       "id": "rk3588-offline-environment",
       "title": "RK3588 离线环境部署指南",
       "summary": "WS-E2 双离线包的获取、固定目录、一键部署、健康状态、安装位置和故障处理。",
@@ -285,6 +275,16 @@
       "task": "skills",
       "order": 17,
       "page": "view/skills/efinity-project.html"
+    },
+    {
+      "id": "engineering-workbench-guide",
+      "title": "工程工具链命令行指南",
+      "summary": "使用 evoverse-engineering 处理板卡原理图、确认环境设计并构建应用。",
+      "product": "sdk",
+      "type": "reference",
+      "task": "sdk",
+      "order": 17,
+      "page": "view/sdk/Engineering-Workbench使用指南.html"
     },
     {
       "id": "ws-e1-sd-ddr-csi2-7",

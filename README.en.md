@@ -21,14 +21,14 @@ Browse online before downloading (same content as inside the packages):
 - [中文文档门户](https://butonlyif.github.io/evoverse-sdk-releases/zh/customer-portal.html)
 - [English Documentation Portal](https://butonlyif.github.io/evoverse-sdk-releases/en/customer-portal.html)
 
-## Download v1.0.1
+## Download v1.1.0
 
 | Language | Package | Size | SHA256 (first 8) |
 |----------|---------|------|------------------|
-| 简体中文 | [EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package.tar.gz) | 18.49 MB | `81972F72` |
-| English | [EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/EvoVerse-SDK-v1.0.1-Customer-Package-EN.tar.gz) | 18.51 MB | `0A58E806` |
+| 简体中文 | [EvoVerse-SDK-v1.1.0-Customer-Package.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.1.0/EvoVerse-SDK-v1.1.0-Customer-Package.tar.gz) | 20.11 MB | `D81379C3` |
+| English | [EvoVerse-SDK-v1.1.0-Customer-Package-EN.tar.gz](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.1.0/EvoVerse-SDK-v1.1.0-Customer-Package-EN.tar.gz) | 20.07 MB | `5339484D` |
 
-- Full checksums: [SHA256SUMS-v1.0.1.txt](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.0.1/SHA256SUMS-v1.0.1.txt)
+- Full checksums: [SHA256SUMS-v1.1.0.txt](https://github.com/butonlyif/evoverse-sdk-releases/releases/download/v1.1.0/SHA256SUMS-v1.1.0.txt)
 - All versions: [Releases](https://github.com/butonlyif/evoverse-sdk-releases/releases)
 
 ## Installation

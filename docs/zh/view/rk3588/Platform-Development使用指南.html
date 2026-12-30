@@ -1,209 +1,444 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RK3588 Platform Development 使用指南</title>
-<style>:root{--bg:#F2F5F8;--panel:#fff;--ink:#1C2437;--ink-2:#3E4A62;--muted:#69748A;--line:#D4DAE2;--accent:#E8580C;--accent-hover:#F58444;--soft:#FFF0E8;--faint:#FED7BE}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+<script>(function(){try{var t=localStorage.getItem('evoverse-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>:root{--bg:#F4F6FA;--panel:#FFFFFF;--surface-2:#EEF2F7;--ink:#172033;--ink-2:#36425A;--muted:#62708A;--line:rgba(23,32,51,.10);--line-strong:rgba(23,32,51,.17);--accent:#E8580C;--accent-hover:#D14B06;--accent-light:#F58444;--soft:#FFF3EC;--faint:#FDD7C0;--code-bg:#111827;--code-fg:#E5ECF6;--topbar-bg:rgba(20,27,42,.94);--shadow-xs:0 1px 2px rgba(15,23,42,.04);--shadow-sm:0 2px 6px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.03);--shadow-md:0 12px 30px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);--r-sm:8px;--r-md:12px;--r-lg:16px;--mono:"JetBrains Mono","Cascadia Code","SFMono-Regular",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[data-theme="dark"]{--bg:#0C121E;--panel:#141C2B;--surface-2:#1C2639;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#8FA0BC;--line:rgba(226,232,240,.10);--line-strong:rgba(226,232,240,.18);--accent:#F06A24;--accent-hover:#F58444;--accent-light:#FAA678;--soft:rgba(232,88,12,.14);--faint:rgba(232,88,12,.34);--code-bg:#080D17;--code-fg:#E2E8F0;--topbar-bg:rgba(10,15,26,.94);--shadow-xs:0 1px 2px rgba(0,0,0,.3);--shadow-sm:0 2px 8px rgba(0,0,0,.28);--shadow-md:0 14px 34px rgba(0,0,0,.42)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.72 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;background:var(--ink);box-shadow:0 4px 18px rgba(28,36,55,.18)}
-.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
-.topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
-.topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
-.pnav-item:hover{border-color:var(--accent-hover);color:#fff}
-.pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
-header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
-.group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
-.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
-.pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
+a{color:var(--ink);text-decoration:none;transition:color .16s ease,border-color .16s ease,background-color .16s ease,transform .16s ease,box-shadow .16s ease}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- Topbar ---- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--topbar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 4px 20px rgba(10,15,26,.18)}
+.topbar-inner{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 22px;min-height:58px}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.12;flex:none;white-space:nowrap}
+.topbar .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden;flex:none}
+.topbar .brand-mark img{width:26px;height:26px;object-fit:contain;display:block}
+.topbar .brand-text{font-size:15px;letter-spacing:-.01em}
+.topbar .brand small{display:block;font-weight:500;font-size:9.5px;opacity:.68;letter-spacing:.16em;text-transform:uppercase;margin-top:1px}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pnav::-webkit-scrollbar{display:none}
+.pnav-item{padding:6px 11px;border-radius:999px;color:rgba(255,255,255,.78);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid transparent;line-height:1.35}
+.pnav-item:hover{color:#fff;background:rgba(255,255,255,.09)}
+.pnav-item.on{background:var(--accent);color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(232,88,12,.38)}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);cursor:pointer;padding:0;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icon-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.menu-btn{display:none}
+.ic-close,.ic-sun{display:none}
+html[data-theme="dark"] .ic-moon{display:none}
+html[data-theme="dark"] .ic-sun{display:block}
+.topbar.nav-open .ic-menu{display:none}
+.topbar.nav-open .ic-close{display:block}
+.read-progress{height:2px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .08s linear;position:absolute;left:0;bottom:0}
+/* ---- Page Frame & Atmospheric Header ---- */
+.page-head-band{background:radial-gradient(ellipse 68% 90% at 88% -15%,rgba(232,88,12,.11),transparent 62%),radial-gradient(ellipse 52% 80% at 6% 105%,rgba(28,36,55,.06),transparent 60%),var(--panel);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .page-head-band{background:radial-gradient(ellipse 68% 90% at 88% -15%,rgba(232,88,12,.18),transparent 62%),radial-gradient(ellipse 52% 80% at 6% 105%,rgba(59,130,246,.08),transparent 60%),var(--panel)}
+header,main,footer{max-width:1180px;margin:auto;padding:24px}
+header.page-head{padding:36px 24px 28px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.18;margin:10px 0 8px;color:var(--ink)}
+h2{margin:0 0 10px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+p{color:var(--muted)}
+header.page-head>.lead-desc{margin:0 0 18px;font-size:15.5px;line-height:1.68;max-width:780px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:6px;margin:0;padding:3px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--faint);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.02em}
+/* ---- Search ---- */
+.search-wrap{position:relative;max-width:680px;margin-top:4px}
+.search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search{width:100%;padding:13px 72px 13px 44px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;box-shadow:var(--shadow-sm);transition:border-color .16s ease,box-shadow .16s ease}
+.search::placeholder{color:var(--muted);opacity:.85}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(232,88,12,.14),var(--shadow-sm)}
+.search-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:4px 7px;pointer-events:none}
+.search-clear{position:absolute;right:38px;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);cursor:pointer;font-size:14px;line-height:1}
+.search-clear:hover{background:var(--accent);color:#fff}
+.search-clear.show{display:inline-flex}
+.search-status{display:none;margin:10px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
+.search-status.show{display:block}
+.search-empty{display:none;text-align:center;padding:40px 24px;margin:20px 0;background:var(--panel);border:1px dashed var(--line-strong);border-radius:var(--r-lg)}
+.search-empty.show{display:block}
+.search-empty b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.search-empty span{font-size:13.5px;color:var(--muted)}
+.search-group-empty{display:none!important}
+/* ---- Hero ---- */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;margin:6px 0 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent 85%)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hero-copy .tag{align-self:flex-start}
+.hero-copy .lead{margin:0;color:var(--ink-2);font-size:15px;line-height:1.78}
+.hero-copy .lead b{color:var(--ink);font-size:17px;display:block;margin-bottom:6px;letter-spacing:-.01em}
+.quickstart{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.quickstart li{border:0;padding:0;display:block}
+.quickstart a{display:flex;flex-direction:column;gap:3px;background:var(--soft);border:1px solid var(--faint);border-radius:var(--r-md);padding:12px 16px;position:relative;padding-right:34px}
+.quickstart a::after{content:"→";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;transition:transform .16s ease}
+.quickstart a:hover{border-color:var(--accent);box-shadow:var(--shadow-xs);transform:translateX(2px)}
+.quickstart a:hover::after{transform:translateY(-50%) translateX(3px)}
+.quickstart b{color:var(--accent);font-size:14px}
+.quickstart span{color:var(--ink-2);font-size:12.8px;line-height:1.48}
+/* ---- Stats Strip ---- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-xs);overflow:hidden}
+.stat{padding:18px 12px;text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.15;letter-spacing:-.02em}
+.stat span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:500}
+/* ---- Sections & Grids ---- */
+.sect{margin:40px 0 12px}
+.sect .eyebrow2{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sect .eyebrow2::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px}
+.sect h2{margin:0 0 6px;font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em}
+.sect>p:not(.eyebrow2){margin:0;color:var(--muted);max-width:860px}
+.arch-svg-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:16px;box-shadow:var(--shadow-xs);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.arch-svg{display:block;width:100%;min-width:600px;height:auto}
+html[data-theme="dark"] .arch-svg-wrap{background:#E8EDF5}
+.flagship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.flag{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.flag:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--faint);border-top-color:var(--accent)}
+.flag h3{margin:0;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.flag p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.62}
+.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
+.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 9px;font-size:11.5px;font-family:var(--sans);font-weight:500;color:var(--ink-2)}
+.flag .cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--accent);border-radius:9px;padding:8px 16px;font-weight:600;font-size:13.5px;box-shadow:0 2px 8px rgba(232,88,12,.26)}
+.flag .cta:hover{background:var(--accent-hover);color:#fff;transform:translateX(2px)}
+/* ---- Journey Timeline ---- */
+.journey{margin-top:18px}
+.phase{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;position:relative;padding-bottom:18px}
+.phase:not(:last-child)::before{content:"";position:absolute;left:22px;top:46px;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--faint))}
+.phase-num{width:46px;height:46px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font:800 14px/1 var(--mono);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg);position:relative;z-index:1}
+.phase-body{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 18px;box-shadow:var(--shadow-xs)}
+.phase-body h3{margin:0 0 3px;font-size:16px;color:var(--ink)}
+.phase-body p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.pill:hover{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+/* ---- Cards & Groups ---- */
+.group{margin:34px 0}
+.group>h2{font-size:clamp(19px,2.4vw,22px);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.group>p{margin:-4px 0 14px;font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs)}
+.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.outcome{background:var(--soft);padding:10px;border-radius:var(--r-sm)}
+ol{padding:0;list-style:none}
+li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+li span{color:var(--muted)}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.doc,.pcard{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-xs);position:relative;overflow:hidden;min-width:0}
+.doc span,.pcard>span{font-weight:700;font-size:14.8px;color:var(--ink);line-height:1.4}
+.doc small,.pcard small{color:var(--muted);font-size:13px;line-height:1.55;margin-top:2px}
+.doc:hover,.pcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.doc:hover span,.pcard:hover>span{color:var(--accent)}
+.pcard{padding:20px}
+.pcard::after{content:"→";position:absolute;right:16px;top:18px;color:var(--muted);font-size:14px;transition:transform .16s ease,color .16s ease}
+.pcard:hover::after{color:var(--accent);transform:translateX(3px)}
+.pcard>span{padding-right:22px}
+.pcard-count{margin-top:auto!important;padding-top:10px;color:var(--accent)!important;font-weight:700;font-size:12px!important;display:inline-flex;align-items:center;gap:4px}
+.chip{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:5px;padding:1px 7px;margin-bottom:4px}
+/* ---- Public Index ---- */
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:0 20px;box-shadow:var(--shadow-xs)}
+.document-index summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--accent);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px}
+.document-index summary::-webkit-details-marker{display:none}
+.document-index summary::after{content:"+";font:700 18px/1 var(--mono);width:26px;height:26px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center}
+.document-index details[open] summary::after{content:"−"}
+.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.index-filters select{min-width:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.index-filters select:focus{outline:none;border-color:var(--accent)}
+.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 20px}
+.index-entry{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg)}
+.index-entry:hover{border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow-xs)}
+.index-entry>b{color:var(--ink);font-size:14.2px}
+.index-entry:hover>b{color:var(--accent)}
+.index-entry>span{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.index-entry>p{grid-column:1/-1;margin:0;font-size:13px;line-height:1.52}
+.index-entry>small{grid-column:1/-1;color:var(--accent)}
+/* ---- Arch boxes & Tool cards ---- */
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
-.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-.arch-tier b,.arch-box b{font-size:14px}.arch-tier b{color:var(--accent)}
-.arch-tier span,.arch-box small{color:var(--muted);font-size:13px}
-.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:28px}
-.arch-box{margin-left:28px}.arch-box:hover{border-color:var(--accent)}
+.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-xs)}
+.arch-tier b,.arch-box b{font-size:14.5px;color:var(--ink)}
+.arch-tier b{color:var(--accent)}
+.arch-tier span,.arch-box small{color:var(--muted);font-size:13.2px;line-height:1.58}
+.arch-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.arch-box{border-top:3px solid var(--accent)}
+.arch-box:hover{border-color:var(--accent)}
 .arch-more{font-size:13px}.arch-more a{color:var(--accent)}
-.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.pipeline-stage{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px}.pipeline-stage b{font-size:14px}.pipeline-stage small,.evidence{color:var(--muted);font-size:13px}.evidence{display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 8px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.tool-card code{color:var(--accent);font-weight:700}.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
-.hidden{display:none}footer{color:var(--muted);font-size:13px}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:22px 24px;margin:26px 0 6px}
-.hero-copy p{margin:6px 0}.hero-copy .lead{color:var(--ink-2);font-size:15px}
-.quickstart{display:flex;flex-direction:column;gap:8px;margin:0}
-.quickstart a{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1px solid var(--faint);border-radius:10px;padding:10px 14px}
-.quickstart a:hover{border-color:var(--accent)}
-.quickstart b{color:var(--accent);font-size:14px}
-.quickstart span{color:var(--muted);font-size:13px}
-.book{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
-.book-toc{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px}
-.book-toc h4{margin:12px 0 4px;font-size:12px;color:var(--accent);letter-spacing:.06em}
-.book-toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--ink-2)}
+/* ---- Tutorials Pipeline ---- */
+.pipeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:18px 0}
+.pipeline-stage{display:flex;flex-direction:column;gap:7px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-xs)}
+.pipeline-stage:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.pipeline-stage b{font-size:14.2px;line-height:1.38;color:var(--ink)}
+.pipeline-stage:hover b{color:var(--accent)}
+.pipeline-stage small{color:var(--muted);font-size:12.8px;line-height:1.5}
+.evidence{align-self:flex-start;display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 9px;color:var(--accent);font:700 11px/1.3 var(--mono)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow-xs)}
+.tool-card code{color:var(--accent);font-weight:700;font-family:var(--mono)}
+.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
+.hidden{display:none!important}
+/* ---- Book Layout (CLI / MCP / Skills) ---- */
+.book{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.book-toc{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;font-size:13px;box-shadow:var(--shadow-xs);scrollbar-width:thin}
+.toc-drawer>summary{display:none;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent);list-style:none;align-items:center;justify-content:space-between}
+.toc-drawer>summary::-webkit-details-marker{display:none}
+.toc-drawer>summary::after{content:"▾";font-size:12px;transition:transform .16s ease}
+.toc-drawer[open]>summary::after{transform:rotate(180deg)}
+.book-toc h4{margin:14px 0 5px;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.book-toc h4:first-child{margin-top:2px}
+.book-toc a{display:block;padding:5px 9px;border-radius:7px;color:var(--ink-2);font-size:12.8px;line-height:1.4;overflow-wrap:anywhere}
 .book-toc a:hover{background:var(--soft);color:var(--accent)}
-.book-main h2.entry-group{margin:26px 0 12px;font-size:20px;border-bottom:2px solid var(--faint);padding-bottom:6px}
-.entry{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 14px;scroll-margin-top:84px}
-.entry h3{margin:0 0 8px;font-size:17px}
-.entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
-.entry>p{margin:0 0 4px}
-.entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
-.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
-.doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
-.doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.doc-body th{background:var(--soft)}
-.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:0 5px;font-family:Consolas,"Courier New",monospace;font-size:13px}
-.doc-body pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto}
-.doc-body pre code{background:none;border:none;color:inherit;padding:0}
-.doc-body blockquote{border-left:4px solid var(--accent);margin:10px 0;padding:4px 14px;background:var(--soft);border-radius:0 8px 8px 0}
-.doc-body ul,.doc-body ol{padding-left:22px;margin:8px 0}
-.doc-body li{display:list-item;border-top:none;padding:2px 0}
+.book-toc a.is-active{background:var(--soft);color:var(--accent);font-weight:700}
+.book-main{min-width:0}
+.book-main h2.entry-group{margin:28px 0 12px;font-size:20px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.book-main h2.entry-group:first-child{margin-top:0}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 22px;margin:0 0 14px;scroll-margin-top:76px;box-shadow:var(--shadow-xs);min-width:0}
+.entry h3{margin:0 0 8px;font-size:16.5px;overflow-wrap:anywhere}
+.entry h3 code{color:var(--accent);font-family:var(--mono);background:var(--soft);border:1px solid var(--faint);border-radius:6px;padding:2px 8px;font-size:14.5px}
+.entry>p{margin:0 0 6px;color:var(--ink-2);font-size:14px}
+.entry pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:12.5px/1.6 var(--mono);margin:12px 0 0;white-space:pre;border:1px solid rgba(255,255,255,.06)}
+.entry .doc-body{border:0;padding:12px 0 0;background:transparent;box-shadow:none}
+/* ---- Inline Doc Body (Boards / Skills) ---- */
+.doc-body{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 28px 26px;box-shadow:var(--shadow-xs)}
+.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:26px;padding-bottom:6px;border-bottom:1px solid var(--line)}.doc-body h3{font-size:16px}
+.doc-body table{border-collapse:collapse;width:100%;margin:0;font-size:14px}
+.doc-body th,.doc-body td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--surface-2);font-weight:700;color:var(--ink)}
+.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;font-family:var(--mono);font-size:12.8px;color:var(--accent)}
+.doc-body pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.doc-body pre code{background:none;border:none;color:inherit;padding:0;font-size:12.6px;line-height:1.6}
+.doc-body blockquote{border-left:4px solid var(--accent);margin:14px 0;padding:10px 16px;background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.doc-body ul,.doc-body ol{padding-left:24px;margin:10px 0}
+.doc-body li{display:list-item;border-top:none;padding:3px 0;color:var(--ink-2)}
 .doc-body a{color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 6px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
-.stat span{color:var(--muted);font-size:12.5px}
-.sect{margin:34px 0 10px}
-.sect .eyebrow2{margin:0 0 2px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em}
-.sect h2{margin:0}
-.arch-svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-top:14px}
-.flagship{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.flag{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:20px 22px}
-.flag h3{margin:0;font-size:19px}
-.flag p{margin:0;color:var(--muted)}
-.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
-.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink-2)}
-.flag .cta{margin-top:auto;align-self:flex-start;color:#fff;background:var(--accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}
-.flag .cta:hover{background:var(--accent-hover)}
-.journey{margin-top:14px}
-.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:18px}
-.phase:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--faint)}
-.phase-num{width:44px;height:44px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
-.phase-body h3{margin:2px 0 4px;font-size:16px}
-.phase-body p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
-.pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
-.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
-.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
-.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+/* ---- Shared Code/Table Wrappers & Back-to-Top ---- */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.code-wrap{position:relative;margin:14px 0}
+.code-wrap pre{margin:0!important;padding-right:64px!important}
+.code-copy{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font:600 11.5px/1.2 var(--sans);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.code-copy:hover,.code-copy.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.back-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;width:42px;height:42px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---- RK3588 Flow Banner ---- */
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;margin:6px 0 22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.flow-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent 80%)}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 6px;font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:14.8px;max-width:780px;overflow-wrap:anywhere}
 .flow-track{display:flex;align-items:stretch;gap:0}
-.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
-.flow-done{border-top:4px solid var(--accent)}
-.flow-planned{border-top:4px solid var(--muted)}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 13px 13px;display:flex;flex-direction:column;gap:6px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.flow-stage:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow-sm)}
+.flow-done{border-top:3px solid var(--accent)}
+.flow-planned{border-top:3px solid var(--muted)}
 .flow-head{display:flex;align-items:center;gap:8px}
-.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:800 11.5px/1 var(--mono);flex:none}
 .flow-done .flow-num{background:var(--accent);color:#fff}
-.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-num{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:19px;height:19px;color:var(--accent);flex:none}
 .flow-planned .flow-icon{color:var(--muted)}
-.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
-.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
-.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12.2px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
 .flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
-.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-tag-planned{background:var(--panel);color:var(--muted);border:1px dashed var(--line-strong)}
 .flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
 .flow-arrow-plan{color:var(--muted)}
-.flow-arrow svg{width:16px;height:16px}
+.flow-arrow svg{width:15px;height:15px}
 .flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
 .flow-note span{display:inline-flex;align-items:center;gap:6px}
 .flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
 .flow-swatch-done{background:var(--accent)}
 .flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
 .flow-phase{margin:16px 0 4px}
-.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.03em}
 .flow-branch{display:flex;justify-content:center;margin-bottom:2px}
-.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch .flow-stage{flex:none;width:300px;max-width:100%}
 .flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
 .flow-branch-split .flow-arrow{width:auto;height:18px}
 .flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
 .flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
-@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
-.article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
-.doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
-.doc-meta a{color:var(--accent)}
-.article h1{font-size:26px;margin:10px 0 18px}.article h2{font-size:20px;font-weight:800;margin:30px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}.article h3{font-size:16px;margin:22px 0 8px}.article h4{font-size:15px;margin:18px 0 6px}
-.article p{margin:10px 0}.article ul,.article ol{padding-left:26px;margin:10px 0}.article li{display:list-item;border:0;padding:3px 0;color:var(--ink)}.article li::marker{color:var(--accent)}
-.article code{font-family:Consolas,"Courier New",monospace;font-size:13px;border-radius:4px;padding:1px 6px;background:rgba(232,88,12,.08);color:#C4480A;border:1px solid rgba(232,88,12,.12)}
-.article pre{background:var(--ink);color:#F2F5F8;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.5px;line-height:1.6}
-.article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto;border:1px solid var(--line)}.article th,.article td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.article th{background:#EFF2F7}.article tr:nth-child(even) td{background:#F8FAFD}
-.article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--ink-2)}.article blockquote p{color:inherit;margin:4px 0}
-.article img{max-width:100%;border:1px solid var(--line);border-radius:8px}.article hr{border:0;height:1px;background:var(--line);margin:24px 0}
-.article a{color:var(--accent)}
-.article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+/* ---- Footer ---- */
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:44px;padding:24px 24px 40px;line-height:1.65}
+/* ---- Responsive Breakpoints ---- */
+@media(max-width:1040px){.flagship{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-track{flex-direction:column;gap:8px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
+@media(max-width:960px){.topbar-inner{flex-wrap:wrap;padding:10px 16px;min-height:56px}.topbar-actions{margin-left:auto}.menu-btn{display:inline-flex}.pnav{display:none;order:3;flex-direction:column;align-items:stretch;width:100%;max-width:100%;margin:8px 0 4px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);gap:4px;overflow:visible}.topbar.nav-open .pnav{display:flex}.pnav-item{padding:10px 14px;border-radius:9px;font-size:14.5px;min-height:42px;display:flex;align-items:center}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters,.flagship{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:26px}.topbar{max-width:100vw}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}header.page-head{padding:24px 16px 20px}main{padding:16px}.hero{grid-template-columns:1fr;padding:20px 18px}.book{grid-template-columns:1fr;gap:14px}.book-toc{position:static;max-height:none;padding:12px 14px}.toc-drawer>summary{display:flex}.toc-drawer[open]>summary{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}.stats{grid-template-columns:repeat(2,1fr)}.stat+.stat::before{display:none}.stat{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:last-child{grid-column:1/-1;border-bottom:0;border-right:0}.search,.index-filters select{font-size:16px}.search-kbd{display:none}.search-clear{right:12px}.search{padding-right:42px}.flow-hero{padding:20px 16px}.phase{grid-template-columns:36px minmax(0,1fr);gap:11px}.phase-num{width:36px;height:36px;font-size:12.5px}.phase:not(:last-child)::before{left:17px;top:36px}.phase-body{padding:13px 14px}.doc-body{padding:14px 16px 20px;border-radius:var(--r-md)}.entry{padding:16px}.arch-svg-wrap{padding:10px}.back-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px}footer{padding:20px 16px 36px;margin-top:28px}}
+@media(max-width:480px){.topbar .brand-text{font-size:14px}.hero-copy .lead b{font-size:15.5px}.quickstart a{padding:11px 32px 11px 13px}.pill{padding:6px 12px;font-size:12.5px}.entry h3 code{font-size:13.2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+header.doc-head{padding:28px 24px 20px}
+.article{max-width:1132px;margin:22px auto 0;padding:30px 34px 44px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.doc-meta{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:10px 0 4px}
+.doc-meta a{color:var(--accent);font-weight:600}
+.doc-meta a:hover{text-decoration:underline}
+.doc-meta code{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;overflow-wrap:anywhere}
+.article h1{font-size:clamp(22px,3.2vw,28px);margin:10px 0 18px;letter-spacing:-.02em}
+.article h2{font-size:clamp(18px,2.4vw,21px);font-weight:800;margin:34px 0 12px;padding:0 0 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid var(--accent);scroll-margin-top:76px;line-height:1.35}
+.article h3{font-size:16.5px;font-weight:700;margin:24px 0 8px;scroll-margin-top:76px;color:var(--ink)}
+.article h4{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--ink-2)}
+.article p{margin:11px 0;color:var(--ink-2);font-size:15.2px;line-height:1.78}
+.article strong,.article b{color:var(--ink)}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{display:list-item;border:0;padding:4px 0;color:var(--ink-2);font-size:15px;line-height:1.72}
+.article li::marker{color:var(--accent);font-weight:700}
+.article code{font-family:var(--mono);font-size:12.8px;border-radius:5px;padding:1px 6px;background:var(--soft);color:var(--accent);border:1px solid var(--faint);overflow-wrap:anywhere}
+.article pre{background:var(--code-bg);color:var(--code-fg);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:15px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;scrollbar-width:thin}
+.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.8px;line-height:1.62;overflow-wrap:normal;white-space:pre}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:13.8px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.55}
+.article th{background:var(--surface-2);color:var(--ink);font-weight:700;white-space:nowrap}
+.article tr:last-child td{border-bottom:0}
+.article tr:nth-child(even) td{background:rgba(23,32,51,.02)}
+html[data-theme="dark"] .article tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.article blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.article blockquote p{color:inherit;margin:4px 0;font-size:14.5px}
+.article img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;box-shadow:var(--shadow-xs)}
+.article hr{border:0;height:1px;background:var(--line);margin:28px 0}
+.article a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(232,88,12,.35);text-underline-offset:3px}
+.article a:hover{text-decoration-color:var(--accent)}
+.article pre.mermaid{background:#FFFFFF;color:#172033;font-family:inherit;font-size:14px;padding:18px 14px;text-align:center;border:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .article pre.mermaid svg{max-width:100%;height:auto}
-.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
-.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
-.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
-.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
-.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
-.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
-.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
-.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
-<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav></div>
-<header><p class="tag">EvoVerse SDK v1.0.1</p>
+.reading-summary{margin:0 0 24px;padding:16px 20px;background:var(--soft);border:1px solid var(--faint);border-left:4px solid var(--accent);border-radius:var(--r-md);color:var(--ink-2);font-size:15.2px;line-height:1.72}
+.reading-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+.reading-layout-single{display:block;max-width:820px;margin:0 auto}
+.reading-content{min-width:0;max-width:780px}
+.reading-toc{position:sticky;top:74px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px;scrollbar-width:thin}
+.reading-toc .toc-label{display:block;margin:0 0 8px;color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.reading-toc a{display:block;padding:4px 9px;border-radius:7px;color:var(--muted);text-decoration:none;line-height:1.42;overflow-wrap:anywhere}
+.reading-toc a:hover{background:var(--soft);color:var(--accent)}
+.reading-toc a.is-active{background:var(--soft);color:var(--accent);font-weight:700}
+.reading-toc .toc-level-3{padding-left:20px;font-size:12.2px}
+.next-reading{margin:40px 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+.next-reading>small{display:block;margin-bottom:8px;color:var(--muted);font-size:12.5px}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:3px 16px;align-items:center;padding:16px 20px;background:var(--soft);border:1px solid var(--faint);border-radius:var(--r-md);text-decoration:none}
+.next-reading a:hover{border-color:var(--accent);box-shadow:var(--shadow-sm);transform:translateX(2px)}
+.next-reading span{font-size:12px;font-weight:700;color:var(--accent)}
+.next-reading b{grid-column:1;color:var(--ink);font-size:15.5px}
+.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:22px;color:var(--accent)}
+@media(max-width:860px){header.doc-head{padding:20px 16px 16px}.article{margin:0;padding:18px 16px 32px;border-left:0;border-right:0;border-radius:0;box-shadow:none}.reading-summary{margin:0 0 16px;padding:13px 15px;font-size:14.5px}.reading-layout{display:block}.reading-content{max-width:none}.reading-toc{position:static;max-height:none;margin:0 0 18px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r-md)}.reading-toc .toc-label{display:none}.toc-drawer>summary{display:flex}.toc-drawer[open]>summary{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}.reading-toc a{padding:6px 8px;font-size:13.5px}.reading-toc .toc-level-3{padding-left:18px;font-size:12.8px}.article h2{font-size:18.5px;margin-top:26px}.article p,.article li{font-size:15px}.article th{white-space:normal}.next-reading a{padding:14px 16px}}</style></head><body>
+<div class="topbar" id="topbar"><div class="topbar-inner"><a class="brand" href="../../customer-portal.html"><span class="brand-mark"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"></span><span class="brand-text">EvoVerse SDK<small>Docs</small></span></a><nav class="pnav" id="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">教程中心</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">板卡与物料</a><a class="pnav-item" href="../../cli-reference.html">CLI 参考</a><a class="pnav-item" href="../../mcp-reference.html">MCP 工具参考</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">社区</a></nav><div class="topbar-actions"><button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="ic ic-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="icon-btn menu-btn" id="nav-toggle" aria-expanded="false" aria-controls="pnav" aria-label="展开或收起导航菜单"><svg class="ic ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><div class="read-progress" id="read-progress" aria-hidden="true"></div></div>
+<div class="page-head-band"><header class="doc-head"><p class="tag">EvoVerse SDK v1.1.0</p>
 <p class="doc-meta"><a href="../../rk3588-adapter.html">← 返回RK3588 Adapter</a>
 <span>统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。</span>
 <code>rk3588/Platform-Development使用指南.md</code>
-<a href="../../../rk3588/Platform-Development使用指南.md">Markdown 源文件</a></p>
-<h1>RK3588 Platform Development 使用指南</h1></header>
-<main class="article"><p class="reading-summary">统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。</p><div class="reading-layout"><aside class="reading-toc"><strong>本页内容</strong><a class="toc-level-2" href="#1-客户获得什么">1. 客户获得什么</a><a class="toc-level-2" href="#2-workbench-在线路径">2. Workbench 在线路径</a><a class="toc-level-3" href="#2-1-deliver-交付旅程">2.1 Deliver 交付旅程</a><a class="toc-level-3" href="#2-2-soc-应用能力-profile-矩阵">2.2 SoC 应用能力 Profile 矩阵</a><a class="toc-level-3" href="#2-3-能力包导入-capability-pack">2.3 能力包导入（capability pack）</a><a class="toc-level-2" href="#4-手动和离线路径">4. 手动和离线路径</a><a class="toc-level-2" href="#5-ai-模型路径">5. AI 模型路径</a><a class="toc-level-2" href="#6-常见阻断">6. 常见阻断</a><a class="toc-level-2" href="#7-客户不需要的内容">7. 客户不需要的内容</a></aside><div class="reading-content"><blockquote>
+</p>
+<h1>RK3588 Platform Development 使用指南</h1></header></div>
+<main class="article"><p class="reading-summary">统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。</p><div class="reading-layout"><aside class="reading-toc"><strong class="toc-label">本页内容</strong><details class="toc-drawer" open><summary>本页目录</summary><div class="toc-links"><a class="toc-level-2" href="#0-应用开发-板上旅程-2026-12-26-起的当前流程">0. 应用开发：板上旅程（2026-12-26 起的当前流程）</a><a class="toc-level-3" href="#验收应用结果">验收应用结果</a><a class="toc-level-3" href="#按应用生成开发环境">按应用生成开发环境</a><a class="toc-level-3" href="#用工程自己的工具准备依赖">用工程自己的工具准备依赖</a><a class="toc-level-2" href="#1-客户获得什么">1. 客户获得什么</a><a class="toc-level-2" href="#2-rk3588-home">2. RK3588 Home</a><a class="toc-level-3" href="#2-2-soc-应用能力-profile-矩阵">2.2 SoC 应用能力 Profile 矩阵</a><a class="toc-level-3" href="#2-3-能力包导入-capability-pack">2.3 能力包导入（capability pack）</a><a class="toc-level-2" href="#4-手动和离线路径">4. 手动和离线路径</a><a class="toc-level-2" href="#5-ai-模型路径">5. AI 模型路径</a><a class="toc-level-2" href="#6-常见阻断">6. 常见阻断</a><a class="toc-level-2" href="#7-客户不需要的内容">7. 客户不需要的内容</a></div></details></aside><div class="reading-content"><blockquote>
 <p><strong>本页用途</strong>：统一 Platform Release 的 Deliver 交付旅程、SoC Profile 矩阵、在线/离线/无板卡/AI 模型路径与软件/硬件证据边界。</p>
-<p>适用 EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p>v1.0.1 VSIX 已提供下述选板卡入口与 <strong>Deliver</strong> 交付旅程（2.1 节）。第 4 节保留手动部署路径。</p>
+<p>适用 EvoVerse SDK v1.1.0 · 2026-12-30</p>
+<p>v1.1.0 VSIX 已提供下述选板卡入口与 <strong>Deliver</strong> 交付旅程（2.1 节）。第 4 节保留手动部署路径。</p>
+<p><strong>2026-12-26 起，应用开发以第 0 节「板上旅程」为准。</strong> 第 2 节中的绑定环境、App Builder / Model Builder 交叉编译、场景镜像、Profile 生成门控和无板回执属于旧应用路径，已不再推荐并将拆除；Platform Release 的固件物料、烧录与离线导入（第 1、4 节）仍然有效。</p>
 <p>应用工具链增量（新 App Builder、能力 profile 清单、zlib 能力包）经独立签名、不可变的 <strong>Application Toolchain Add-on</strong> 发布（<a href="https://github.com/butonlyif/evoverse-rockchip-platform-release/releases/tag/application-toolchain-2026.11.27-candidate.1">application-toolchain-2026.11.27-candidate.1</a>），绑定已发布 Platform/sysroot 摘要；SDK 侧在平台准备时经信封摘要钉扎 + Ed25519 验签 + 全绑定核对后自动选用。GitHub 为主通道（完整二进制），Gitee 仅提供签名索引与 SHA256SUMS（与 Platform 候选同约定）。</p>
-<p>适用版本：EvoVerse SDK v1.0.1
-当前发布边界：软件资格可在无板卡时完成；烧录、启动、板端运行和 NPU 性能必须使用真实板卡验证。</p>
+<p>适用版本：EvoVerse SDK v1.1.0
+当前发布边界：应用文档与候选可在无板卡时完成；板上构建、测试、部署、运行以及烧录、启动和 NPU 性能必须使用真实板卡验证。</p>
 </blockquote>
+<h2 id="0-应用开发-板上旅程-2026-12-26-起的当前流程">0. 应用开发：板上旅程（2026-12-26 起的当前流程）</h2>
+<p>应用在<strong>目标板上</strong>构建、测试、部署和运行，不再经 Docker App Builder 交叉编译，也不需要先绑定环境或取得环境锁。固件烧录是独立流程（第 4 节），应用流程不烧录、不改基础固件。</p>
+<p><strong>一个工程，三个门禁。</strong> 记录保存在工程 <code>.evoverse/on-board-journey.json</code>，Workbench、CLI、MCP 读取同一份记录：</p>
+<table>
+<thead>
+<tr>
+<th>门禁</th>
+<th>做什么</th>
+<th>通过后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 文档确认</td>
+<td><code>spec.draft</code> 起草应用文档（场景、接口、依赖声明、构建与运行入口、必测项、验收输出），用户亲自在编辑器审阅通知或 RK3588 Workbench 批准（Agent 无批准接口）</td>
+<td>可以生成或修改代码；不写板，环境不另设审批</td>
+</tr>
+<tr>
+<td>② 代码交付</td>
+<td><code>candidate.deliver</code>（<code>filesRoot</code> + <code>files</code>）冻结源码、测试、资源与依赖声明，展示差异</td>
+<td>候选可追溯；交付不代表测试通过或写板授权</td>
+</tr>
+<tr>
+<td>③ 硬件确认</td>
+<td><code>board.survey</code> 勘察后 <code>env.plan</code> 只读给出板端依赖差异与阻塞；用户确认目标板、候选、环境变更与执行阶段后 <code>hardware.confirm</code>，再 <code>run</code></td>
+<td>只执行授权范围：<code>env.apply → app.build → app.test → target.deploy → target.execute</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>编译、板测、入库、部署后运行<strong>分别出回执</strong>。零测试、必测跳过、测试失败都禁止部署；硬件确认本身不是验证通过。</li>
+<li><strong>依赖来自工程</strong>：读取工程原生清单、锁文件、构建脚本，或从场景与验收行为推导，全部写进文档。<code>env.plan</code> 用工程生态自己的解析器对比板上已装版本，只补缺失或不兼容项；可隔离的依赖装到 <code>/data/evoverse/env/&lt;digest&gt;</code>，已兼容则复用。需要系统级安装、提权、驱动或固件更新的项是<strong>阻塞</strong>，不是前置步骤。</li>
+<li><strong>职责</strong>：SDK 管工程、规格版本、候选、用户决策和回执；RK3588 Adapter 依据目标板生成应用环境并在板上构建、测试、部署。普通程序不需要模型、固件计划或场景镜像。</li>
+<li><strong>模型</strong>：已有 <code>.rknn</code> 直接列入候选，并在环境声明运行时（Python <code>rknn-toolkit-lite2</code>，C/C++ <code>librknnrt</code>）；其他格式先在 PC 用官方 RKNN-Toolkit2 转换（<code>rk3588_model_toolkit</code> / <code>rk3588_model_convert</code>）。转换成功不代表推理通过。</li>
+<li><strong>增量</strong>：只改源码时复用已批准文档和环境，重新交付候选并再次确认硬件；只看状态或日志不触发安装、构建或部署。</li>
+<li><strong>无板</strong>：可以完成文档和候选，板上工作记为 <code>NOT_RUN (NO_BOARD)</code>。</li>
+</ul>
+<p>入口：自然语言（Agent 走 <code>rk3588_platform_status</code> → <code>rk3588_app_journey</code>）、Workbench「应用交付」页、CLI <code>evoverse rk3588 journey --step &lt;步骤&gt; --app &lt;应用名&gt; --input &lt;参数 JSON&gt;</code> 与 <code>evoverse rk3588 survey</code>。</p>
+<p><strong>Workbench「应用交付」页</strong>（命令 <code>RK3588: Open Workbench</code>）：顶部是工程概要（当前步骤、目标板、代码是否已交付、板上运行状态）和一句「下一步」提示；下方三张步骤卡片只展开当前步，每步一个主按钮。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>页面上能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 确认应用文档</td>
+<td>「工程文档」列出应用文档（<code>.evoverse/on-board/&lt;应用名&gt;/specification.md</code>）、板卡勘察记录和工程记录，点击在编辑器打开；用表单填写应用名、说明、运行方式、运行入口、必测项、验收输出和依赖，「保存草稿」后勾选「我已审阅文档」再「批准文档」。编译产物等少见字段在「高级」JSON 里补。</td>
+</tr>
+<tr>
+<td>2 交付应用代码</td>
+<td>「高级：源码范围」填源码目录与文件清单（含 <code>requirements.lock</code> 等依赖文件），「交付代码」冻结候选；之后列出文件，点击在编辑器打开。</td>
+</tr>
+<tr>
+<td>3 确认硬件并运行</td>
+<td>「检查板端环境」显示目标板与依赖差异（无需变更 / 需安装 N 项 / 存在阻塞）；勾选确认后「确认硬件」，再「开始运行」；编译、板上测试、部署、运行逐项显示结果。未配置 <code>.evoverse/device-channel.json</code> 时提示先连接板卡。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="验收应用结果">验收应用结果</h3>
+<p>有文件产物时，在文档中写明预期业务值或判定规则，并声明 <code>acceptance.outputs</code>（相对安装目录的固定文件路径数组）和 <code>acceptance.verifier</code>（独立的 <code>verify.py</code> 或 <code>verify.sh</code> 路径）。脚本随候选交付，CMake 工程将构建后的脚本副本列入 artifacts。不要交付预生成的结果。应用成功退出后，SDK 检查每个声明文件是否非空并在本次运行开始后更新，再从安装目录无参数执行校验脚本。脚本应解析实际结果，对照输入独立判断，失败返回非零，不能只检查成功字样。查看 target.execute 的 verification 日志和退出码。未声明的旧项目仍按原退出码及输出片段验收。</p>
+<p>动态库调用可在 environment 中声明 <code>requiredLibraries: ["librknnrt.so"]</code>、<code>requiredTools: ["python3"]</code> 和 <code>requiredSymbols: ["librknnrt.so:rknn_run"]</code>。板测先在应用的库搜索路径中用 ctypes 加载并查找符号。符号存在不能证明结构体布局、函数签名或推理结果正确，仍须按匹配版本头文件和真实输入测试。</p>
+<p><strong>旧工程迁移</strong>：保留源码和历史记录，在原工程重新勘察（<code>survey</code>），按三门从文档确认开始。旧的环境绑定（<code>environment-binding.json</code>）、Docker 构建/无板回执和 <code>SW_CONTAINER_TESTED</code> 不是板上证据，不能复用为候选或硬件确认。<code>rk3588_application_attach</code> / <code>rk3588_application_build</code> 及 CLI <code>app-generate</code> / <code>app-build</code> / <code>app-test</code> 已退役，只返回迁移指引。</p>
+<h3 id="按应用生成开发环境">按应用生成开发环境</h3>
+<p>把当前场景需要的库、插件和命令写入应用文档的 <code>environment</code>。例如，一个读取视频的应用可以声明以下前置条件。</p>
+<pre><code class="language-json">{
+  &quot;pkgConfig&quot;: [&quot;gstreamer-1.0 &gt;= 1.18&quot;],
+  &quot;gstPlugins&quot;: [&quot;videoconvert&quot;],
+  &quot;requiredTools&quot;: [&quot;gst-launch-1.0&quot;]
+}
+</code></pre>
+<ul>
+<li>在 <code>candidate.deliver</code> 的 <code>files</code> 中列出应用根目录的依赖文件。优先使用完整的 pip 格式 <code>requirements.lock</code>。没有锁文件时，合并 <code>requirements.txt</code> 和 <code>pyproject.toml</code> 的静态 <code>[project].dependencies</code>。读取 TOML 需要开发机的 Python 3.11 或以上版本。选用的可选依赖、动态生成的依赖和私有工具生成的清单请先导出为完整锁文件。</li>
+<li>支持包名、版本条件、extras、环境标记和 SHA-256 哈希。清单中不接受嵌套文件、安装选项、路径和 URL，凭据不要写入工程。清单内容与文档不一致时，查看更新后的环境章节，经用户确认再交付。没有清单的小型应用仍可直接声明 <code>python.packages</code>，例如 <code>["numpy==1.26.0"]</code>。</li>
+<li><code>env.plan</code> 只读检查板上的 dpkg 包、命令、库和插件。缺少工具或必要能力时报告阻塞，不自动安装系统包。硬件确认后，pip 在应用虚拟环境解析传递依赖，<code>pip check</code> 检查一致性，<code>pythonInventory</code> 记录实际版本。使用清单的环境复用前核对版本快照。未锁版本的首次安装取决于目标机和可用软件源。</li>
+<li>验收测试仍须覆盖实际导入、插件加载和服务访问。当前不会自动解析任意生态的构建脚本。其他生态可直接使用以下原生工具入口。</li>
+</ul>
+<h3 id="用工程自己的工具准备依赖">用工程自己的工具准备依赖</h3>
+<p>Agent 根据应用场景、工程清单、锁文件及现有开发命令选择原生工具。例如，工程已有负责安装和检查依赖的 Make 目标时，可在文档的 <code>environment</code> 中声明以下内容。目标名和文件名来自该工程。</p>
+<pre><code class="language-json">{
+  &quot;native&quot;: {
+    &quot;files&quot;: [&quot;Makefile&quot;, &quot;deps.lock&quot;],
+    &quot;install&quot;: [[&quot;make&quot;, &quot;deps&quot;]],
+    &quot;verify&quot;: [[&quot;make&quot;, &quot;verify-deps&quot;]]
+  }
+}
+</code></pre>
+<ol>
+<li><code>files</code> 只列安装与复验需要的输入，全部随候选交付。显式交给 native 的 Python 清单不会再由默认 pip 路径处理。每条命令使用参数数组，第一项是工具名。不要传 Shell 命令串、凭据、提权或系统安装命令。需要多步时按顺序列出，优先复用工程已有目标。</li>
+<li><code>env.plan</code> 检查非 root 用户、可用的 Bubblewrap（bwrap 和用户命名空间）及工具。缺少条件时停止该路径。确认前展示命令和输入，不执行工程代码。普通 pip 和 CMake 路径无需新增工具。</li>
+<li>硬件确认后，SDK 把输入放入板上独立目录。工具从该目录运行，在其中按锁文件解析和安装。系统工具目录只读，HOME 与临时文件使用临时空间。允许访问网络，优先使用离线物料。安装命令不得修改交付的清单。工具必须能从隔离环境的 /usr/local/bin、/usr/bin 或 /bin 找到。</li>
+<li><code>verify</code> 在只读安装目录中检查依赖，失败时必须返回非零退出码。请选择能检验依赖树、加载库或运行最小样例的命令。相同输入及命令再次使用时只复验，不重装。失败则停止后续阶段，未验证的新目录不会登记为可复用环境。</li>
+<li>构建、测试和执行使用 <code>EVOVERSE_ENV</code> 指向该目录，并可通过 PATH 查找其 bin 下的程序。特殊加载路径由工程按该变量设置。依赖检查通过不能代替应用测试或硬件验证。</li>
+</ol>
 <h2 id="1-客户获得什么">1. 客户获得什么</h2>
 <p>客户使用签名的 Platform Development Release，不需要取得或克隆 Platform 开发仓库。一个 Release 用同一份 <code>platform-development-release.json</code>（包含描述符、资格状态和 Ed25519 签名）绑定：</p>
 <ul>
 <li>可刷写固件 <code>update.img</code>；</li>
 <li>从同一 rootfs 派生的 sysroot；</li>
-<li>Windows + Docker 使用的 App Builder；</li>
-<li>AI 项目按需使用的 Model Builder；</li>
 <li>源码合规包（含 SBOM、许可证及对应源码）；</li>
 <li>软件、启动和硬件资格状态。</li>
 </ul>
-<p>开发环境是主机全局的（与工程目录无关）：SDK 在本机维护一份环境登记表，每个环境对应一次「Catalog 板卡 × 平台发布」的部署（板卡身份、平台版本、描述符摘要、已下载物料与固件、容器验收回执）。工程通过自己的 <code>.evoverse/environment-binding.json</code> 绑定到其中一个环境——绑定是安装时的快照，重开工程自动复用；绑定指向的环境被移除时按 <code>ENV_BINDING_DANGLING</code> 明确报错，不会静默换环境。多块板卡的环境并存，激活其中一个作为新工程的默认绑定；移除环境按引用计数清理不再被其他环境共享的缓存字节。</p>
-<h2 id="2-workbench-在线路径">2. Workbench 在线路径</h2>
-<h3 id="2-1-deliver-交付旅程">2.1 Deliver 交付旅程</h3>
-<p>RK3588 Workbench 首个标签页是「环境部署」——环境安装与工程目录解耦，未打开任何工程也能完成部署；第二个标签页「应用交付」把从绑定环境到交付的链路呈现为连续步骤。页面始终给出当前步骤、下一步和一个主操作；原先的内部状态、摘要和 Project Explorer 收入页底默认关闭的 <strong>高级详情</strong>。重开 Workbench 不丢失已完成的步骤与回执：</p>
-<blockquote>
-<p>与 <a href="../adapters/RK3588-Adapter使用指南.html">Adapter 使用指南</a> §2 的关系：那是同一 Workbench 的完整九 Tab 清单（Overview/Board/Build/Firmware/Boot/Device Tree/Software/Deliver/Debug）；本文的两标签「环境部署 + 应用交付」是对其中 Deliver 交付旅程一侧的展开叙述，两者是同一界面的不同粒度，不是两套 Workbench。</p>
-</blockquote>
-<ol>
-<li><strong>Environment（环境部署页）</strong> — 选择 Catalog 板卡（module + carrier + revision）、勾选是否使用 AI Model Builder，一键安装：SDK 获取签名描述符、下载物料（含固件备用）并登记环境；容器验收按钮实际运行构建镜像（需要 Docker，不可用时如实标记 USER_ACTION_REQUIRED）。多环境列表支持激活与移除。</li>
-<li><strong>Environment（应用交付页第 1 步）</strong> — 把工程绑定到激活环境（快照写入工程，不重新下载）；绑定后显示环境身份，绑定环境被移除时该步 BLOCKED 并指引重绑。</li>
-<li><strong>Profile</strong> — 从 SoC 能力矩阵（2.2 节）选择应用能力 Profile；非 READY Profile 精确列出缺口与下一步，Generate 按钮不启用。</li>
-<li><strong>Materials</strong> — 物料补全（绑定环境已有物料时直接完成）。进度显示命名文件、已收/总字节数、续传偏移、重试次数与缓存命中标记；可取消并续传。</li>
-<li><strong>Model</strong>（仅 AI Profile 出现）— ONNX→RKNN 转换；非 AI 旅程不出现该步，也不出现任何模型转换或 Rockchip 许可提示。</li>
-<li><strong>Build &amp; package</strong> — 通用旅程一键执行封闭的 <code>generic.app.pipeline</code>（生成 → <code>app.build</code> → <code>package.assemble</code> → <code>package.verify</code>），显示精确产物路径与摘要；AI 旅程走 <code>ai.pipeline.run</code> 七步流水线（需要 Linux Environment Manager 环境锁）。</li>
-<li>
-<p><strong>Deploy</strong> — 软件资格与部署/硬件资格分离：无板卡时保持 <code>NO_BOARD / NOT_RUN</code>；软件完成只由提交的 no-board 回执证明，旅程不会自行推断完成。</p>
-</li>
-<li>
-<p>安装 SDK、RK3588 Adapter，并同步 Catalog。</p>
-</li>
-<li>打开 RK3588 Workbench（无需先创建工程），在「环境部署」页选择板卡与应用类型并安装环境；完成后可关闭 IDE，之后在任意工程目录继续开发。</li>
-<li>打开（或创建）工程，在「应用交付」页点击 <strong>绑定环境</strong>，再选择应用类型，点击当前高亮的 <strong>继续</strong>。绑定零下载；后续步骤使用绑定环境的工具链。</li>
-<li>普通应用自动准备 <code>sysroot + App Builder</code>；AI 应用还会准备 Model Builder，并在需要时取得与平台锁定版本匹配的 RKNN Toolkit2 wheel、rknpu2 头文件和 AArch64 运行库。首次获取前显示许可确认，从官方来源逐项下载并核对大小与 SHA-256。三项厂商材料不进入 EvoVerse 公开包或 Builder 镜像。仅准备非 AI 平台资产时不会获取 RKNN。固件随环境安装一并下载备用，但烧录是独立步骤，不能记为已烧录。
-   下载期间 Workbench 显示工作状态，IDE 通知逐文件显示已下载 MiB 和总大小；App Builder 约 486 MiB。可在通知中取消；若网络持续无数据，下载会超时并从暂存字节续传重试。只有校验通过才写入正式缓存和工程锁。</li>
-<li>页面根据所选 Profile 继续生成并构建。AI 应用只要求应用名称和工作区内 ONNX 路径；前置代码生成把已确认的应用/模型要求冻结到 <code>.evoverse/specifications/application-ai-freeze.json</code>，Workbench 从固定位置读取并通过 Platform Model Builder 执行 <code>model.prepare</code>、<code>model.convert</code>、应用构建和组包。客户页面不要求手工填写 App Source、平台摘要或兼容集；旧手工流水线只保留在 <strong>高级详情</strong> 中用于诊断。
-   通用 C/C++ 工程选择 <strong>generic-cli (CMake)</strong> 模式：<code>app.source</code> 指向含 <code>CMakeLists.txt</code> 的目录，App Builder 在 Linux 容器内用平台锁定的 sysroot 交叉编译，不获取、不挂载、不链接任何 RKNN 材料；产物 ELF 的依赖白名单同样禁止 <code>librknnrt.so</code>。构建请求绑定源码树摘要（<code>sourceDigest</code>）：源码变化后再用同一请求会得到 <code>INPUT_INVALID</code>，必须重新构建。CMake 报错时会点名缺失的目标库（例如 <code>cannot find -l&lt;库&gt;</code> 被解析为结构化 <code>missingDependencies</code>）。能力域 Profile 由 2.2 节矩阵精确门控：<code>network-service</code> 自动选择 POSIX socket 模板；已签名 Add-on 中的 zlib 包准备完成后，<code>compression</code> 自动选择 zlib 模板并以应用私有库构建；<code>cryptography</code> 在 OpenSSL 包发布前保持 <code>NEEDS_PACK</code>；摄像头/ISP、音频、媒体编解码处于 <code>NEEDS_CUSTOM_PLATFORM</code>；ROS 2 与实时 Linux 为 <code>NOT_INSTALLED</code> 集成候选。非 READY Profile 的生成请求按状态拒绝并携带精确缺口，不会静默生成。</li>
-</ol>
-<p>在 Windows 主机上，已校验的 <code>sysroot.tar</code> 保持在 SDK 内容寻址缓存；Builder 在 Linux 容器内解包到 <code>/sysroot</code> 后交叉编译，不要求 Windows 解开 Linux 符号链接。
-6. <strong>组装应用包</strong>。通用包（generic-cli）只包含 <code>application</code>、声明的 <code>resources/</code> 资源和 <code>PACKAGE-MANIFEST.json</code>；组包前 Builder 用同源 sysroot 证明 ELF 每个动态依赖在目标平台上存在，并把平台提供的依赖与 sysroot 身份记入 manifest。普通包不含模型或 RKNN runtime。<strong>验证应用包</strong> 先只读检查包内全部成员（链接、设备节点、越界路径在解包前拒绝），再解包复验逐文件摘要、ELF 架构/loader、许可证分类和 <code>hardwareRuntime: NOT_RUN</code>。AI 包（含 <code>model.rknn</code>、<code>prep-config.json</code>、<code>librknnrt.so</code>）沿用原有路径。
-7. 有板卡后按对应板卡的烧录说明操作，验证板卡身份后再执行 <strong>部署并运行</strong>。
-8. 使用 <strong>查看证据</strong> 区分软件、烧录、启动、板端执行和 NPU 性能状态。</p>
-<p>当前 WS-E2 + RK3588J EVM 修订版 1 的候选包位于 <a href="https://github.com/butonlyif/evoverse-rockchip-platform-release/releases/tag/platform-development-2026.11.24-candidate.1">Platform Release</a>：<code>update.img</code> 是固件，<code>sysroot.tar</code> 和 <code>app-builder.tar</code> 是 App SDK 物料，<code>model-builder.tar</code> 是 AI 构建物料；文件名不含板卡名，目标身份由签名描述符绑定。</p>
-<p>下载采用内容寻址缓存并复验大小和 SHA-256。缓存命中不等于板卡已烧录或已启动。</p>
+<p>开发环境是主机全局的（与工程目录无关）：SDK 在本机维护一份环境登记表，每个环境对应一次「Catalog 板卡 × 平台发布」的部署（板卡身份、平台版本、描述符摘要、已下载物料与固件）。多块板卡的环境并存，激活其中一个作为默认环境；移除环境按引用计数清理不再被其他环境共享的缓存字节。查询与清理用 <code>platform.env.list</code> / <code>select</code> / <code>remove</code>。固件烧录是独立流程（第 4 节）；应用开发不需要绑定环境（第 0 节）。</p>
+<h2 id="2-rk3588-home">2. RK3588 Home</h2>
+<p>在 Home 查看文档、代码与上板测试状态。在对话中请求只读勘察，再核对环境差异和目标，按第 0 节确认。以下 Profile 和能力包用于解释历史记录。</p>
 <h3 id="2-2-soc-应用能力-profile-矩阵">2.2 SoC 应用能力 Profile 矩阵</h3>
 <p><code>platform.status</code> 以<strong>封闭矩阵</strong>评估每个应用能力 Profile 的就绪状态——状态由签名描述符、内容寻址缓存与已验证厂商材料的<strong>事实</strong>投影而来，页面与生成器从不自行推断就绪。非 READY Profile 的生成请求按状态精确拒绝（携带缺口清单），不会静默生成：</p>
 <table>
@@ -289,8 +524,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <li>ONNX 检查、量化、RKNN 转换和 host simulator 对照；</li>
 <li>Application Package 组装与静态验证。</li>
 </ul>
-<p>完成后状态应为 <code>WAITING_FOR_BOARD</code>。以下事实必须保持 <code>NOT_RUN / NO_BOARD</code>：板卡发现、烧录、启动、目标部署、目标执行、NPU 执行和硬件性能。</p>
-<p>Deliver 旅程的 <strong>Deploy</strong> 步骤对无板卡客户保持等待/阻塞并显示 <code>NO_BOARD</code>：软件完成（<code>softwareComplete</code>）只由提交的 no-board 回执证明，缺失回执时旅程不会自行推断完成；AI 旅程的 <code>ai.pipeline.run</code> 七步流水线需要 Linux Environment Manager 环境锁，Windows 无管理器主机上以类型化错误如实拒绝。</p>
+<p>无板时 <code>hardware.confirm</code> 不执行，不写板。以下事实必须保持 <code>NOT_RUN / NO_BOARD</code>：板卡发现、烧录、启动、板上构建与测试、目标部署、目标执行、NPU 执行和硬件性能；应用文档和候选仍可完成（第 0 节）。</p>
 <h2 id="4-手动和离线路径">4. 手动和离线路径</h2>
 <p>在线渠道、企业镜像和离线介质必须携带同一份签名 manifest 和相同资产摘要。</p>
 <ol>
@@ -303,24 +537,24 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </ol>
 <p>手动烧录必须使用 Release 随附的烧录说明和该板卡对应的工具。烧录前再次核对 module、carrier、board revision、固件摘要和资格状态。<code>UNQUALIFIED_NO_BOOT</code> 只允许下载和工程准备，不代表客户可以把它当成已验证量产镜像。</p>
 <h2 id="5-ai-模型路径">5. AI 模型路径</h2>
-<p>Model Builder 负责 ONNX 检查、量化、ONNX→RKNN 转换和 host simulator；App Builder 负责编译调用 RKNN Runtime/MPP/RGA 的 AArch64 应用。两者由同一 Platform manifest 绑定 Toolkit、Runtime、driver ABI 和目标 NPU。</p>
-<p>host simulator 通过不等于真实 NPU 通过。最终精度、性能、内存、温度和稳定性必须在真实 RK3588 上记录独立证据。</p>
+<p>已有 <code>.rknn</code> 直接列入候选并在应用文档中声明运行时（第 0 节）；其他格式先在 PC 用官方 RKNN-Toolkit2 转换（<code>rk3588_model_toolkit</code> / <code>rk3588_model_convert</code>，headless <code>model.toolkit</code> / <code>model.convert</code>），需要主机 Python 环境中已安装 Toolkit2。</p>
+<p>转换成功不等于真实 NPU 通过。最终精度、性能、内存、温度和稳定性必须在真实 RK3588 上记录独立证据。</p>
 <h2 id="6-常见阻断">6. 常见阻断</h2>
 <ul>
 <li><code>PLATFORM_DESCRIPTOR_UNREADABLE</code>：描述符缺失、不是合法 JSON 或无法读取。</li>
 <li><code>ENV_BINDING_MISSING</code>：工程尚未绑定环境；在「应用交付」页点击 <strong>绑定环境</strong>（绑定激活环境，零下载）。</li>
-<li><code>ENV_BINDING_DANGLING</code>：绑定的环境已从登记表移除或不匹配；重新绑定其他环境，或到「环境部署」页重装。</li>
+<li><code>ENV_BINDING_DANGLING</code>：绑定的环境已从登记表移除或不匹配；重新绑定其他环境，或在对话中核对目标与环境差异。</li>
 <li><code>PLATFORM_ENV_NOT_INSTALLED</code>：请求的环境 envId 不存在；以「环境部署」页列表为准。</li>
 <li><code>PLATFORM_MATERIALS_MISSING</code>：缓存资产不完整；重新安装环境或重新导入离线资产。</li>
 <li><code>PLATFORM_VENDOR_DIGEST_MISMATCH</code>：本机 RKNN 文件与锁定摘要不符；检查来源和版本后移走损坏缓存，再重新准备。</li>
-<li><code>PLATFORM_RESTRICTED_MATERIALS_REQUIRED</code>：App/Model Builder 需要三项 RKNN 材料；在 <strong>本地准备平台</strong> 中勾选 <strong>AI Model Builder</strong> 后重试。</li>
+<li><code>PLATFORM_RESTRICTED_MATERIALS_REQUIRED</code>：平台准备需要三项 RKNN 材料；在 <strong>本地准备平台</strong> 时选择 <code>model-builder</code> 角色并提供离线材料目录（第 4 节）后重试。</li>
 <li><code>NEEDS_CUSTOM_PLATFORM:&lt;profile&gt;</code>：该能力域（摄像头/ISP、音频、媒体编解码）需要平台定制构建——内核驱动、设备树或设备证据，当前发布未携带；需平台方逐项验证后开放。</li>
 <li><code>GENERIC_APP_PROFILE_NEEDS_PACK:&lt;profile&gt;</code>：该域（压缩/加解密）只缺 sysroot 服务；导入对应能力包（2.3 节）或申请定制平台。</li>
 <li><code>GENERIC_APP_PROFILE_NOT_INSTALLED:&lt;profile&gt;</code>：ROS 2 / 实时 Linux 为已声明的集成候选，本批未安装；启用需要单独验证的 pack。</li>
 <li><code>PLATFORM_PREPARE_BUSY</code>：同一工程同时只允许一个平台准备运行；等待其完成或先取消。</li>
 <li><code>GENERIC_APP_PROFILE_UNKNOWN:&lt;id&gt;</code>：请求的 Profile 不在当前平台状态矩阵内（封闭集合）。</li>
 <li><code>INPUT_INVALID</code>（<code>app.source</code> 摘要不匹配）：工程源码在上次构建后发生变化，旧构建回执已失效；重新发起构建即可。</li>
-<li><code>WAITING_FOR_BOARD</code>：软件阶段已完成，等待真实板卡，不是失败。</li>
+<li><code>NOT_RUN (NO_BOARD)</code>：无板卡时板上阶段未执行，不是失败；板卡到货后经 <code>hardware.confirm</code> 继续。</li>
 <li><code>UNQUALIFIED_NO_BOOT</code>：固件尚无真实启动资格，不得声明烧录/启动 PASS。</li>
 </ul>
 <h2 id="7-客户不需要的内容">7. 客户不需要的内容</h2>
@@ -328,4 +562,133 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <footer>高级参考用于按需查询；设计记录、发布流程、审计报告和未来规划不属于客户操作入口。</footer>
 
 
+<button type="button" class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
+<script>
+(function(){
+  var bar=document.getElementById('topbar'),navBtn=document.getElementById('nav-toggle'),nav=document.getElementById('pnav');
+  if(bar&&navBtn&&nav){
+    function setNav(open){bar.classList.toggle('nav-open',open);navBtn.setAttribute('aria-expanded',open?'true':'false');}
+    navBtn.addEventListener('click',function(e){e.stopPropagation();setNav(!bar.classList.contains('nav-open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false);});
+    document.addEventListener('click',function(e){if(bar.classList.contains('nav-open')&&!bar.contains(e.target))setNav(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+  }
+  var themeBtn=document.getElementById('theme-toggle');
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try{localStorage.setItem('evoverse-theme',next);}catch(e){}
+    });
+  }
+  var prog=document.getElementById('read-progress'),backTop=document.getElementById('back-top');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.width=(h>0?Math.min(100,Math.max(0,(y/h)*100)):0)+'%';
+    if(backTop)backTop.classList.toggle('show',y>360);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  onScroll();
+  if(backTop)backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var mq=window.matchMedia?window.matchMedia('(max-width:860px)'):null;
+  var drawers=document.querySelectorAll('details.toc-drawer');
+  function syncDrawers(){if(!mq)return;drawers.forEach(function(d){d.open=!mq.matches;});}
+  syncDrawers();
+  if(mq){if(mq.addEventListener)mq.addEventListener('change',syncDrawers);else if(mq.addListener)mq.addListener(syncDrawers);}
+  drawers.forEach(function(d){
+    d.addEventListener('click',function(e){if(mq&&mq.matches&&e.target.closest('a'))d.open=false;});
+  });
+  document.querySelectorAll('.article table, .doc-body table').forEach(function(tbl){
+    if(tbl.parentElement&&tbl.parentElement.classList.contains('table-wrap'))return;
+    var wrap=document.createElement('div');wrap.className='table-wrap';
+    tbl.parentNode.insertBefore(wrap,tbl);wrap.appendChild(tbl);
+  });
+  var COPY="复制",COPIED="已复制",FAILED="复制失败";
+  document.querySelectorAll('.article pre, .doc-body pre, .entry pre').forEach(function(pre){
+    if(pre.classList.contains('mermaid')||pre.closest('.trae-prompt')||pre.parentElement.classList.contains('code-wrap'))return;
+    var wrap=document.createElement('div');wrap.className='code-wrap';
+    var btn=document.createElement('button');btn.type='button';btn.className='code-copy';btn.textContent=COPY;
+    btn.addEventListener('click',async function(){
+      var code=pre.querySelector('code');var txt=code?code.textContent:pre.textContent;
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);}
+        else{var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+        btn.textContent=COPIED;btn.classList.add('ok');
+      }catch(_){btn.textContent=FAILED;}
+      setTimeout(function(){btn.textContent=COPY;btn.classList.remove('ok');},1400);
+    });
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);wrap.appendChild(btn);
+  });
+  var tocLinks=Array.from(document.querySelectorAll('.reading-toc a[href^="#"], .book-toc a[href^="#"]'));
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    var targets=tocLinks.map(function(a){var id=decodeURIComponent(a.getAttribute('href').slice(1));return{a:a,el:document.getElementById(id)};}).filter(function(x){return x.el;});
+    var activeId=null;
+    function setActive(id){
+      if(id===activeId)return;activeId=id;
+      targets.forEach(function(x){x.a.classList.toggle('is-active',x.el.id===id);});
+    }
+    var obs=new IntersectionObserver(function(entries){
+      var visible=entries.filter(function(en){return en.isIntersecting;}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top;});
+      if(visible.length)setActive(visible[0].target.id);
+    },{rootMargin:'-72px 0px -65% 0px',threshold:[0,1]});
+    targets.forEach(function(x){obs.observe(x.el);});
+  }
+  var input=document.getElementById('search');
+  if(input){
+    var clearBtn=document.getElementById('search-clear');
+    var statusEl=document.getElementById('search-status');
+    var emptyEl=document.getElementById('search-empty');
+    var indexDetails=document.querySelector('.document-index details');
+    var prevOpen=indexDetails?indexDetails.open:false;
+    var wasSearching=false;
+    var COUNT_TPL="找到 {count} 项匹配内容";
+    function applySearch(){
+      var q=input.value.trim().toLowerCase();
+      if(clearBtn)clearBtn.classList.toggle('show',!!q);
+      var items=document.querySelectorAll('[data-search]');
+      var matches=0;
+      items.forEach(function(el){
+        var hit=!q||el.dataset.search.toLowerCase().includes(q);
+        el.classList.toggle('hidden',!hit);
+        if(q&&hit&&!el.classList.contains('sect')&&!el.classList.contains('stats')&&!el.classList.contains('hero')&&!el.classList.contains('flow-hero'))matches++;
+      });
+      if(indexDetails){
+        if(q&&!wasSearching){prevOpen=indexDetails.open;indexDetails.open=true;}
+        else if(!q&&wasSearching){indexDetails.open=prevOpen;}
+        wasSearching=!!q;
+      }
+      document.querySelectorAll('main .group').forEach(function(sec){
+        var scoped=sec.querySelectorAll('[data-search]');
+        if(!scoped.length)return;
+        var any=Array.from(scoped).some(function(el){return !el.classList.contains('hidden');});
+        sec.classList.toggle('search-group-empty',!!q&&!any);
+      });
+      document.querySelectorAll('main .flagship, main .journey').forEach(function(sec){
+        var scoped=sec.querySelectorAll('[data-search]');
+        if(!scoped.length)return;
+        var any=Array.from(scoped).some(function(el){return !el.classList.contains('hidden');});
+        sec.classList.toggle('search-group-empty',!!q&&!any);
+      });
+      if(statusEl){
+        if(q){statusEl.textContent=COUNT_TPL.replace('{count}',String(matches));statusEl.classList.add('show');}
+        else{statusEl.textContent='';statusEl.classList.remove('show');}
+      }
+      if(emptyEl)emptyEl.classList.toggle('show',!!q&&matches===0);
+    }
+    input.addEventListener('input',applySearch);
+    if(clearBtn)clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        var tag=(document.activeElement&&document.activeElement.tagName)||'';
+        if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){e.preventDefault();input.focus();input.select();}
+      }else if(e.key==='Escape'&&document.activeElement===input&&input.value){
+        input.value='';applySearch();
+      }
+    });
+  }
+})();
+</script>
 </body></html>

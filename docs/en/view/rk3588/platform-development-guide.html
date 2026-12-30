@@ -1,207 +1,417 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RK3588 Platform Development Guide</title>
-<style>:root{--bg:#F2F5F8;--panel:#fff;--ink:#1C2437;--ink-2:#3E4A62;--muted:#69748A;--line:#D4DAE2;--accent:#E8580C;--accent-hover:#F58444;--soft:#FFF0E8;--faint:#FED7BE}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+<script>(function(){try{var t=localStorage.getItem('evoverse-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>:root{--bg:#F4F6FA;--panel:#FFFFFF;--surface-2:#EEF2F7;--ink:#172033;--ink-2:#36425A;--muted:#62708A;--line:rgba(23,32,51,.10);--line-strong:rgba(23,32,51,.17);--accent:#E8580C;--accent-hover:#D14B06;--accent-light:#F58444;--soft:#FFF3EC;--faint:#FDD7C0;--code-bg:#111827;--code-fg:#E5ECF6;--topbar-bg:rgba(20,27,42,.94);--shadow-xs:0 1px 2px rgba(15,23,42,.04);--shadow-sm:0 2px 6px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.03);--shadow-md:0 12px 30px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);--r-sm:8px;--r-md:12px;--r-lg:16px;--mono:"JetBrains Mono","Cascadia Code","SFMono-Regular",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[data-theme="dark"]{--bg:#0C121E;--panel:#141C2B;--surface-2:#1C2639;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#8FA0BC;--line:rgba(226,232,240,.10);--line-strong:rgba(226,232,240,.18);--accent:#F06A24;--accent-hover:#F58444;--accent-light:#FAA678;--soft:rgba(232,88,12,.14);--faint:rgba(232,88,12,.34);--code-bg:#080D17;--code-fg:#E2E8F0;--topbar-bg:rgba(10,15,26,.94);--shadow-xs:0 1px 2px rgba(0,0,0,.3);--shadow-sm:0 2px 8px rgba(0,0,0,.28);--shadow-md:0 14px 34px rgba(0,0,0,.42)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.72 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;background:var(--ink);box-shadow:0 4px 18px rgba(28,36,55,.18)}
-.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
-.topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
-.topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
-.pnav-item:hover{border-color:var(--accent-hover);color:#fff}
-.pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
-header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
-.group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
-.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
-.pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
+a{color:var(--ink);text-decoration:none;transition:color .16s ease,border-color .16s ease,background-color .16s ease,transform .16s ease,box-shadow .16s ease}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- Topbar ---- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--topbar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 4px 20px rgba(10,15,26,.18)}
+.topbar-inner{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 22px;min-height:58px}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.12;flex:none;white-space:nowrap}
+.topbar .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden;flex:none}
+.topbar .brand-mark img{width:26px;height:26px;object-fit:contain;display:block}
+.topbar .brand-text{font-size:15px;letter-spacing:-.01em}
+.topbar .brand small{display:block;font-weight:500;font-size:9.5px;opacity:.68;letter-spacing:.16em;text-transform:uppercase;margin-top:1px}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pnav::-webkit-scrollbar{display:none}
+.pnav-item{padding:6px 11px;border-radius:999px;color:rgba(255,255,255,.78);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid transparent;line-height:1.35}
+.pnav-item:hover{color:#fff;background:rgba(255,255,255,.09)}
+.pnav-item.on{background:var(--accent);color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(232,88,12,.38)}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);cursor:pointer;padding:0;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icon-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.menu-btn{display:none}
+.ic-close,.ic-sun{display:none}
+html[data-theme="dark"] .ic-moon{display:none}
+html[data-theme="dark"] .ic-sun{display:block}
+.topbar.nav-open .ic-menu{display:none}
+.topbar.nav-open .ic-close{display:block}
+.read-progress{height:2px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .08s linear;position:absolute;left:0;bottom:0}
+/* ---- Page Frame & Atmospheric Header ---- */
+.page-head-band{background:radial-gradient(ellipse 68% 90% at 88% -15%,rgba(232,88,12,.11),transparent 62%),radial-gradient(ellipse 52% 80% at 6% 105%,rgba(28,36,55,.06),transparent 60%),var(--panel);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .page-head-band{background:radial-gradient(ellipse 68% 90% at 88% -15%,rgba(232,88,12,.18),transparent 62%),radial-gradient(ellipse 52% 80% at 6% 105%,rgba(59,130,246,.08),transparent 60%),var(--panel)}
+header,main,footer{max-width:1180px;margin:auto;padding:24px}
+header.page-head{padding:36px 24px 28px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.18;margin:10px 0 8px;color:var(--ink)}
+h2{margin:0 0 10px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+p{color:var(--muted)}
+header.page-head>.lead-desc{margin:0 0 18px;font-size:15.5px;line-height:1.68;max-width:780px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:6px;margin:0;padding:3px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--faint);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.02em}
+/* ---- Search ---- */
+.search-wrap{position:relative;max-width:680px;margin-top:4px}
+.search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search{width:100%;padding:13px 72px 13px 44px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;box-shadow:var(--shadow-sm);transition:border-color .16s ease,box-shadow .16s ease}
+.search::placeholder{color:var(--muted);opacity:.85}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(232,88,12,.14),var(--shadow-sm)}
+.search-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:4px 7px;pointer-events:none}
+.search-clear{position:absolute;right:38px;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);cursor:pointer;font-size:14px;line-height:1}
+.search-clear:hover{background:var(--accent);color:#fff}
+.search-clear.show{display:inline-flex}
+.search-status{display:none;margin:10px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
+.search-status.show{display:block}
+.search-empty{display:none;text-align:center;padding:40px 24px;margin:20px 0;background:var(--panel);border:1px dashed var(--line-strong);border-radius:var(--r-lg)}
+.search-empty.show{display:block}
+.search-empty b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.search-empty span{font-size:13.5px;color:var(--muted)}
+.search-group-empty{display:none!important}
+/* ---- Hero ---- */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;margin:6px 0 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent 85%)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hero-copy .tag{align-self:flex-start}
+.hero-copy .lead{margin:0;color:var(--ink-2);font-size:15px;line-height:1.78}
+.hero-copy .lead b{color:var(--ink);font-size:17px;display:block;margin-bottom:6px;letter-spacing:-.01em}
+.quickstart{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.quickstart li{border:0;padding:0;display:block}
+.quickstart a{display:flex;flex-direction:column;gap:3px;background:var(--soft);border:1px solid var(--faint);border-radius:var(--r-md);padding:12px 16px;position:relative;padding-right:34px}
+.quickstart a::after{content:"→";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;transition:transform .16s ease}
+.quickstart a:hover{border-color:var(--accent);box-shadow:var(--shadow-xs);transform:translateX(2px)}
+.quickstart a:hover::after{transform:translateY(-50%) translateX(3px)}
+.quickstart b{color:var(--accent);font-size:14px}
+.quickstart span{color:var(--ink-2);font-size:12.8px;line-height:1.48}
+/* ---- Stats Strip ---- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-xs);overflow:hidden}
+.stat{padding:18px 12px;text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.15;letter-spacing:-.02em}
+.stat span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:500}
+/* ---- Sections & Grids ---- */
+.sect{margin:40px 0 12px}
+.sect .eyebrow2{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sect .eyebrow2::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px}
+.sect h2{margin:0 0 6px;font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em}
+.sect>p:not(.eyebrow2){margin:0;color:var(--muted);max-width:860px}
+.arch-svg-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:16px;box-shadow:var(--shadow-xs);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.arch-svg{display:block;width:100%;min-width:600px;height:auto}
+html[data-theme="dark"] .arch-svg-wrap{background:#E8EDF5}
+.flagship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.flag{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.flag:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--faint);border-top-color:var(--accent)}
+.flag h3{margin:0;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.flag p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.62}
+.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
+.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 9px;font-size:11.5px;font-family:var(--sans);font-weight:500;color:var(--ink-2)}
+.flag .cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--accent);border-radius:9px;padding:8px 16px;font-weight:600;font-size:13.5px;box-shadow:0 2px 8px rgba(232,88,12,.26)}
+.flag .cta:hover{background:var(--accent-hover);color:#fff;transform:translateX(2px)}
+/* ---- Journey Timeline ---- */
+.journey{margin-top:18px}
+.phase{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;position:relative;padding-bottom:18px}
+.phase:not(:last-child)::before{content:"";position:absolute;left:22px;top:46px;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--faint))}
+.phase-num{width:46px;height:46px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font:800 14px/1 var(--mono);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg);position:relative;z-index:1}
+.phase-body{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 18px;box-shadow:var(--shadow-xs)}
+.phase-body h3{margin:0 0 3px;font-size:16px;color:var(--ink)}
+.phase-body p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.pill:hover{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+/* ---- Cards & Groups ---- */
+.group{margin:34px 0}
+.group>h2{font-size:clamp(19px,2.4vw,22px);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.group>p{margin:-4px 0 14px;font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs)}
+.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.outcome{background:var(--soft);padding:10px;border-radius:var(--r-sm)}
+ol{padding:0;list-style:none}
+li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+li span{color:var(--muted)}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.doc,.pcard{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-xs);position:relative;overflow:hidden;min-width:0}
+.doc span,.pcard>span{font-weight:700;font-size:14.8px;color:var(--ink);line-height:1.4}
+.doc small,.pcard small{color:var(--muted);font-size:13px;line-height:1.55;margin-top:2px}
+.doc:hover,.pcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.doc:hover span,.pcard:hover>span{color:var(--accent)}
+.pcard{padding:20px}
+.pcard::after{content:"→";position:absolute;right:16px;top:18px;color:var(--muted);font-size:14px;transition:transform .16s ease,color .16s ease}
+.pcard:hover::after{color:var(--accent);transform:translateX(3px)}
+.pcard>span{padding-right:22px}
+.pcard-count{margin-top:auto!important;padding-top:10px;color:var(--accent)!important;font-weight:700;font-size:12px!important;display:inline-flex;align-items:center;gap:4px}
+.chip{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:5px;padding:1px 7px;margin-bottom:4px}
+/* ---- Public Index ---- */
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:0 20px;box-shadow:var(--shadow-xs)}
+.document-index summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--accent);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px}
+.document-index summary::-webkit-details-marker{display:none}
+.document-index summary::after{content:"+";font:700 18px/1 var(--mono);width:26px;height:26px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center}
+.document-index details[open] summary::after{content:"−"}
+.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.index-filters select{min-width:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.index-filters select:focus{outline:none;border-color:var(--accent)}
+.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 20px}
+.index-entry{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg)}
+.index-entry:hover{border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow-xs)}
+.index-entry>b{color:var(--ink);font-size:14.2px}
+.index-entry:hover>b{color:var(--accent)}
+.index-entry>span{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.index-entry>p{grid-column:1/-1;margin:0;font-size:13px;line-height:1.52}
+.index-entry>small{grid-column:1/-1;color:var(--accent)}
+/* ---- Arch boxes & Tool cards ---- */
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
-.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-.arch-tier b,.arch-box b{font-size:14px}.arch-tier b{color:var(--accent)}
-.arch-tier span,.arch-box small{color:var(--muted);font-size:13px}
-.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:28px}
-.arch-box{margin-left:28px}.arch-box:hover{border-color:var(--accent)}
+.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-xs)}
+.arch-tier b,.arch-box b{font-size:14.5px;color:var(--ink)}
+.arch-tier b{color:var(--accent)}
+.arch-tier span,.arch-box small{color:var(--muted);font-size:13.2px;line-height:1.58}
+.arch-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.arch-box{border-top:3px solid var(--accent)}
+.arch-box:hover{border-color:var(--accent)}
 .arch-more{font-size:13px}.arch-more a{color:var(--accent)}
-.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.pipeline-stage{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px}.pipeline-stage b{font-size:14px}.pipeline-stage small,.evidence{color:var(--muted);font-size:13px}.evidence{display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 8px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.tool-card code{color:var(--accent);font-weight:700}.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
-.hidden{display:none}footer{color:var(--muted);font-size:13px}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:22px 24px;margin:26px 0 6px}
-.hero-copy p{margin:6px 0}.hero-copy .lead{color:var(--ink-2);font-size:15px}
-.quickstart{display:flex;flex-direction:column;gap:8px;margin:0}
-.quickstart a{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1px solid var(--faint);border-radius:10px;padding:10px 14px}
-.quickstart a:hover{border-color:var(--accent)}
-.quickstart b{color:var(--accent);font-size:14px}
-.quickstart span{color:var(--muted);font-size:13px}
-.book{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
-.book-toc{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px}
-.book-toc h4{margin:12px 0 4px;font-size:12px;color:var(--accent);letter-spacing:.06em}
-.book-toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--ink-2)}
+/* ---- Tutorials Pipeline ---- */
+.pipeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:18px 0}
+.pipeline-stage{display:flex;flex-direction:column;gap:7px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-xs)}
+.pipeline-stage:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.pipeline-stage b{font-size:14.2px;line-height:1.38;color:var(--ink)}
+.pipeline-stage:hover b{color:var(--accent)}
+.pipeline-stage small{color:var(--muted);font-size:12.8px;line-height:1.5}
+.evidence{align-self:flex-start;display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 9px;color:var(--accent);font:700 11px/1.3 var(--mono)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow-xs)}
+.tool-card code{color:var(--accent);font-weight:700;font-family:var(--mono)}
+.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
+.hidden{display:none!important}
+/* ---- Book Layout (CLI / MCP / Skills) ---- */
+.book{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.book-toc{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;font-size:13px;box-shadow:var(--shadow-xs);scrollbar-width:thin}
+.toc-drawer>summary{display:none;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent);list-style:none;align-items:center;justify-content:space-between}
+.toc-drawer>summary::-webkit-details-marker{display:none}
+.toc-drawer>summary::after{content:"▾";font-size:12px;transition:transform .16s ease}
+.toc-drawer[open]>summary::after{transform:rotate(180deg)}
+.book-toc h4{margin:14px 0 5px;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.book-toc h4:first-child{margin-top:2px}
+.book-toc a{display:block;padding:5px 9px;border-radius:7px;color:var(--ink-2);font-size:12.8px;line-height:1.4;overflow-wrap:anywhere}
 .book-toc a:hover{background:var(--soft);color:var(--accent)}
-.book-main h2.entry-group{margin:26px 0 12px;font-size:20px;border-bottom:2px solid var(--faint);padding-bottom:6px}
-.entry{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 14px;scroll-margin-top:84px}
-.entry h3{margin:0 0 8px;font-size:17px}
-.entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
-.entry>p{margin:0 0 4px}
-.entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
-.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
-.doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
-.doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.doc-body th{background:var(--soft)}
-.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:0 5px;font-family:Consolas,"Courier New",monospace;font-size:13px}
-.doc-body pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto}
-.doc-body pre code{background:none;border:none;color:inherit;padding:0}
-.doc-body blockquote{border-left:4px solid var(--accent);margin:10px 0;padding:4px 14px;background:var(--soft);border-radius:0 8px 8px 0}
-.doc-body ul,.doc-body ol{padding-left:22px;margin:8px 0}
-.doc-body li{display:list-item;border-top:none;padding:2px 0}
+.book-toc a.is-active{background:var(--soft);color:var(--accent);font-weight:700}
+.book-main{min-width:0}
+.book-main h2.entry-group{margin:28px 0 12px;font-size:20px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.book-main h2.entry-group:first-child{margin-top:0}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 22px;margin:0 0 14px;scroll-margin-top:76px;box-shadow:var(--shadow-xs);min-width:0}
+.entry h3{margin:0 0 8px;font-size:16.5px;overflow-wrap:anywhere}
+.entry h3 code{color:var(--accent);font-family:var(--mono);background:var(--soft);border:1px solid var(--faint);border-radius:6px;padding:2px 8px;font-size:14.5px}
+.entry>p{margin:0 0 6px;color:var(--ink-2);font-size:14px}
+.entry pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:12.5px/1.6 var(--mono);margin:12px 0 0;white-space:pre;border:1px solid rgba(255,255,255,.06)}
+.entry .doc-body{border:0;padding:12px 0 0;background:transparent;box-shadow:none}
+/* ---- Inline Doc Body (Boards / Skills) ---- */
+.doc-body{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 28px 26px;box-shadow:var(--shadow-xs)}
+.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:26px;padding-bottom:6px;border-bottom:1px solid var(--line)}.doc-body h3{font-size:16px}
+.doc-body table{border-collapse:collapse;width:100%;margin:0;font-size:14px}
+.doc-body th,.doc-body td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--surface-2);font-weight:700;color:var(--ink)}
+.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;font-family:var(--mono);font-size:12.8px;color:var(--accent)}
+.doc-body pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.doc-body pre code{background:none;border:none;color:inherit;padding:0;font-size:12.6px;line-height:1.6}
+.doc-body blockquote{border-left:4px solid var(--accent);margin:14px 0;padding:10px 16px;background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.doc-body ul,.doc-body ol{padding-left:24px;margin:10px 0}
+.doc-body li{display:list-item;border-top:none;padding:3px 0;color:var(--ink-2)}
 .doc-body a{color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 6px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
-.stat span{color:var(--muted);font-size:12.5px}
-.sect{margin:34px 0 10px}
-.sect .eyebrow2{margin:0 0 2px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em}
-.sect h2{margin:0}
-.arch-svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-top:14px}
-.flagship{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.flag{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:20px 22px}
-.flag h3{margin:0;font-size:19px}
-.flag p{margin:0;color:var(--muted)}
-.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
-.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink-2)}
-.flag .cta{margin-top:auto;align-self:flex-start;color:#fff;background:var(--accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}
-.flag .cta:hover{background:var(--accent-hover)}
-.journey{margin-top:14px}
-.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:18px}
-.phase:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--faint)}
-.phase-num{width:44px;height:44px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
-.phase-body h3{margin:2px 0 4px;font-size:16px}
-.phase-body p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
-.pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
-.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
-.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
-.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+/* ---- Shared Code/Table Wrappers & Back-to-Top ---- */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.code-wrap{position:relative;margin:14px 0}
+.code-wrap pre{margin:0!important;padding-right:64px!important}
+.code-copy{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font:600 11.5px/1.2 var(--sans);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.code-copy:hover,.code-copy.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.back-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;width:42px;height:42px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---- RK3588 Flow Banner ---- */
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;margin:6px 0 22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.flow-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent 80%)}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 6px;font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:14.8px;max-width:780px;overflow-wrap:anywhere}
 .flow-track{display:flex;align-items:stretch;gap:0}
-.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
-.flow-done{border-top:4px solid var(--accent)}
-.flow-planned{border-top:4px solid var(--muted)}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 13px 13px;display:flex;flex-direction:column;gap:6px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.flow-stage:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow-sm)}
+.flow-done{border-top:3px solid var(--accent)}
+.flow-planned{border-top:3px solid var(--muted)}
 .flow-head{display:flex;align-items:center;gap:8px}
-.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:800 11.5px/1 var(--mono);flex:none}
 .flow-done .flow-num{background:var(--accent);color:#fff}
-.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-num{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:19px;height:19px;color:var(--accent);flex:none}
 .flow-planned .flow-icon{color:var(--muted)}
-.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
-.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
-.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12.2px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
 .flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
-.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-tag-planned{background:var(--panel);color:var(--muted);border:1px dashed var(--line-strong)}
 .flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
 .flow-arrow-plan{color:var(--muted)}
-.flow-arrow svg{width:16px;height:16px}
+.flow-arrow svg{width:15px;height:15px}
 .flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
 .flow-note span{display:inline-flex;align-items:center;gap:6px}
 .flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
 .flow-swatch-done{background:var(--accent)}
 .flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
 .flow-phase{margin:16px 0 4px}
-.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.03em}
 .flow-branch{display:flex;justify-content:center;margin-bottom:2px}
-.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch .flow-stage{flex:none;width:300px;max-width:100%}
 .flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
 .flow-branch-split .flow-arrow{width:auto;height:18px}
 .flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
 .flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
-@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
-.article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
-.doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
-.doc-meta a{color:var(--accent)}
-.article h1{font-size:26px;margin:10px 0 18px}.article h2{font-size:20px;font-weight:800;margin:30px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}.article h3{font-size:16px;margin:22px 0 8px}.article h4{font-size:15px;margin:18px 0 6px}
-.article p{margin:10px 0}.article ul,.article ol{padding-left:26px;margin:10px 0}.article li{display:list-item;border:0;padding:3px 0;color:var(--ink)}.article li::marker{color:var(--accent)}
-.article code{font-family:Consolas,"Courier New",monospace;font-size:13px;border-radius:4px;padding:1px 6px;background:rgba(232,88,12,.08);color:#C4480A;border:1px solid rgba(232,88,12,.12)}
-.article pre{background:var(--ink);color:#F2F5F8;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.5px;line-height:1.6}
-.article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto;border:1px solid var(--line)}.article th,.article td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.article th{background:#EFF2F7}.article tr:nth-child(even) td{background:#F8FAFD}
-.article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--ink-2)}.article blockquote p{color:inherit;margin:4px 0}
-.article img{max-width:100%;border:1px solid var(--line);border-radius:8px}.article hr{border:0;height:1px;background:var(--line);margin:24px 0}
-.article a{color:var(--accent)}
-.article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+/* ---- Footer ---- */
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:44px;padding:24px 24px 40px;line-height:1.65}
+/* ---- Responsive Breakpoints ---- */
+@media(max-width:1040px){.flagship{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-track{flex-direction:column;gap:8px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
+@media(max-width:960px){.topbar-inner{flex-wrap:wrap;padding:10px 16px;min-height:56px}.topbar-actions{margin-left:auto}.menu-btn{display:inline-flex}.pnav{display:none;order:3;flex-direction:column;align-items:stretch;width:100%;max-width:100%;margin:8px 0 4px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);gap:4px;overflow:visible}.topbar.nav-open .pnav{display:flex}.pnav-item{padding:10px 14px;border-radius:9px;font-size:14.5px;min-height:42px;display:flex;align-items:center}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters,.flagship{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:26px}.topbar{max-width:100vw}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}header.page-head{padding:24px 16px 20px}main{padding:16px}.hero{grid-template-columns:1fr;padding:20px 18px}.book{grid-template-columns:1fr;gap:14px}.book-toc{position:static;max-height:none;padding:12px 14px}.toc-drawer>summary{display:flex}.toc-drawer[open]>summary{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}.stats{grid-template-columns:repeat(2,1fr)}.stat+.stat::before{display:none}.stat{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:last-child{grid-column:1/-1;border-bottom:0;border-right:0}.search,.index-filters select{font-size:16px}.search-kbd{display:none}.search-clear{right:12px}.search{padding-right:42px}.flow-hero{padding:20px 16px}.phase{grid-template-columns:36px minmax(0,1fr);gap:11px}.phase-num{width:36px;height:36px;font-size:12.5px}.phase:not(:last-child)::before{left:17px;top:36px}.phase-body{padding:13px 14px}.doc-body{padding:14px 16px 20px;border-radius:var(--r-md)}.entry{padding:16px}.arch-svg-wrap{padding:10px}.back-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px}footer{padding:20px 16px 36px;margin-top:28px}}
+@media(max-width:480px){.topbar .brand-text{font-size:14px}.hero-copy .lead b{font-size:15.5px}.quickstart a{padding:11px 32px 11px 13px}.pill{padding:6px 12px;font-size:12.5px}.entry h3 code{font-size:13.2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+header.doc-head{padding:28px 24px 20px}
+.article{max-width:1132px;margin:22px auto 0;padding:30px 34px 44px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.doc-meta{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:10px 0 4px}
+.doc-meta a{color:var(--accent);font-weight:600}
+.doc-meta a:hover{text-decoration:underline}
+.doc-meta code{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;overflow-wrap:anywhere}
+.article h1{font-size:clamp(22px,3.2vw,28px);margin:10px 0 18px;letter-spacing:-.02em}
+.article h2{font-size:clamp(18px,2.4vw,21px);font-weight:800;margin:34px 0 12px;padding:0 0 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid var(--accent);scroll-margin-top:76px;line-height:1.35}
+.article h3{font-size:16.5px;font-weight:700;margin:24px 0 8px;scroll-margin-top:76px;color:var(--ink)}
+.article h4{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--ink-2)}
+.article p{margin:11px 0;color:var(--ink-2);font-size:15.2px;line-height:1.78}
+.article strong,.article b{color:var(--ink)}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{display:list-item;border:0;padding:4px 0;color:var(--ink-2);font-size:15px;line-height:1.72}
+.article li::marker{color:var(--accent);font-weight:700}
+.article code{font-family:var(--mono);font-size:12.8px;border-radius:5px;padding:1px 6px;background:var(--soft);color:var(--accent);border:1px solid var(--faint);overflow-wrap:anywhere}
+.article pre{background:var(--code-bg);color:var(--code-fg);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:15px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;scrollbar-width:thin}
+.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.8px;line-height:1.62;overflow-wrap:normal;white-space:pre}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:13.8px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.55}
+.article th{background:var(--surface-2);color:var(--ink);font-weight:700;white-space:nowrap}
+.article tr:last-child td{border-bottom:0}
+.article tr:nth-child(even) td{background:rgba(23,32,51,.02)}
+html[data-theme="dark"] .article tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.article blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.article blockquote p{color:inherit;margin:4px 0;font-size:14.5px}
+.article img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;box-shadow:var(--shadow-xs)}
+.article hr{border:0;height:1px;background:var(--line);margin:28px 0}
+.article a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(232,88,12,.35);text-underline-offset:3px}
+.article a:hover{text-decoration-color:var(--accent)}
+.article pre.mermaid{background:#FFFFFF;color:#172033;font-family:inherit;font-size:14px;padding:18px 14px;text-align:center;border:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .article pre.mermaid svg{max-width:100%;height:auto}
-.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
-.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
-.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
-.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
-.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
-.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
-.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
-.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
-<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a><a class="pnav-item" href="../../cli-reference.html">CLI Reference</a><a class="pnav-item" href="../../mcp-reference.html">MCP Tool Reference</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
-<header><p class="tag">EvoVerse SDK v1.0.1</p>
+.reading-summary{margin:0 0 24px;padding:16px 20px;background:var(--soft);border:1px solid var(--faint);border-left:4px solid var(--accent);border-radius:var(--r-md);color:var(--ink-2);font-size:15.2px;line-height:1.72}
+.reading-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+.reading-layout-single{display:block;max-width:820px;margin:0 auto}
+.reading-content{min-width:0;max-width:780px}
+.reading-toc{position:sticky;top:74px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px;scrollbar-width:thin}
+.reading-toc .toc-label{display:block;margin:0 0 8px;color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.reading-toc a{display:block;padding:4px 9px;border-radius:7px;color:var(--muted);text-decoration:none;line-height:1.42;overflow-wrap:anywhere}
+.reading-toc a:hover{background:var(--soft);color:var(--accent)}
+.reading-toc a.is-active{background:var(--soft);color:var(--accent);font-weight:700}
+.reading-toc .toc-level-3{padding-left:20px;font-size:12.2px}
+.next-reading{margin:40px 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+.next-reading>small{display:block;margin-bottom:8px;color:var(--muted);font-size:12.5px}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:3px 16px;align-items:center;padding:16px 20px;background:var(--soft);border:1px solid var(--faint);border-radius:var(--r-md);text-decoration:none}
+.next-reading a:hover{border-color:var(--accent);box-shadow:var(--shadow-sm);transform:translateX(2px)}
+.next-reading span{font-size:12px;font-weight:700;color:var(--accent)}
+.next-reading b{grid-column:1;color:var(--ink);font-size:15.5px}
+.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:22px;color:var(--accent)}
+@media(max-width:860px){header.doc-head{padding:20px 16px 16px}.article{margin:0;padding:18px 16px 32px;border-left:0;border-right:0;border-radius:0;box-shadow:none}.reading-summary{margin:0 0 16px;padding:13px 15px;font-size:14.5px}.reading-layout{display:block}.reading-content{max-width:none}.reading-toc{position:static;max-height:none;margin:0 0 18px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r-md)}.reading-toc .toc-label{display:none}.toc-drawer>summary{display:flex}.toc-drawer[open]>summary{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}.reading-toc a{padding:6px 8px;font-size:13.5px}.reading-toc .toc-level-3{padding-left:18px;font-size:12.8px}.article h2{font-size:18.5px;margin-top:26px}.article p,.article li{font-size:15px}.article th{white-space:normal}.next-reading a{padding:14px 16px}}</style></head><body>
+<div class="topbar" id="topbar"><div class="topbar-inner"><a class="brand" href="../../customer-portal.html"><span class="brand-mark"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"></span><span class="brand-text">EvoVerse SDK<small>Docs</small></span></a><nav class="pnav" id="pnav"><a class="pnav-item" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item on" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a><a class="pnav-item" href="../../cli-reference.html">CLI Reference</a><a class="pnav-item" href="../../mcp-reference.html">MCP Tool Reference</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav><div class="topbar-actions"><button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme"><svg class="ic ic-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="icon-btn menu-btn" id="nav-toggle" aria-expanded="false" aria-controls="pnav" aria-label="Toggle navigation menu"><svg class="ic ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><div class="read-progress" id="read-progress" aria-hidden="true"></div></div>
+<div class="page-head-band"><header class="doc-head"><p class="tag">EvoVerse SDK v1.1.0</p>
 <p class="doc-meta"><a href="../../rk3588-adapter.html">← Back to RK3588 Adapter</a>
 <span>The Deliver journey, SoC profile matrix, and the online/offline/no-board/AI-model workflows of one Platform Release, with explicit software and hardware evidence boundaries.</span>
 <code>rk3588/platform-development-guide.md</code>
-<a href="../../../rk3588/platform-development-guide.md">Markdown source</a></p>
-<h1>RK3588 Platform Development Guide</h1></header>
-<main class="article"><p class="reading-summary">The Deliver journey, SoC profile matrix, and the online/offline/no-board/AI-model workflows of one Platform Release, with explicit software and hardware evidence boundaries.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#1-what-customers-receive">1. What customers receive</a><a class="toc-level-2" href="#2-online-workbench-path">2. Online Workbench path</a><a class="toc-level-3" href="#2-1-the-deliver-journey">2.1 The Deliver journey</a><a class="toc-level-3" href="#2-2-soc-application-capability-profile-matrix">2.2 SoC application capability profile matrix</a><a class="toc-level-3" href="#2-3-capability-pack-import">2.3 Capability pack import</a><a class="toc-level-2" href="#4-manual-and-offline-path">4. Manual and offline path</a><a class="toc-level-2" href="#5-ai-model-workflow">5. AI model workflow</a><a class="toc-level-2" href="#6-common-blockers">6. Common blockers</a><a class="toc-level-2" href="#7-what-customers-do-not-need">7. What customers do not need</a></aside><div class="reading-content"><blockquote>
+</p>
+<h1>RK3588 Platform Development Guide</h1></header></div>
+<main class="article"><p class="reading-summary">The Deliver journey, SoC profile matrix, and the online/offline/no-board/AI-model workflows of one Platform Release, with explicit software and hardware evidence boundaries.</p><div class="reading-layout"><aside class="reading-toc"><strong class="toc-label">On this page</strong><details class="toc-drawer" open><summary>On this page</summary><div class="toc-links"><a class="toc-level-2" href="#0-application-development-the-on-board-journey-current-flow-from-2026-12-26">0. Application development: the on-board journey (current flow from 2026-12-26)</a><a class="toc-level-3" href="#application-specific-environments">Application-specific environments</a><a class="toc-level-3" href="#prepare-dependencies-using-project-tools">Prepare dependencies using project tools</a><a class="toc-level-2" href="#1-what-customers-receive">1. What customers receive</a><a class="toc-level-2" href="#2-rk3588-home">2. RK3588 Home</a><a class="toc-level-3" href="#2-2-soc-application-capability-profile-matrix">2.2 SoC application capability profile matrix</a><a class="toc-level-3" href="#2-3-capability-pack-import">2.3 Capability pack import</a><a class="toc-level-2" href="#4-manual-and-offline-path">4. Manual and offline path</a><a class="toc-level-2" href="#5-ai-model-workflow">5. AI model workflow</a><a class="toc-level-2" href="#6-common-blockers">6. Common blockers</a><a class="toc-level-2" href="#7-what-customers-do-not-need">7. What customers do not need</a></div></details></aside><div class="reading-content"><blockquote>
 <p><strong>Purpose:</strong> The Deliver journey, SoC profile matrix, and the online/offline/no-board/AI-model workflows of one Platform Release, with explicit software and hardware evidence boundaries.</p>
-<p>EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p>The current v1.0.1 VSIX includes the board-selection flow and the <strong>Deliver</strong> journey (§2.1). Section 4 describes the manual path.</p>
+<p>EvoVerse SDK v1.1.0 · 2026-12-30</p>
+<p>The current v1.1.0 VSIX includes the board-selection flow and the <strong>Deliver</strong> journey (§2.1). Section 4 describes the manual path.</p>
 <p>Application-toolchain increments (the new App Builder, the capability-profiles manifest and the zlib capability pack) ship as a separately signed, immutable <strong>Application Toolchain Add-on</strong> (<a href="https://github.com/butonlyif/evoverse-rockchip-platform-release/releases/tag/application-toolchain-2026.11.27-candidate.1">application-toolchain-2026.11.27-candidate.1</a>) bound to the published Platform/sysroot digests. The SDK selects it automatically during platform prepare after envelope-digest pinning, Ed25519 signature verification and full identity cross-binding. GitHub is the primary channel (complete binaries); Gitee mirrors the signed index plus SHA256SUMS only (same convention as the Platform candidate).</p>
-<p>Applies to EvoVerse SDK v1.0.1.
-Current boundary: software qualification can finish without a board. Flash, boot, target execution, and NPU performance require real hardware.</p>
+<p>Applies to EvoVerse SDK v1.1.0.
+Current boundary: the application document and candidate can be produced without a board; on-board build, test, deployment, and run, as well as flash, boot, and NPU performance, require real hardware.</p>
 </blockquote>
+<h2 id="0-application-development-the-on-board-journey-current-flow-from-2026-12-26">0. Application development: the on-board journey (current flow from 2026-12-26)</h2>
+<p>Applications are built, tested, deployed, and run <strong>on the target board</strong>. They are no longer cross-compiled in a Docker App Builder and need no environment binding or environment lock first. Firmware flashing is a separate flow (§4); the application flow never flashes or changes the base firmware.</p>
+<p><strong>One project, three gates.</strong> The record lives in the project's <code>.evoverse/on-board-journey.json</code>; the Workbench, CLI, and MCP all read that same record:</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>What happens</th>
+<th>Once passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① Document confirmation</td>
+<td><code>spec.draft</code> drafts the application document (scenario, interfaces, dependency declarations, build and run entry points, required tests, acceptance output); after the user reviews it, <code>spec.approve</code></td>
+<td>Code may be generated or changed. Nothing is written to the board; the environment has no separate approval</td>
+</tr>
+<tr>
+<td>② Code delivery</td>
+<td><code>candidate.deliver</code> (<code>filesRoot</code> + <code>files</code>) freezes sources, tests, resources, and dependency declarations and shows the difference</td>
+<td>The candidate is traceable. Delivery is neither a test pass nor write authorization</td>
+</tr>
+<tr>
+<td>③ Hardware confirmation</td>
+<td>After a <code>board.survey</code>, <code>env.plan</code> reports the board-side dependency difference and blockers read-only; once the user confirms the target board, candidate, environment change, and stages, <code>hardware.confirm</code> then <code>run</code></td>
+<td>Only the authorized scope runs: <code>env.apply → app.build → app.test → target.deploy → target.execute</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Compile, on-board test, installation, and post-deployment run each produce <strong>their own receipt</strong>. Zero tests, a skipped required test, or a failed test all block deployment; the hardware confirmation itself is not a verification pass.</li>
+<li><strong>Dependencies come from the project</strong>: native manifests, lock files, and build scripts, or derivation from the scenario and acceptance behavior — all written into the document. <code>env.plan</code> uses the project ecosystem's own resolver and compares against what the board already has, adding only missing or incompatible items. Isolatable dependencies install under <code>/data/evoverse/env/&lt;digest&gt;</code>; compatible ones are reused. Anything needing system-level installation, privilege escalation, a driver, or a firmware update is a <strong>blocker</strong>, not a prerequisite.</li>
+<li><strong>Responsibilities</strong>: the SDK owns the project, specification versions, candidates, user decisions, and receipts; the RK3588 Adapter generates the application environment for the target board and builds, tests, and deploys on the board. An ordinary program needs no model, firmware plan, or scenario image.</li>
+<li><strong>Models</strong>: an existing <code>.rknn</code> is delivered directly and must declare its runtime (Python <code>rknn-toolkit-lite2</code>, C/C++ <code>librknnrt</code>); other formats are converted on the PC first with the official RKNN-Toolkit2 (<code>rk3588_model_toolkit</code> / <code>rk3588_model_convert</code>). A successful conversion is not an inference pass.</li>
+<li><strong>Incremental work</strong>: when only sources change, the approved document and environment are reused; deliver a new candidate and confirm hardware again. Reading status or logs never triggers installation, build, or deployment.</li>
+<li><strong>No board</strong>: documents and candidates can still be produced; on-board work is recorded as <code>NOT_RUN (NO_BOARD)</code>.</li>
+</ul>
+<p>Entry points: natural language (the agent follows <code>rk3588_platform_status</code> → <code>rk3588_app_journey</code>), the <strong>On-board application journey</strong> card on the Workbench <strong>Software</strong> tab, and the CLI <code>evoverse rk3588 journey --step &lt;step&gt; --app &lt;name&gt; --input &lt;params JSON&gt;</code> plus <code>evoverse rk3588 survey</code>.</p>
+<p><strong>Migrating an existing project</strong>: keep the sources and history, survey again (<code>survey</code>) in the same project, and start from document confirmation through the three gates. An old environment binding (<code>environment-binding.json</code>), Docker build or no-board receipts, and <code>SW_CONTAINER_TESTED</code> are not on-board evidence and cannot be reused as a candidate or hardware confirmation. <code>rk3588_application_attach</code> / <code>rk3588_application_build</code> and the CLI <code>app-generate</code> / <code>app-build</code> / <code>app-test</code> are retired and only return migration guidance.</p>
+<h3 id="application-specific-environments">Application-specific environments</h3>
+<p>Declare the libraries, plugins and commands the application needs in <code>environment</code>. For example, a video application may require the following.</p>
+<pre><code class="language-json">{
+  &quot;pkgConfig&quot;: [&quot;gstreamer-1.0 &gt;= 1.18&quot;],
+  &quot;gstPlugins&quot;: [&quot;videoconvert&quot;],
+  &quot;requiredTools&quot;: [&quot;gst-launch-1.0&quot;]
+}
+</code></pre>
+<ul>
+<li>Include the application root manifests in <code>candidate.deliver</code> under <code>files</code>. A complete pip-format <code>requirements.lock</code> takes precedence. Otherwise the adapter combines <code>requirements.txt</code> with static <code>[project].dependencies</code> from <code>pyproject.toml</code> using host Python 3.11 or later. Export selected extras, dynamic dependencies and other resolver output to a complete lock file first.</li>
+<li>Registry names, version constraints, extras, environment markers and SHA-256 hashes are supported. Keep credentials, URLs, paths, nested includes and installation options out of manifests. Review any changed environment section before approving and delivering again. Small projects without a manifest may declare <code>python.packages</code> directly, for example <code>["numpy==1.26.0"]</code>.</li>
+<li><code>env.plan</code> checks dpkg packages, commands, libraries and plugins without installing system packages. Missing prerequisites block execution. After hardware confirmation, pip resolves transitive dependencies in the application virtual environment. <code>pip check</code> verifies consistency and <code>pythonInventory</code> records installed versions. Manifest-based environments are checked against the recorded inventory before reuse. Unpinned installations depend on the target and its configured sources.</li>
+<li>Test actual imports, plugin loading and service access separately. Use the native workflow below for other ecosystems.</li>
+</ul>
+<h3 id="prepare-dependencies-using-project-tools">Prepare dependencies using project tools</h3>
+<p>The Agent chooses native tools from the application scenario, manifests, locks and existing project commands. For a project that already provides Make targets for installation and verification, declare the following under <code>environment</code>. Use the actual project filenames and targets.</p>
+<pre><code class="language-json">{
+  &quot;native&quot;: {
+    &quot;files&quot;: [&quot;Makefile&quot;, &quot;deps.lock&quot;],
+    &quot;install&quot;: [[&quot;make&quot;, &quot;deps&quot;]],
+    &quot;verify&quot;: [[&quot;make&quot;, &quot;verify-deps&quot;]]
+  }
+}
+</code></pre>
+<ol>
+<li>Deliver every file in <code>files</code> with the candidate. Include only the inputs needed for installation and verification. The default pip path skips Python manifests delegated to native tools. Supply each command as an argument array starting with the tool name. Omit shell command strings, credentials, privilege escalation and system installation. List multiple steps in order.</li>
+<li><code>env.plan</code> checks for a non-root user, working Bubblewrap (bwrap with user namespaces) and the required tools. It shows the commands without running project code. Missing prerequisites block this path. Existing pip and CMake flows require no additional tool.</li>
+<li>After hardware confirmation the SDK stages the inputs in a private directory. Tools run there and install locally using project locks. System tool directories are read-only. HOME and temporary storage are ephemeral. Networking is available, so prefer offline inputs. Keep the delivered manifests unchanged. Tools must be available in /usr/local/bin, /usr/bin or /bin inside the sandbox.</li>
+<li>Verification runs against a read-only installation directory and must return a nonzero exit code on failure. Check the dependency tree, load a library or run a small example. Identical inputs and commands reuse the verified directory after another check. A failure stops execution and prevents registration of an unverified installation.</li>
+<li>Build, test and execution receive the directory as <code>EVOVERSE_ENV</code> and its bin directory on PATH. Derive any additional runtime paths in the project. Application tests and hardware validation remain separate.</li>
+</ol>
 <h2 id="1-what-customers-receive">1. What customers receive</h2>
 <p>Customers consume a signed Platform Development Release; they do not clone or receive the Platform development repository. One <code>platform-development-release.json</code> binds:</p>
 <ul>
 <li>the flashable <code>update.img</code> firmware;</li>
 <li>a sysroot derived from the same root filesystem;</li>
-<li>the App Builder used by Windows with Docker;</li>
-<li>an optional Model Builder for AI projects;</li>
 <li>source-compliance material with SBOM, licenses, and corresponding source;</li>
 <li>separate software, boot, and hardware qualification states.</li>
 </ul>
-<p><code>.evoverse/platform-lock.json</code> pins the platform version and descriptor digest. Reopening the project reuses that lock; another version never replaces it silently.</p>
-<h2 id="2-online-workbench-path">2. Online Workbench path</h2>
-<h3 id="2-1-the-deliver-journey">2.1 The Deliver journey</h3>
-<p>RK3588 Workbench opens on its first tab, <strong>Environment deployment</strong> — environment installation is decoupled from project directories, so deployment can complete with no project open. The second tab, <strong>Application delivery</strong>, presents the path from binding an environment to delivery as continuous steps, always showing the current step, the next instruction, and one primary action. Internal states, digests, and Project Explorer are moved into the closed <strong>Advanced details</strong> disclosure at the bottom. Reopening the Workbench never loses completed steps or receipts:</p>
-<blockquote>
-<p>Relation to §2 of the <a href="../adapters/rk3588-adapter-guide.html">RK3588 Adapter Guide</a>: that section lists the full nine tabs of the same Workbench (Overview/Board/Build/Firmware/Boot/Device Tree/Software/Deliver/Debug); the two tabs here expand the Deliver side of the same surface — one interface at two granularities, not two Workbenches.</p>
-</blockquote>
-<ol>
-<li><strong>Board</strong> — select the Catalog board (module + carrier + revision). When the project is locked to another target the step turns BLOCKED and names the locked platform; a board without a platform-development entry inherits no platform assets.</li>
-<li><strong>Profile</strong> — pick the application capability profile from the SoC matrix (§2.2); a non-READY profile lists its exact gaps and next action, and Generate stays disabled.</li>
-<li><strong>Materials</strong> — platform material preparation. Progress shows the named file, received/total bytes, resume offset, retry attempt, and cache-hit marker; the run can be cancelled and resumed.</li>
-<li><strong>Model</strong> (AI profiles only) — ONNX-to-RKNN conversion; a non-AI journey never shows this step, any model conversion, or a Rockchip license prompt.</li>
-<li><strong>Build &amp; package</strong> — the generic journey runs the closed <code>generic.app.pipeline</code> (generate → <code>app.build</code> → <code>package.assemble</code> → <code>package.verify</code>) in one action, showing exact result paths and digests; the AI journey uses the <code>ai.pipeline.run</code> seven-step pipeline (which requires the resolved RK3588 environment lock).</li>
-<li>
-<p><strong>Deploy</strong> — software qualification stays separate from deployment/hardware qualification: without a board the step holds <code>NO_BOARD / NOT_RUN</code>; software completion is attested only by a committed no-board receipt, never inferred by the journey.</p>
-</li>
-<li>
-<p>Install the SDK and RK3588 Adapter, then synchronize the Catalog.</p>
-</li>
-<li>Create or open a project, then open RK3588 Workbench.</li>
-<li>On the same delivery page, select the Catalog module/carrier/revision and application type, name the application, then click the highlighted <strong>Continue</strong> action. The SDK downloads the signed descriptor through the Catalog reference, checks its digest, signature, and target identity, and pins the project lock; no descriptor file picker is required.</li>
-<li>A normal application automatically prepares <code>sysroot + App Builder</code>. An AI application also prepares Model Builder and, when required, obtains the pinned RKNN Toolkit2 wheel, rknpu2 headers, and AArch64 runtime. First use asks for license acceptance; the SDK downloads each file from its official source and verifies size and SHA-256. These vendor bytes are absent from the EvoVerse release and Builder image. Preparing only non-AI platform assets does not fetch RKNN. Firmware can be pre-downloaded separately; that is not flashing.
-   During download, the IDE notification shows the asset name, received MiB, and total MiB; App Builder is about 486 MiB. You can cancel from the notification. A stalled connection times out and retries from staged bytes. The SDK writes the final cache and project lock only after verification.</li>
-<li>The page continues with generation and build for the selected profile. An AI application asks only for the application name and a workspace-relative ONNX path. Upstream code generation freezes the accepted application/model requirements at <code>.evoverse/specifications/application-ai-freeze.json</code>; Workbench reads that fixed file and runs <code>model.prepare</code>, <code>model.convert</code>, application build, and packaging through Platform Model Builder. The customer page never asks for a manual App Source, platform digest, or compatibility set. The legacy manual pipeline remains only under <strong>Advanced details</strong> for diagnostics.
-   A generic C/C++ project selects the <strong>generic-cli (CMake)</strong> mode: <code>app.source</code> points at a directory containing <code>CMakeLists.txt</code>; the App Builder cross-compiles it inside the Linux container against the platform-locked sysroot without fetching, mounting, or linking any RKNN material, and the produced ELF's dependency whitelist likewise forbids <code>librknnrt.so</code>. The build request binds a source-tree digest (<code>sourceDigest</code>): after the source changes, resubmitting the same request fails with <code>INPUT_INVALID</code> and the build must be reissued. CMake failures name the missing target library. Domain profiles are gated precisely by the §2.2 matrix: <code>network-service</code> selects the POSIX-socket recipe; after the signed Add-on zlib pack is prepared, <code>compression</code> selects the zlib recipe and app-private library automatically; <code>cryptography</code> remains <code>NEEDS_PACK</code> until an OpenSSL pack is published; camera/ISP, audio, and media codec sit at <code>NEEDS_CUSTOM_PLATFORM</code>; ROS 2 and real-time Linux are <code>NOT_INSTALLED</code> integration candidates. A non-READY profile is refused with its exact gaps — nothing is generated silently.</li>
-<li><strong>Assemble the application package</strong>. A generic-cli package contains only <code>application</code>, the declared <code>resources/</code> payloads, and <code>PACKAGE-MANIFEST.json</code>; before staging, the Builder proves with the same-origin sysroot that every ELF dynamic dependency exists on the target and records the platform-provided dependencies plus the sysroot identity in the manifest. Generic packages never contain the model or RKNN runtime. <strong>Verify Package</strong> first lists every tar member read-only (links, device nodes, and escaping paths are rejected before extraction), then unpacks and re-checks per-file digests, ELF architecture/loader, license classification, and <code>hardwareRuntime: NOT_RUN</code>. AI packages (<code>model.rknn</code>, <code>prep-config.json</code>, <code>librknnrt.so</code>) keep their original path.</li>
-<li>When hardware is available, follow the board-specific flash instructions, verify board identity, then <strong>Deploy and Run</strong>.</li>
-<li>Use <strong>View Evidence</strong> to distinguish software, flash, boot, target execution, and NPU performance facts.</li>
-</ol>
-<p>The current <a href="https://github.com/butonlyif/evoverse-rockchip-platform-release/releases/tag/platform-development-2026.11.24-candidate.1">WS-E2 + RK3588J EVM revision 1 candidate release</a> contains <code>update.img</code> (firmware), <code>sysroot.tar</code> and <code>app-builder.tar</code> (App SDK materials), and <code>model-builder.tar</code> (AI build environment). Their filenames do not include the board ID; the signed descriptor binds the target.</p>
-<p>Downloads use a content-addressed cache and recheck size and SHA-256. A cache hit never proves that a board was flashed or booted.</p>
+<p><code>.evoverse/platform-lock.json</code> pins the platform version and descriptor digest. Reopening the project reuses that lock; another version never replaces it silently. Environments are host-global (independent of project directories); list, activate, and remove them with <code>platform.env.list</code> / <code>select</code> / <code>remove</code>. Firmware flashing is a separate flow (§4); application development needs no environment binding (§0).</p>
+<h2 id="2-rk3588-home">2. RK3588 Home</h2>
+<p>Review documents, code and board test status in Home. Request a read-only survey in chat. Review target and environment changes before approving the steps in section 0. The profiles and capability packs below explain historical records.</p>
 <h3 id="2-2-soc-application-capability-profile-matrix">2.2 SoC application capability profile matrix</h3>
 <p><code>platform.status</code> evaluates every application capability profile against a <strong>closed matrix</strong> — the states project from facts (signed descriptor, content-addressed cache, verified vendor materials), never inferred by the page or the generator. A non-READY profile's generation request is refused with its exact state and gap list; nothing is generated silently:</p>
 <table>
@@ -280,8 +490,7 @@ Current boundary: software qualification can finish without a board. Flash, boot
 <h3 id="2-3-capability-pack-import">2.3 Capability pack import</h3>
 <p>A <code>NEEDS_PACK</code> profile is missing only a sysroot service, which a signed capability pack can supply. The SDK accepts only the project's persisted, re-verified Add-on selection and checks the pack content digest. During import the Adapter accepts only the closed manifest/header/shared-library layout, rechecks the runtime-closure digest, and executes no installer. The generated application deploys the library <strong>app-privately</strong> (<code>third_party/&lt;pack&gt;/</code> vendoring + <code>$ORIGIN</code> runpath), so the target rootfs never needs it preinstalled. The current Add-on's zlib pack activates <code>compression</code> automatically after <strong>Prepare Platform</strong>; no separate file picker is required. Unpublished OpenSSL, ROS 2, and real-time packs remain non-READY.</p>
 <p>No-board development is supported. Customers can complete release resolution and locking, AArch64 cross-compilation, ELF/loader/dependency/RPATH checks, ONNX inspection, quantization, RKNN conversion, host-simulator comparison, and static Application Package verification.</p>
-<p>The valid endpoint is <code>WAITING_FOR_BOARD</code>. Board discovery, flash, boot, target deployment, target execution, NPU execution, and hardware performance remain <code>NOT_RUN / NO_BOARD</code>.</p>
-<p>For no-board customers the Deliver journey's <strong>Deploy</strong> step stays waiting/blocked and shows <code>NO_BOARD</code>: software completion (<code>softwareComplete</code>) is attested only by a committed no-board receipt — the journey never infers completion when the receipt is absent. The AI journey's <code>ai.pipeline.run</code> seven-step pipeline requires the resolved RK3588 environment lock; without one it fails with a typed, honest refusal.</p>
+<p>Without a board <code>hardware.confirm</code> does not run and nothing is written to the board. Board discovery, flash, boot, on-board build and test, target deployment, target execution, NPU execution, and hardware performance remain <code>NOT_RUN / NO_BOARD</code>; the application document and candidate can still be produced (§0).</p>
 <h2 id="4-manual-and-offline-path">4. Manual and offline path</h2>
 <p>Online channels, enterprise mirrors, and offline media must carry the same signed manifest and identical asset digests.</p>
 <ol>
@@ -294,22 +503,22 @@ Current boundary: software qualification can finish without a board. Flash, boot
 </ol>
 <p>Manual flashing must use the board-specific instructions shipped with the Release. Recheck module, carrier, board revision, firmware digest, and qualification state first. <code>UNQUALIFIED_NO_BOOT</code> permits download and project preparation; it is not a production-qualified image.</p>
 <h2 id="5-ai-model-workflow">5. AI model workflow</h2>
-<p>Model Builder performs ONNX inspection, quantization, ONNX-to-RKNN conversion, and host simulation. App Builder compiles the AArch64 application against RKNN Runtime/MPP/RGA. The same Platform manifest binds Toolkit, Runtime, driver ABI, and target NPU compatibility.</p>
-<p>A host-simulator pass is not a real-NPU pass. Accuracy, performance, memory, temperature, and stability require separate evidence from a real RK3588 board.</p>
+<p>An existing <code>.rknn</code> is delivered directly with its runtime declared in the application document (§0); other formats are converted on the PC first with the official RKNN-Toolkit2 (<code>rk3588_model_toolkit</code> / <code>rk3588_model_convert</code>, headless <code>model.toolkit</code> / <code>model.convert</code>), which requires Toolkit2 to be importable by the host Python.</p>
+<p>A successful conversion is not a real-NPU pass. Accuracy, performance, memory, temperature, and stability require separate evidence from a real RK3588 board.</p>
 <h2 id="6-common-blockers">6. Common blockers</h2>
 <ul>
 <li><code>PLATFORM_DESCRIPTOR_UNREADABLE</code>: the descriptor is absent, unreadable, or invalid JSON.</li>
 <li><code>PLATFORM_UPGRADE_CONFIRMATION_REQUIRED</code>: the project is pinned to another release; review and explicitly approve an upgrade.</li>
 <li><code>PLATFORM_MATERIALS_MISSING</code>: cached assets are incomplete; prepare again or re-import the offline release.</li>
 <li><code>PLATFORM_VENDOR_DIGEST_MISMATCH</code>: a local RKNN file differs from the pinned digest; check its source/version, remove the damaged cache entry, then prepare again.</li>
-<li><code>PLATFORM_RESTRICTED_MATERIALS_REQUIRED</code>: App/Model Builder needs all three RKNN files; select <strong>AI Model Builder</strong> in <strong>Prepare locally</strong>, then retry.</li>
+<li><code>PLATFORM_RESTRICTED_MATERIALS_REQUIRED</code>: platform prepare needs all three RKNN files; select the <code>model-builder</code> role and provide the offline material directory in <strong>Prepare Platform</strong> (§4), then retry.</li>
 <li><code>NEEDS_CUSTOM_PLATFORM:&lt;profile&gt;</code>: that SoC domain (camera/ISP, audio, media codec) needs a platform-custom build — kernel driver, device tree, or device evidence the current release does not carry; it opens only after the platform provider verifies those items.</li>
 <li><code>GENERIC_APP_PROFILE_NEEDS_PACK:&lt;profile&gt;</code>: the domain (compression / cryptography) is missing only a sysroot service; import the matching capability pack (§2.3) or request a custom platform.</li>
 <li><code>GENERIC_APP_PROFILE_NOT_INSTALLED:&lt;profile&gt;</code>: ROS 2 / real-time Linux are declared integration candidates, not installed in this batch; enabling requires a separately verified pack.</li>
 <li><code>PLATFORM_PREPARE_BUSY</code>: one platform prepare at a time per workspace; wait for it or cancel it first.</li>
 <li><code>GENERIC_APP_PROFILE_UNKNOWN:&lt;id&gt;</code>: the requested profile is not in the current platform status matrix (closed set).</li>
 <li><code>INPUT_INVALID</code> (<code>app.source</code> digest mismatch): the project source changed after the last build, so the prior build receipt is stale; issue the build again.</li>
-<li><code>WAITING_FOR_BOARD</code>: software work is complete and awaits hardware; this is not a failure.</li>
+<li><code>NOT_RUN (NO_BOARD)</code>: the on-board stages were not executed because no board is present; this is not a failure. Continue with <code>hardware.confirm</code> once the board arrives.</li>
 <li><code>UNQUALIFIED_NO_BOOT</code>: the firmware has no real boot qualification and must not be reported as flash/boot PASS.</li>
 </ul>
 <h2 id="7-what-customers-do-not-need">7. What customers do not need</h2>
@@ -317,4 +526,133 @@ Current boundary: software qualification can finish without a board. Flash, boot
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 
+<button type="button" class="back-top" id="back-top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
+<script>
+(function(){
+  var bar=document.getElementById('topbar'),navBtn=document.getElementById('nav-toggle'),nav=document.getElementById('pnav');
+  if(bar&&navBtn&&nav){
+    function setNav(open){bar.classList.toggle('nav-open',open);navBtn.setAttribute('aria-expanded',open?'true':'false');}
+    navBtn.addEventListener('click',function(e){e.stopPropagation();setNav(!bar.classList.contains('nav-open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false);});
+    document.addEventListener('click',function(e){if(bar.classList.contains('nav-open')&&!bar.contains(e.target))setNav(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+  }
+  var themeBtn=document.getElementById('theme-toggle');
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try{localStorage.setItem('evoverse-theme',next);}catch(e){}
+    });
+  }
+  var prog=document.getElementById('read-progress'),backTop=document.getElementById('back-top');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.width=(h>0?Math.min(100,Math.max(0,(y/h)*100)):0)+'%';
+    if(backTop)backTop.classList.toggle('show',y>360);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  onScroll();
+  if(backTop)backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var mq=window.matchMedia?window.matchMedia('(max-width:860px)'):null;
+  var drawers=document.querySelectorAll('details.toc-drawer');
+  function syncDrawers(){if(!mq)return;drawers.forEach(function(d){d.open=!mq.matches;});}
+  syncDrawers();
+  if(mq){if(mq.addEventListener)mq.addEventListener('change',syncDrawers);else if(mq.addListener)mq.addListener(syncDrawers);}
+  drawers.forEach(function(d){
+    d.addEventListener('click',function(e){if(mq&&mq.matches&&e.target.closest('a'))d.open=false;});
+  });
+  document.querySelectorAll('.article table, .doc-body table').forEach(function(tbl){
+    if(tbl.parentElement&&tbl.parentElement.classList.contains('table-wrap'))return;
+    var wrap=document.createElement('div');wrap.className='table-wrap';
+    tbl.parentNode.insertBefore(wrap,tbl);wrap.appendChild(tbl);
+  });
+  var COPY="Copy",COPIED="Copied",FAILED="Failed";
+  document.querySelectorAll('.article pre, .doc-body pre, .entry pre').forEach(function(pre){
+    if(pre.classList.contains('mermaid')||pre.closest('.trae-prompt')||pre.parentElement.classList.contains('code-wrap'))return;
+    var wrap=document.createElement('div');wrap.className='code-wrap';
+    var btn=document.createElement('button');btn.type='button';btn.className='code-copy';btn.textContent=COPY;
+    btn.addEventListener('click',async function(){
+      var code=pre.querySelector('code');var txt=code?code.textContent:pre.textContent;
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);}
+        else{var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+        btn.textContent=COPIED;btn.classList.add('ok');
+      }catch(_){btn.textContent=FAILED;}
+      setTimeout(function(){btn.textContent=COPY;btn.classList.remove('ok');},1400);
+    });
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);wrap.appendChild(btn);
+  });
+  var tocLinks=Array.from(document.querySelectorAll('.reading-toc a[href^="#"], .book-toc a[href^="#"]'));
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    var targets=tocLinks.map(function(a){var id=decodeURIComponent(a.getAttribute('href').slice(1));return{a:a,el:document.getElementById(id)};}).filter(function(x){return x.el;});
+    var activeId=null;
+    function setActive(id){
+      if(id===activeId)return;activeId=id;
+      targets.forEach(function(x){x.a.classList.toggle('is-active',x.el.id===id);});
+    }
+    var obs=new IntersectionObserver(function(entries){
+      var visible=entries.filter(function(en){return en.isIntersecting;}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top;});
+      if(visible.length)setActive(visible[0].target.id);
+    },{rootMargin:'-72px 0px -65% 0px',threshold:[0,1]});
+    targets.forEach(function(x){obs.observe(x.el);});
+  }
+  var input=document.getElementById('search');
+  if(input){
+    var clearBtn=document.getElementById('search-clear');
+    var statusEl=document.getElementById('search-status');
+    var emptyEl=document.getElementById('search-empty');
+    var indexDetails=document.querySelector('.document-index details');
+    var prevOpen=indexDetails?indexDetails.open:false;
+    var wasSearching=false;
+    var COUNT_TPL="{count} matching results";
+    function applySearch(){
+      var q=input.value.trim().toLowerCase();
+      if(clearBtn)clearBtn.classList.toggle('show',!!q);
+      var items=document.querySelectorAll('[data-search]');
+      var matches=0;
+      items.forEach(function(el){
+        var hit=!q||el.dataset.search.toLowerCase().includes(q);
+        el.classList.toggle('hidden',!hit);
+        if(q&&hit&&!el.classList.contains('sect')&&!el.classList.contains('stats')&&!el.classList.contains('hero')&&!el.classList.contains('flow-hero'))matches++;
+      });
+      if(indexDetails){
+        if(q&&!wasSearching){prevOpen=indexDetails.open;indexDetails.open=true;}
+        else if(!q&&wasSearching){indexDetails.open=prevOpen;}
+        wasSearching=!!q;
+      }
+      document.querySelectorAll('main .group').forEach(function(sec){
+        var scoped=sec.querySelectorAll('[data-search]');
+        if(!scoped.length)return;
+        var any=Array.from(scoped).some(function(el){return !el.classList.contains('hidden');});
+        sec.classList.toggle('search-group-empty',!!q&&!any);
+      });
+      document.querySelectorAll('main .flagship, main .journey').forEach(function(sec){
+        var scoped=sec.querySelectorAll('[data-search]');
+        if(!scoped.length)return;
+        var any=Array.from(scoped).some(function(el){return !el.classList.contains('hidden');});
+        sec.classList.toggle('search-group-empty',!!q&&!any);
+      });
+      if(statusEl){
+        if(q){statusEl.textContent=COUNT_TPL.replace('{count}',String(matches));statusEl.classList.add('show');}
+        else{statusEl.textContent='';statusEl.classList.remove('show');}
+      }
+      if(emptyEl)emptyEl.classList.toggle('show',!!q&&matches===0);
+    }
+    input.addEventListener('input',applySearch);
+    if(clearBtn)clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        var tag=(document.activeElement&&document.activeElement.tagName)||'';
+        if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){e.preventDefault();input.focus();input.select();}
+      }else if(e.key==='Escape'&&document.activeElement===input&&input.value){
+        input.value='';applySearch();
+      }
+    });
+  }
+})();
+</script>
 </body></html>

@@ -1,167 +1,337 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SDK Function Reference Manual</title>
-<style>:root{--bg:#F2F5F8;--panel:#fff;--ink:#1C2437;--ink-2:#3E4A62;--muted:#69748A;--line:#D4DAE2;--accent:#E8580C;--accent-hover:#F58444;--soft:#FFF0E8;--faint:#FED7BE}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Inter","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+<script>(function(){try{var t=localStorage.getItem('evoverse-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style>:root{--bg:#F4F6FA;--panel:#FFFFFF;--surface-2:#EEF2F7;--ink:#172033;--ink-2:#36425A;--muted:#62708A;--line:rgba(23,32,51,.10);--line-strong:rgba(23,32,51,.17);--accent:#E8580C;--accent-hover:#D14B06;--accent-light:#F58444;--soft:#FFF3EC;--faint:#FDD7C0;--code-bg:#111827;--code-fg:#E5ECF6;--topbar-bg:rgba(20,27,42,.94);--shadow-xs:0 1px 2px rgba(15,23,42,.04);--shadow-sm:0 2px 6px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.03);--shadow-md:0 12px 30px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);--r-sm:8px;--r-md:12px;--r-lg:16px;--mono:"JetBrains Mono","Cascadia Code","SFMono-Regular",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[data-theme="dark"]{--bg:#0C121E;--panel:#141C2B;--surface-2:#1C2639;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#8FA0BC;--line:rgba(226,232,240,.10);--line-strong:rgba(226,232,240,.18);--accent:#F06A24;--accent-hover:#F58444;--accent-light:#FAA678;--soft:rgba(232,88,12,.14);--faint:rgba(232,88,12,.34);--code-bg:#080D17;--code-fg:#E2E8F0;--topbar-bg:rgba(10,15,26,.94);--shadow-xs:0 1px 2px rgba(0,0,0,.3);--shadow-sm:0 2px 8px rgba(0,0,0,.28);--shadow-md:0 14px 34px rgba(0,0,0,.42)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.72 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;background:var(--ink);box-shadow:0 4px 18px rgba(28,36,55,.18)}
-.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.1}
-.topbar .brand img{height:30px;width:auto;background:#fff;padding:4px 10px;border-radius:6px}
-.topbar .brand small{display:block;font-weight:400;font-size:10px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase}
-.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.pnav-item{padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.85);text-decoration:none;font-size:13px}
-.pnav-item:hover{border-color:var(--accent-hover);color:#fff}
-.pnav-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
-header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:34px}h1{font-size:34px;font-weight:800;margin:4px 0}h2{margin:0 0 10px;font-weight:800}p{color:var(--muted)}.tag{color:var(--accent);font-weight:700}.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;box-shadow:0 1px 2px rgba(28,36,55,.06)}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}.role{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(28,36,55,.06);transition:transform .15s ease,box-shadow .15s ease}.role:hover{transform:translateY(-3px);box-shadow:0 4px 14px rgba(28,36,55,.08)}.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}.outcome{background:var(--soft);padding:10px;border-radius:8px}ol{padding:0;list-style:none}li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}li span{color:var(--muted)}a{color:var(--ink);text-decoration:none}a:hover{color:var(--accent)}
-.group{margin:28px 0}.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.doc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.doc:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.doc small{color:var(--muted);margin-top:4px}.chip{align-self:flex-start;font-family:Consolas,"Courier New",monospace;font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;margin-bottom:6px}
-.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}.document-index summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--accent)}.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.index-filters select{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 18px}.index-entry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.index-entry:hover{border-color:var(--accent)}.index-entry>b{color:var(--ink)}.index-entry>span{font-size:12px;color:var(--muted);text-align:right}.index-entry>p{grid-column:1/-1;margin:0;font-size:13px}.index-entry>small{grid-column:1/-1;color:var(--accent)}
-.pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.pcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 4px 14px rgba(28,36,55,.08)}.pcard-count{color:var(--accent);font-weight:600}
+a{color:var(--ink);text-decoration:none;transition:color .16s ease,border-color .16s ease,background-color .16s ease,transform .16s ease,box-shadow .16s ease}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- Topbar ---- */
+.topbar{position:sticky;top:0;z-index:60;background:var(--topbar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 4px 20px rgba(10,15,26,.18)}
+.topbar-inner{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 22px;min-height:58px}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;line-height:1.12;flex:none;white-space:nowrap}
+.topbar .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden;flex:none}
+.topbar .brand-mark img{width:26px;height:26px;object-fit:contain;display:block}
+.topbar .brand-text{font-size:15px;letter-spacing:-.01em}
+.topbar .brand small{display:block;font-weight:500;font-size:9.5px;opacity:.68;letter-spacing:.16em;text-transform:uppercase;margin-top:1px}
+.pnav{min-width:0;max-width:100%;margin-left:auto;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pnav::-webkit-scrollbar{display:none}
+.pnav-item{padding:6px 11px;border-radius:999px;color:rgba(255,255,255,.78);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid transparent;line-height:1.35}
+.pnav-item:hover{color:#fff;background:rgba(255,255,255,.09)}
+.pnav-item.on{background:var(--accent);color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(232,88,12,.38)}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);cursor:pointer;padding:0;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icon-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.menu-btn{display:none}
+.ic-close,.ic-sun{display:none}
+html[data-theme="dark"] .ic-moon{display:none}
+html[data-theme="dark"] .ic-sun{display:block}
+.topbar.nav-open .ic-menu{display:none}
+.topbar.nav-open .ic-close{display:block}
+.read-progress{height:2px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .08s linear;position:absolute;left:0;bottom:0}
+/* ---- Page Frame & Atmospheric Header ---- */
+.page-head-band{background:radial-gradient(ellipse 68% 90% at 88% -15%,rgba(232,88,12,.11),transparent 62%),radial-gradient(ellipse 52% 80% at 6% 105%,rgba(28,36,55,.06),transparent 60%),var(--panel);border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .page-head-band{background:radial-gradient(ellipse 68% 90% at 88% -15%,rgba(232,88,12,.18),transparent 62%),radial-gradient(ellipse 52% 80% at 6% 105%,rgba(59,130,246,.08),transparent 60%),var(--panel)}
+header,main,footer{max-width:1180px;margin:auto;padding:24px}
+header.page-head{padding:36px 24px 28px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.18;margin:10px 0 8px;color:var(--ink)}
+h2{margin:0 0 10px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+p{color:var(--muted)}
+header.page-head>.lead-desc{margin:0 0 18px;font-size:15.5px;line-height:1.68;max-width:780px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:6px;margin:0;padding:3px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--faint);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.02em}
+/* ---- Search ---- */
+.search-wrap{position:relative;max-width:680px;margin-top:4px}
+.search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search{width:100%;padding:13px 72px 13px 44px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;box-shadow:var(--shadow-sm);transition:border-color .16s ease,box-shadow .16s ease}
+.search::placeholder{color:var(--muted);opacity:.85}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(232,88,12,.14),var(--shadow-sm)}
+.search-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:4px 7px;pointer-events:none}
+.search-clear{position:absolute;right:38px;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:999px;background:var(--surface-2);color:var(--ink-2);cursor:pointer;font-size:14px;line-height:1}
+.search-clear:hover{background:var(--accent);color:#fff}
+.search-clear.show{display:inline-flex}
+.search-status{display:none;margin:10px 0 0;font-size:13px;font-weight:600;color:var(--accent)}
+.search-status.show{display:block}
+.search-empty{display:none;text-align:center;padding:40px 24px;margin:20px 0;background:var(--panel);border:1px dashed var(--line-strong);border-radius:var(--r-lg)}
+.search-empty.show{display:block}
+.search-empty b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}
+.search-empty span{font-size:13.5px;color:var(--muted)}
+.search-group-empty{display:none!important}
+/* ---- Hero ---- */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;margin:6px 0 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent 85%)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hero-copy .tag{align-self:flex-start}
+.hero-copy .lead{margin:0;color:var(--ink-2);font-size:15px;line-height:1.78}
+.hero-copy .lead b{color:var(--ink);font-size:17px;display:block;margin-bottom:6px;letter-spacing:-.01em}
+.quickstart{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.quickstart li{border:0;padding:0;display:block}
+.quickstart a{display:flex;flex-direction:column;gap:3px;background:var(--soft);border:1px solid var(--faint);border-radius:var(--r-md);padding:12px 16px;position:relative;padding-right:34px}
+.quickstart a::after{content:"→";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;transition:transform .16s ease}
+.quickstart a:hover{border-color:var(--accent);box-shadow:var(--shadow-xs);transform:translateX(2px)}
+.quickstart a:hover::after{transform:translateY(-50%) translateX(3px)}
+.quickstart b{color:var(--accent);font-size:14px}
+.quickstart span{color:var(--ink-2);font-size:12.8px;line-height:1.48}
+/* ---- Stats Strip ---- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-xs);overflow:hidden}
+.stat{padding:18px 12px;text-align:center;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.stat b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.15;letter-spacing:-.02em}
+.stat span{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:500}
+/* ---- Sections & Grids ---- */
+.sect{margin:40px 0 12px}
+.sect .eyebrow2{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sect .eyebrow2::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px}
+.sect h2{margin:0 0 6px;font-size:clamp(20px,2.6vw,25px);letter-spacing:-.02em}
+.sect>p:not(.eyebrow2){margin:0;color:var(--muted);max-width:860px}
+.arch-svg-wrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:16px;box-shadow:var(--shadow-xs);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.arch-svg{display:block;width:100%;min-width:600px;height:auto}
+html[data-theme="dark"] .arch-svg-wrap{background:#E8EDF5}
+.flagship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.flag{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.flag:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--faint);border-top-color:var(--accent)}
+.flag h3{margin:0;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.flag p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.62}
+.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
+.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 9px;font-size:11.5px;font-family:var(--sans);font-weight:500;color:var(--ink-2)}
+.flag .cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--accent);border-radius:9px;padding:8px 16px;font-weight:600;font-size:13.5px;box-shadow:0 2px 8px rgba(232,88,12,.26)}
+.flag .cta:hover{background:var(--accent-hover);color:#fff;transform:translateX(2px)}
+/* ---- Journey Timeline ---- */
+.journey{margin-top:18px}
+.phase{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;position:relative;padding-bottom:18px}
+.phase:not(:last-child)::before{content:"";position:absolute;left:22px;top:46px;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--faint))}
+.phase-num{width:46px;height:46px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font:800 14px/1 var(--mono);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg);position:relative;z-index:1}
+.phase-body{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 18px;box-shadow:var(--shadow-xs)}
+.phase-body h3{margin:0 0 3px;font-size:16px;color:var(--ink)}
+.phase-body p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.pill:hover{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+/* ---- Cards & Groups ---- */
+.group{margin:34px 0}
+.group>h2{font-size:clamp(19px,2.4vw,22px);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.group>p{margin:-4px 0 14px;font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 38px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-xs)}
+.eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em}
+.outcome{background:var(--soft);padding:10px;border-radius:var(--r-sm)}
+ol{padding:0;list-style:none}
+li{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+li span{color:var(--muted)}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.doc,.pcard{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-xs);position:relative;overflow:hidden;min-width:0}
+.doc span,.pcard>span{font-weight:700;font-size:14.8px;color:var(--ink);line-height:1.4}
+.doc small,.pcard small{color:var(--muted);font-size:13px;line-height:1.55;margin-top:2px}
+.doc:hover,.pcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.doc:hover span,.pcard:hover>span{color:var(--accent)}
+.pcard{padding:20px}
+.pcard::after{content:"→";position:absolute;right:16px;top:18px;color:var(--muted);font-size:14px;transition:transform .16s ease,color .16s ease}
+.pcard:hover::after{color:var(--accent);transform:translateX(3px)}
+.pcard>span{padding-right:22px}
+.pcard-count{margin-top:auto!important;padding-top:10px;color:var(--accent)!important;font-weight:700;font-size:12px!important;display:inline-flex;align-items:center;gap:4px}
+.chip{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:5px;padding:1px 7px;margin-bottom:4px}
+/* ---- Public Index ---- */
+.document-index details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:0 20px;box-shadow:var(--shadow-xs)}
+.document-index summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--accent);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px}
+.document-index summary::-webkit-details-marker{display:none}
+.document-index summary::after{content:"+";font:700 18px/1 var(--mono);width:26px;height:26px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center}
+.document-index details[open] summary::after{content:"−"}
+.index-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.index-filters select{min-width:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.index-filters select:focus{outline:none;border-color:var(--accent)}
+.index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 20px}
+.index-entry{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg)}
+.index-entry:hover{border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow-xs)}
+.index-entry>b{color:var(--ink);font-size:14.2px}
+.index-entry:hover>b{color:var(--accent)}
+.index-entry>span{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.index-entry>p{grid-column:1/-1;margin:0;font-size:13px;line-height:1.52}
+.index-entry>small{grid-column:1/-1;color:var(--accent)}
+/* ---- Arch boxes & Tool cards ---- */
 .overview p{color:var(--muted)}
 .arch{display:flex;flex-direction:column;gap:8px;margin:16px 0}
-.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-.arch-tier b,.arch-box b{font-size:14px}.arch-tier b{color:var(--accent)}
-.arch-tier span,.arch-box small{color:var(--muted);font-size:13px}
-.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:28px}
-.arch-box{margin-left:28px}.arch-box:hover{border-color:var(--accent)}
+.arch-tier,.arch-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-xs)}
+.arch-tier b,.arch-box b{font-size:14.5px;color:var(--ink)}
+.arch-tier b{color:var(--accent)}
+.arch-tier span,.arch-box small{color:var(--muted);font-size:13.2px;line-height:1.58}
+.arch-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.arch-box{border-top:3px solid var(--accent)}
+.arch-box:hover{border-color:var(--accent)}
 .arch-more{font-size:13px}.arch-more a{color:var(--accent)}
-.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.pipeline-stage{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px}.pipeline-stage b{font-size:14px}.pipeline-stage small,.evidence{color:var(--muted);font-size:13px}.evidence{display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 8px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.tool-card code{color:var(--accent);font-weight:700}.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
-.hidden{display:none}footer{color:var(--muted);font-size:13px}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:22px 24px;margin:26px 0 6px}
-.hero-copy p{margin:6px 0}.hero-copy .lead{color:var(--ink-2);font-size:15px}
-.quickstart{display:flex;flex-direction:column;gap:8px;margin:0}
-.quickstart a{display:flex;flex-direction:column;gap:2px;background:var(--soft);border:1px solid var(--faint);border-radius:10px;padding:10px 14px}
-.quickstart a:hover{border-color:var(--accent)}
-.quickstart b{color:var(--accent);font-size:14px}
-.quickstart span{color:var(--muted);font-size:13px}
-.book{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
-.book-toc{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px}
-.book-toc h4{margin:12px 0 4px;font-size:12px;color:var(--accent);letter-spacing:.06em}
-.book-toc a{display:block;padding:3px 8px;border-radius:6px;color:var(--ink-2)}
+/* ---- Tutorials Pipeline ---- */
+.pipeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin:18px 0}
+.pipeline-stage{display:flex;flex-direction:column;gap:7px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-xs)}
+.pipeline-stage:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.pipeline-stage b{font-size:14.2px;line-height:1.38;color:var(--ink)}
+.pipeline-stage:hover b{color:var(--accent)}
+.pipeline-stage small{color:var(--muted);font-size:12.8px;line-height:1.5}
+.evidence{align-self:flex-start;display:inline-block;background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 9px;color:var(--accent);font:700 11px/1.3 var(--mono)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow-xs)}
+.tool-card code{color:var(--accent);font-weight:700;font-family:var(--mono)}
+.tool-card p{margin:6px 0}.tool-card small{color:var(--muted)}
+.hidden{display:none!important}
+/* ---- Book Layout (CLI / MCP / Skills) ---- */
+.book{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.book-toc{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;font-size:13px;box-shadow:var(--shadow-xs);scrollbar-width:thin}
+.toc-drawer>summary{display:none;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent);list-style:none;align-items:center;justify-content:space-between}
+.toc-drawer>summary::-webkit-details-marker{display:none}
+.toc-drawer>summary::after{content:"▾";font-size:12px;transition:transform .16s ease}
+.toc-drawer[open]>summary::after{transform:rotate(180deg)}
+.book-toc h4{margin:14px 0 5px;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.book-toc h4:first-child{margin-top:2px}
+.book-toc a{display:block;padding:5px 9px;border-radius:7px;color:var(--ink-2);font-size:12.8px;line-height:1.4;overflow-wrap:anywhere}
 .book-toc a:hover{background:var(--soft);color:var(--accent)}
-.book-main h2.entry-group{margin:26px 0 12px;font-size:20px;border-bottom:2px solid var(--faint);padding-bottom:6px}
-.entry{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 14px;scroll-margin-top:84px}
-.entry h3{margin:0 0 8px;font-size:17px}
-.entry h3 code{color:var(--accent);font-family:Consolas,"Courier New",monospace}
-.entry>p{margin:0 0 4px}
-.entry pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto;font-size:12px;line-height:1.5;margin:10px 0 0;white-space:pre-wrap}
-.doc-body{min-width:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 26px 18px}
-.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:24px}.doc-body h3{font-size:16px}
-.doc-body table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
-.doc-body th,.doc-body td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.doc-body th{background:var(--soft)}
-.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:0 5px;font-family:Consolas,"Courier New",monospace;font-size:13px}
-.doc-body pre{background:var(--ink);color:#D7E1F0;border-radius:8px;padding:12px;overflow:auto}
-.doc-body pre code{background:none;border:none;color:inherit;padding:0}
-.doc-body blockquote{border-left:4px solid var(--accent);margin:10px 0;padding:4px 14px;background:var(--soft);border-radius:0 8px 8px 0}
-.doc-body ul,.doc-body ol{padding-left:22px;margin:8px 0}
-.doc-body li{display:list-item;border-top:none;padding:2px 0}
+.book-toc a.is-active{background:var(--soft);color:var(--accent);font-weight:700}
+.book-main{min-width:0}
+.book-main h2.entry-group{margin:28px 0 12px;font-size:20px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.book-main h2.entry-group:first-child{margin-top:0}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 22px;margin:0 0 14px;scroll-margin-top:76px;box-shadow:var(--shadow-xs);min-width:0}
+.entry h3{margin:0 0 8px;font-size:16.5px;overflow-wrap:anywhere}
+.entry h3 code{color:var(--accent);font-family:var(--mono);background:var(--soft);border:1px solid var(--faint);border-radius:6px;padding:2px 8px;font-size:14.5px}
+.entry>p{margin:0 0 6px;color:var(--ink-2);font-size:14px}
+.entry pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:12.5px/1.6 var(--mono);margin:12px 0 0;white-space:pre;border:1px solid rgba(255,255,255,.06)}
+.entry .doc-body{border:0;padding:12px 0 0;background:transparent;box-shadow:none}
+/* ---- Inline Doc Body (Boards / Skills) ---- */
+.doc-body{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 28px 26px;box-shadow:var(--shadow-xs)}
+.doc-body h1{font-size:24px}.doc-body h2{font-size:19px;margin-top:26px;padding-bottom:6px;border-bottom:1px solid var(--line)}.doc-body h3{font-size:16px}
+.doc-body table{border-collapse:collapse;width:100%;margin:0;font-size:14px}
+.doc-body th,.doc-body td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.doc-body th{background:var(--surface-2);font-weight:700;color:var(--ink)}
+.doc-body code{background:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:1px 6px;font-family:var(--mono);font-size:12.8px;color:var(--accent)}
+.doc-body pre{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.doc-body pre code{background:none;border:none;color:inherit;padding:0;font-size:12.6px;line-height:1.6}
+.doc-body blockquote{border-left:4px solid var(--accent);margin:14px 0;padding:10px 16px;background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.doc-body ul,.doc-body ol{padding-left:24px;margin:10px 0}
+.doc-body li{display:list-item;border-top:none;padding:3px 0;color:var(--ink-2)}
 .doc-body a{color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 6px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2}
-.stat span{color:var(--muted);font-size:12.5px}
-.sect{margin:34px 0 10px}
-.sect .eyebrow2{margin:0 0 2px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em}
-.sect h2{margin:0}
-.arch-svg{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px;margin-top:14px}
-.flagship{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.flag{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:20px 22px}
-.flag h3{margin:0;font-size:19px}
-.flag p{margin:0;color:var(--muted)}
-.flag .chips{display:flex;flex-wrap:wrap;gap:6px}
-.flag .chips code{background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink-2)}
-.flag .cta{margin-top:auto;align-self:flex-start;color:#fff;background:var(--accent);border-radius:8px;padding:8px 16px;font-weight:600;font-size:14px}
-.flag .cta:hover{background:var(--accent-hover)}
-.journey{margin-top:14px}
-.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:18px}
-.phase:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--faint)}
-.phase-num{width:44px;height:44px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
-.phase-body h3{margin:2px 0 4px;font-size:16px}
-.phase-body p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink-2)}
-.pill:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:28px}.topbar{max-width:100vw;padding:10px 16px}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.book{grid-template-columns:1fr}.book-toc{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr}}
-.flow-hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:24px 26px;margin:8px 0 22px}
-.flow-eyebrow{margin:0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.flow-hero h2{margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.25}
-.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:15px;max-width:780px}
+/* ---- Shared Code/Table Wrappers & Back-to-Top ---- */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.code-wrap{position:relative;margin:14px 0}
+.code-wrap pre{margin:0!important;padding-right:64px!important}
+.code-copy{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font:600 11.5px/1.2 var(--sans);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.code-copy:hover,.code-copy.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.back-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;width:42px;height:42px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---- RK3588 Flow Banner ---- */
+.flow-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px;margin:6px 0 22px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.flow-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light),transparent 80%)}
+.flow-eyebrow{margin:0;color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.flow-hero h2{margin:6px 0 6px;font-size:clamp(21px,3vw,27px);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.flow-lead{margin:0 0 18px;color:var(--ink-2);font-size:14.8px;max-width:780px;overflow-wrap:anywhere}
 .flow-track{display:flex;align-items:stretch;gap:0}
-.flow-stage{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.flow-stage:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 22px rgba(232,88,12,.12)}
-.flow-done{border-top:4px solid var(--accent)}
-.flow-planned{border-top:4px solid var(--muted)}
+.flow-stage{flex:1 1 0;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:15px 13px 13px;display:flex;flex-direction:column;gap:6px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.flow-stage:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow-sm)}
+.flow-done{border-top:3px solid var(--accent)}
+.flow-planned{border-top:3px solid var(--muted)}
 .flow-head{display:flex;align-items:center;gap:8px}
-.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.flow-num{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:800 11.5px/1 var(--mono);flex:none}
 .flow-done .flow-num{background:var(--accent);color:#fff}
-.flow-planned .flow-num{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-.flow-icon{width:20px;height:20px;color:var(--accent);flex:none}
+.flow-planned .flow-num{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.flow-icon{width:19px;height:19px;color:var(--accent);flex:none}
 .flow-planned .flow-icon{color:var(--muted)}
-.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
-.flow-stage small{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.flow-tag{align-self:flex-start;margin-top:2px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
-.flow-hero h2,.flow-lead{overflow-wrap:anywhere}
+.flow-stage b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.flow-stage small{color:var(--muted);font-size:12.2px;line-height:1.5;overflow-wrap:anywhere}
+.flow-tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;max-width:100%;white-space:normal;line-height:1.4;text-align:center}
 .flow-tag-done{background:var(--soft);color:var(--accent);border:1px solid var(--faint)}
-.flow-tag-planned{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.flow-tag-planned{background:var(--panel);color:var(--muted);border:1px dashed var(--line-strong)}
 .flow-arrow{flex:none;display:flex;align-items:center;justify-content:center;width:20px;color:var(--accent);font-size:18px}
 .flow-arrow-plan{color:var(--muted)}
-.flow-arrow svg{width:16px;height:16px}
+.flow-arrow svg{width:15px;height:15px}
 .flow-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:16px}
 .flow-note span{display:inline-flex;align-items:center;gap:6px}
 .flow-swatch{width:10px;height:10px;border-radius:999px;display:inline-block}
 .flow-swatch-done{background:var(--accent)}
 .flow-swatch-plan{background:transparent;border:1.5px dashed var(--muted)}
 .flow-phase{margin:16px 0 4px}
-.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.04em}
+.flow-phase-label{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 12px;margin-bottom:12px;letter-spacing:.03em}
 .flow-branch{display:flex;justify-content:center;margin-bottom:2px}
-.flow-branch .flow-stage{flex:none;width:280px;max-width:100%}
+.flow-branch .flow-stage{flex:none;width:300px;max-width:100%}
 .flow-branch-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0}
 .flow-branch-split .flow-arrow{width:auto;height:18px}
 .flow-branch-split .flow-arrow svg{transform:rotate(90deg)}
 .flow-branch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
+.flow-boundary{display:flex;align-items:center;gap:12px;margin:22px 0 8px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.03em;overflow-wrap:anywhere}
 .flow-boundary::before,.flow-boundary::after{content:"";flex:1;height:1px;background:var(--line);min-width:24px}
-@media(max-width:880px){.flow-track{flex-direction:column;gap:10px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
-.article{max-width:960px;margin:0 auto;padding:28px 24px 48px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(28,36,55,.06)}
-.doc-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 6px}
-.doc-meta a{color:var(--accent)}
-.article h1{font-size:26px;margin:10px 0 18px}.article h2{font-size:20px;font-weight:800;margin:30px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:6px}.article h3{font-size:16px;margin:22px 0 8px}.article h4{font-size:15px;margin:18px 0 6px}
-.article p{margin:10px 0}.article ul,.article ol{padding-left:26px;margin:10px 0}.article li{display:list-item;border:0;padding:3px 0;color:var(--ink)}.article li::marker{color:var(--accent)}
-.article code{font-family:Consolas,"Courier New",monospace;font-size:13px;border-radius:4px;padding:1px 6px;background:rgba(232,88,12,.08);color:#C4480A;border:1px solid rgba(232,88,12,.12)}
-.article pre{background:var(--ink);color:#F2F5F8;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.5px;line-height:1.6}
-.article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto;border:1px solid var(--line)}.article th,.article td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.article th{background:#EFF2F7}.article tr:nth-child(even) td{background:#F8FAFD}
-.article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;color:var(--ink-2)}.article blockquote p{color:inherit;margin:4px 0}
-.article img{max-width:100%;border:1px solid var(--line);border-radius:8px}.article hr{border:0;height:1px;background:var(--line);margin:24px 0}
-.article a{color:var(--accent)}
-.article pre.mermaid{background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:14px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+/* ---- Footer ---- */
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:44px;padding:24px 24px 40px;line-height:1.65}
+/* ---- Responsive Breakpoints ---- */
+@media(max-width:1040px){.flagship{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-track{flex-direction:column;gap:8px}.flow-arrow{transform:rotate(90deg);height:16px;width:auto}.flow-branch-row,.flow-branch-split{grid-template-columns:1fr}.flow-branch-split{display:none}.flow-branch .flow-stage{width:100%}}
+@media(max-width:960px){.topbar-inner{flex-wrap:wrap;padding:10px 16px;min-height:56px}.topbar-actions{margin-left:auto}.menu-btn{display:inline-flex}.pnav{display:none;order:3;flex-direction:column;align-items:stretch;width:100%;max-width:100%;margin:8px 0 4px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);gap:4px;overflow:visible}.topbar.nav-open .pnav{display:flex}.pnav-item{padding:10px 14px;border-radius:9px;font-size:14.5px;min-height:42px;display:flex;align-items:center}}
+@media(max-width:820px){.roles,.docs,.stage-grid,.arch-row,.pipeline,.tool-grid,.index-grid,.index-filters,.flagship{grid-template-columns:minmax(0,1fr)}.index-entry{grid-template-columns:1fr}.index-entry>span{text-align:left}.arch-row,.arch-box{margin-left:0}h1{font-size:26px}.topbar{max-width:100vw}.pnav{width:100%;max-width:100%;margin-left:0}header,main,footer{width:100%;max-width:100vw;min-width:0;overflow-wrap:anywhere}header.page-head{padding:24px 16px 20px}main{padding:16px}.hero{grid-template-columns:1fr;padding:20px 18px}.book{grid-template-columns:1fr;gap:14px}.book-toc{position:static;max-height:none;padding:12px 14px}.toc-drawer>summary{display:flex}.toc-drawer[open]>summary{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}.stats{grid-template-columns:repeat(2,1fr)}.stat+.stat::before{display:none}.stat{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:last-child{grid-column:1/-1;border-bottom:0;border-right:0}.search,.index-filters select{font-size:16px}.search-kbd{display:none}.search-clear{right:12px}.search{padding-right:42px}.flow-hero{padding:20px 16px}.phase{grid-template-columns:36px minmax(0,1fr);gap:11px}.phase-num{width:36px;height:36px;font-size:12.5px}.phase:not(:last-child)::before{left:17px;top:36px}.phase-body{padding:13px 14px}.doc-body{padding:14px 16px 20px;border-radius:var(--r-md)}.entry{padding:16px}.arch-svg-wrap{padding:10px}.back-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px}footer{padding:20px 16px 36px;margin-top:28px}}
+@media(max-width:480px){.topbar .brand-text{font-size:14px}.hero-copy .lead b{font-size:15.5px}.quickstart a{padding:11px 32px 11px 13px}.pill{padding:6px 12px;font-size:12.5px}.entry h3 code{font-size:13.2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+header.doc-head{padding:28px 24px 20px}
+.article{max-width:1132px;margin:22px auto 0;padding:30px 34px 44px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.doc-meta{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:10px 0 4px}
+.doc-meta a{color:var(--accent);font-weight:600}
+.doc-meta a:hover{text-decoration:underline}
+.doc-meta code{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;overflow-wrap:anywhere}
+.article h1{font-size:clamp(22px,3.2vw,28px);margin:10px 0 18px;letter-spacing:-.02em}
+.article h2{font-size:clamp(18px,2.4vw,21px);font-weight:800;margin:34px 0 12px;padding:0 0 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid var(--accent);scroll-margin-top:76px;line-height:1.35}
+.article h3{font-size:16.5px;font-weight:700;margin:24px 0 8px;scroll-margin-top:76px;color:var(--ink)}
+.article h4{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--ink-2)}
+.article p{margin:11px 0;color:var(--ink-2);font-size:15.2px;line-height:1.78}
+.article strong,.article b{color:var(--ink)}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{display:list-item;border:0;padding:4px 0;color:var(--ink-2);font-size:15px;line-height:1.72}
+.article li::marker{color:var(--accent);font-weight:700}
+.article code{font-family:var(--mono);font-size:12.8px;border-radius:5px;padding:1px 6px;background:var(--soft);color:var(--accent);border:1px solid var(--faint);overflow-wrap:anywhere}
+.article pre{background:var(--code-bg);color:var(--code-fg);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:15px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;scrollbar-width:thin}
+.article pre code{background:none;color:inherit;border:0;padding:0;font-size:12.8px;line-height:1.62;overflow-wrap:normal;white-space:pre}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:13.8px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.55}
+.article th{background:var(--surface-2);color:var(--ink);font-weight:700;white-space:nowrap}
+.article tr:last-child td{border-bottom:0}
+.article tr:nth-child(even) td{background:rgba(23,32,51,.02)}
+html[data-theme="dark"] .article tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.article blockquote{margin:16px 0;padding:12px 18px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;color:var(--ink-2)}
+.article blockquote p{color:inherit;margin:4px 0;font-size:14.5px}
+.article img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;box-shadow:var(--shadow-xs)}
+.article hr{border:0;height:1px;background:var(--line);margin:28px 0}
+.article a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(232,88,12,.35);text-underline-offset:3px}
+.article a:hover{text-decoration-color:var(--accent)}
+.article pre.mermaid{background:#FFFFFF;color:#172033;font-family:inherit;font-size:14px;padding:18px 14px;text-align:center;border:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .article pre.mermaid svg{max-width:100%;height:auto}
-.reading-summary{max-width:820px;margin:0 auto 22px;padding:18px 22px;background:var(--soft);border:1px solid var(--faint);border-left:5px solid var(--accent);border-radius:10px;color:var(--ink-2);font-size:16px;line-height:1.75}
-.reading-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,760px);justify-content:center;gap:28px;align-items:start}
-.reading-layout-single{display:block;max-width:800px}.reading-content{min-width:0}
-.reading-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px}
-.reading-toc strong{display:block;margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.08em}
-.reading-toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--muted)}.reading-toc a:hover{background:var(--soft);color:var(--accent)}.reading-toc .toc-level-3{padding-left:20px;font-size:12px}
-.next-reading{margin:38px 0 4px;padding-top:20px;border-top:1px solid var(--line)}.next-reading>small{display:block;margin-bottom:8px;color:var(--muted)}
-.next-reading a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;background:var(--soft);border:1px solid var(--faint);border-radius:10px}.next-reading span{font-size:12px;color:var(--accent)}.next-reading b{grid-column:1;color:var(--ink)}.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--accent)}
-@media(max-width:820px){.article{padding:18px 14px 32px;border:0;border-radius:0}.reading-summary{margin:0 14px 16px;padding:14px 16px}.reading-layout{display:block}.reading-toc{position:static;max-height:none;margin:0 14px 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.reading-toc a{display:inline-block;margin:2px 4px 2px 0}.reading-toc .toc-level-3{padding-left:8px}}</style></head><body>
-<div class="topbar"><a class="brand" href="../../customer-portal.html"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"><span>EvoVerse SDK<small>Docs</small></span></a><nav class="pnav"><a class="pnav-item on" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a><a class="pnav-item" href="../../cli-reference.html">CLI Reference</a><a class="pnav-item" href="../../mcp-reference.html">MCP Tool Reference</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav></div>
-<header><p class="tag">EvoVerse SDK v1.0.1</p>
+.reading-summary{margin:0 0 24px;padding:16px 20px;background:var(--soft);border:1px solid var(--faint);border-left:4px solid var(--accent);border-radius:var(--r-md);color:var(--ink-2);font-size:15.2px;line-height:1.72}
+.reading-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+.reading-layout-single{display:block;max-width:820px;margin:0 auto}
+.reading-content{min-width:0;max-width:780px}
+.reading-toc{position:sticky;top:74px;max-height:calc(100vh - 96px);overflow:auto;background:transparent;border-left:2px solid var(--line);padding:4px 0 4px 14px;font-size:13px;scrollbar-width:thin}
+.reading-toc .toc-label{display:block;margin:0 0 8px;color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.reading-toc a{display:block;padding:4px 9px;border-radius:7px;color:var(--muted);text-decoration:none;line-height:1.42;overflow-wrap:anywhere}
+.reading-toc a:hover{background:var(--soft);color:var(--accent)}
+.reading-toc a.is-active{background:var(--soft);color:var(--accent);font-weight:700}
+.reading-toc .toc-level-3{padding-left:20px;font-size:12.2px}
+.next-reading{margin:40px 0 4px;padding-top:22px;border-top:1px solid var(--line)}
+.next-reading>small{display:block;margin-bottom:8px;color:var(--muted);font-size:12.5px}
+.next-reading a{display:grid;grid-template-columns:1fr auto;gap:3px 16px;align-items:center;padding:16px 20px;background:var(--soft);border:1px solid var(--faint);border-radius:var(--r-md);text-decoration:none}
+.next-reading a:hover{border-color:var(--accent);box-shadow:var(--shadow-sm);transform:translateX(2px)}
+.next-reading span{font-size:12px;font-weight:700;color:var(--accent)}
+.next-reading b{grid-column:1;color:var(--ink);font-size:15.5px}
+.next-reading em{grid-column:2;grid-row:1/3;font-style:normal;font-size:22px;color:var(--accent)}
+@media(max-width:860px){header.doc-head{padding:20px 16px 16px}.article{margin:0;padding:18px 16px 32px;border-left:0;border-right:0;border-radius:0;box-shadow:none}.reading-summary{margin:0 0 16px;padding:13px 15px;font-size:14.5px}.reading-layout{display:block}.reading-content{max-width:none}.reading-toc{position:static;max-height:none;margin:0 0 18px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r-md)}.reading-toc .toc-label{display:none}.toc-drawer>summary{display:flex}.toc-drawer[open]>summary{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}.reading-toc a{padding:6px 8px;font-size:13.5px}.reading-toc .toc-level-3{padding-left:18px;font-size:12.8px}.article h2{font-size:18.5px;margin-top:26px}.article p,.article li{font-size:15px}.article th{white-space:normal}.next-reading a{padding:14px 16px}}</style></head><body>
+<div class="topbar" id="topbar"><div class="topbar-inner"><a class="brand" href="../../customer-portal.html"><span class="brand-mark"><img src="../../assets/evoverse-logo.png" alt="EvoVerse"></span><span class="brand-text">EvoVerse SDK<small>Docs</small></span></a><nav class="pnav" id="pnav"><a class="pnav-item on" href="../../customer-portal.html">EvoVerse SDK</a><a class="pnav-item" href="../../tutorials.html">Tutorials</a><a class="pnav-item" href="../../efinity-adapter.html">Efinity Adapter</a><a class="pnav-item" href="../../rk3588-adapter.html">RK3588 Adapter</a><a class="pnav-item" href="../../skills.html">Skills</a><a class="pnav-item" href="../../boards.html">Boards and Materials</a><a class="pnav-item" href="../../cli-reference.html">CLI Reference</a><a class="pnav-item" href="../../mcp-reference.html">MCP Tool Reference</a><a class="pnav-item" href="https://github.com/butonlyif/evoverse-sdk-releases/discussions" target="_blank" rel="noopener noreferrer">Community</a></nav><div class="topbar-actions"><button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme"><svg class="ic ic-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic ic-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="icon-btn menu-btn" id="nav-toggle" aria-expanded="false" aria-controls="pnav" aria-label="Toggle navigation menu"><svg class="ic ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><div class="read-progress" id="read-progress" aria-hidden="true"></div></div>
+<div class="page-head-band"><header class="doc-head"><p class="tag">EvoVerse SDK v1.1.0</p>
 <p class="doc-meta"><a href="../../customer-portal.html">← Back to EvoVerse SDK</a>
 <span>Look things up by function once you know the main flow; not required onboarding reading.</span>
 <code>sdk/user-manual.md</code>
-<a href="../../../sdk/user-manual.md">Markdown source</a></p>
-<h1>SDK Function Reference Manual</h1></header>
-<main class="article"><p class="reading-summary">Look things up by function once you know the main flow; not required onboarding reading.</p><div class="reading-layout"><aside class="reading-toc"><strong>On this page</strong><a class="toc-level-2" href="#contents">Contents</a><a class="toc-level-2" href="#1-quick-start">1. Quick start</a><a class="toc-level-3" href="#1-1-the-fastest-path-30-minutes">1.1 The fastest path (30 minutes)</a><a class="toc-level-3" href="#1-2-the-full-learning-path">1.2 The full learning path</a><a class="toc-level-2" href="#2-system-architecture">2. System architecture</a><a class="toc-level-3" href="#2-1-layered-architecture">2.1 Layered architecture</a><a class="toc-level-3" href="#2-2-multi-chip-support">2.2 Multi-chip support</a><a class="toc-level-2" href="#3-installation-and-configuration">3. Installation and configuration</a><a class="toc-level-3" href="#3-1-install-the-extensions">3.1 Install the extensions</a><a class="toc-level-3" href="#3-1-1-workbench-adapter-plug-ins-v0-8-0">3.1.1 Workbench Adapter plug-ins (v0.8.0+)</a><a class="toc-level-3" href="#3-2-first-time-initialization-set-up">3.2 First-time initialization (Set Up)</a><a class="toc-level-3" href="#3-3-configure-toolchain-paths">3.3 Configure toolchain paths</a><a class="toc-level-3" href="#3-4-platform-differences">3.4 Platform differences</a><a class="toc-level-2" href="#4-ui-overview">4. UI overview</a><a class="toc-level-3" href="#4-1-view-containers">4.1 View containers</a><a class="toc-level-3" href="#4-2-the-welcome-main-entry">4.2 The Welcome main entry</a><a class="toc-level-3" href="#4-2-1-workspace-switching-with-multiple-adapters-installed">4.2.1 Workspace switching (with multiple Adapters installed)</a><a class="toc-level-3" href="#4-2-2-the-control-page-lifecycle-projection-and-adoption-confirmation">4.2.2 The Control page: lifecycle projection and adoption confirmation</a><a class="toc-level-3" href="#4-3-the-workbench-6-tabs">4.3 The Workbench (6 tabs)</a><a class="toc-level-3" href="#4-4-the-board-catalog-view">4.4 The Board Catalog view</a><a class="toc-level-3" href="#4-5-the-project-explorer-view">4.5 The Project Explorer view</a><a class="toc-level-3" href="#4-6-webview-panels">4.6 Webview panels</a><a class="toc-level-3" href="#4-7-status-bar">4.7 Status bar</a><a class="toc-level-3" href="#4-8-editor-title-bar-buttons">4.8 Editor title-bar buttons</a><a class="toc-level-2" href="#5-project-management">5. Project management</a><a class="toc-level-3" href="#5-1-create-a-project-with-natural-language">5.1 Create a project with natural language</a><a class="toc-level-3" href="#5-2-take-over-an-existing-project">5.2 Take over an existing project</a><a class="toc-level-3" href="#5-3-project-directory-layout">5.3 Project directory layout</a><a class="toc-level-3" href="#5-4-sync-project-files">5.4 Sync project files</a><a class="toc-level-2" href="#6-catalog-material-management">6. Catalog material management</a><a class="toc-level-3" href="#6-1-catalog-structure">6.1 Catalog structure</a><a class="toc-level-3" href="#6-2-sync-the-catalog">6.2 Sync the Catalog</a><a class="toc-level-3" href="#6-3-browse-and-query">6.3 Browse and query</a><a class="toc-level-3" href="#6-4-validate-materials">6.4 Validate materials</a><a class="toc-level-2" href="#7-building">7. Building</a><a class="toc-level-3" href="#7-1-build-command-overview">7.1 Build command overview</a><a class="toc-level-3" href="#7-2-build-modes">7.2 Build modes</a><a class="toc-level-3" href="#7-3-build-flow-details">7.3 Build flow details</a><a class="toc-level-3" href="#7-4-parallel-builds">7.4 Parallel builds</a><a class="toc-level-3" href="#7-5-sdc-pre-check">7.5 SDC pre-check</a><a class="toc-level-3" href="#7-6-build-parameter-panel">7.6 Build parameter panel</a><a class="toc-level-3" href="#7-7-open-in-the-efinity-gui">7.7 Open in the Efinity GUI</a><a class="toc-level-2" href="#8-build-report">8. Build report</a><a class="toc-level-3" href="#8-1-open-the-report">8.1 Open the report</a><a class="toc-level-3" href="#8-2-report-tabs">8.2 Report tabs</a><a class="toc-level-2" href="#9-simulation">9. Simulation</a><a class="toc-level-3" href="#9-1-run-a-simulation">9.1 Run a simulation</a><a class="toc-level-3" href="#9-2-view-waveforms">9.2 View waveforms</a><a class="toc-level-3" href="#9-3-pipeline-regression-simulation">9.3 Pipeline regression simulation</a><a class="toc-level-2" href="#10-timing-analysis-and-optimization">10. Timing analysis and optimization</a><a class="toc-level-3" href="#10-1-timing-diagnosis">10.1 Timing diagnosis</a><a class="toc-level-3" href="#10-2-tcl-console">10.2 Tcl console</a><a class="toc-level-3" href="#10-3-datapath-tracing">10.3 Datapath tracing</a><a class="toc-level-3" href="#10-4-pipeline-depth-analysis">10.4 Pipeline depth analysis</a><a class="toc-level-3" href="#10-5-build-strategy-suggestions-buildstrategyadvisor">10.5 Build strategy suggestions (BuildStrategyAdvisor)</a><a class="toc-level-3" href="#10-6-project-health-check">10.6 Project health check</a><a class="toc-level-2" href="#11-debug-and-programming">11. Debug and programming</a><a class="toc-level-3" href="#11-1-program-the-fpga">11.1 Program the FPGA</a><a class="toc-level-3" href="#11-2-on-chip-debug-redone-in-v0-9-0-pure-cli">11.2 On-chip debug (redone in v0.9.0, pure CLI)</a><a class="toc-level-3" href="#11-3-mark-debug-signals-editor-right-click">11.3 Mark debug signals (editor right-click)</a><a class="toc-level-3" href="#11-4-natural-language-debug-plans-debug-intent">11.4 Natural-language debug plans (Debug Intent)</a><a class="toc-level-2" href="#12-code-style-check">12. Code style check</a><a class="toc-level-3" href="#12-1-whole-project-check">12.1 Whole-project check</a><a class="toc-level-3" href="#12-2-single-file-check">12.2 Single-file check</a><a class="toc-level-3" href="#12-3-check-results">12.3 Check results</a><a class="toc-level-3" href="#12-4-rule-categories-21-rules">12.4 Rule categories (21 rules)</a><a class="toc-level-3" href="#12-5-design-assurance-and-rule-management">12.5 Design Assurance and rule management</a><a class="toc-level-2" href="#13-ip-management">13. IP management</a><a class="toc-level-3" href="#13-1-two-configuration-paths">13.1 Two configuration paths</a><a class="toc-level-3" href="#13-2-configure-complex-ip-in-efinity">13.2 Configure complex IP in Efinity</a><a class="toc-level-3" href="#13-3-browse-available-ip">13.3 Browse available IP</a><a class="toc-level-3" href="#13-4-view-ip-parameters">13.4 View IP parameters</a><a class="toc-level-3" href="#13-5-add-ip-to-a-project">13.5 Add IP to a project</a><a class="toc-level-3" href="#13-6-configure-ip-parameters-inside-vs-code">13.6 Configure IP parameters inside VS Code</a><a class="toc-level-3" href="#13-7-regenerate-an-ip">13.7 Regenerate an IP</a><a class="toc-level-2" href="#14-interface-design-designapi-new-in-v0-7-2">14. Interface design (DesignAPI, new in v0.7.2)</a><a class="toc-level-3" href="#14-1-how-the-three-interface-files-relate">14.1 How the three interface files relate</a><a class="toc-level-3" href="#14-2-open-the-native-design">14.2 Open the native design</a><a class="toc-level-3" href="#14-3-run-the-designapi-drc">14.3 Run the DesignAPI DRC</a><a class="toc-level-3" href="#14-4-add-and-remove-interface-blocks">14.4 Add and remove interface blocks</a><a class="toc-level-3" href="#14-5-edit-interface-properties">14.5 Edit interface properties</a><a class="toc-level-3" href="#14-6-preview-automatic-resource-assignment">14.6 Preview automatic resource assignment</a><a class="toc-level-3" href="#14-7-complete-list-of-cli-subcommands">14.7 Complete list of CLI subcommands</a><a class="toc-level-3" href="#14-8-common-issues">14.8 Common issues</a><a class="toc-level-2" href="#15-risc-v-software-development">15. RISC-V software development</a><a class="toc-level-3" href="#15-1-create-a-risc-v-soc-hardware-project">15.1 Create a RISC-V SoC hardware project</a><a class="toc-level-3" href="#15-2-configure-the-risc-v-toolchain">15.2 Configure the RISC-V toolchain</a><a class="toc-level-3" href="#15-3-create-a-software-application">15.3 Create a software application</a><a class="toc-level-3" href="#15-4-build-flash-software">15.4 Build/flash software</a><a class="toc-level-3" href="#15-5-regenerate-the-bsp">15.5 Regenerate the BSP</a><a class="toc-level-3" href="#15-6-rk3588-soc-workspace-v0-8-0">15.6 RK3588 SoC Workspace (v0.8.0+)</a><a class="toc-level-3" href="#build-flow">Build flow</a><a class="toc-level-3" href="#profile-discovery">Profile discovery</a><a class="toc-level-3" href="#flash-debug-notes">Flash/Debug notes</a><a class="toc-level-3" href="#15-7-system-workspace-multi-chip-topologies">15.7 System Workspace (multi-chip topologies)</a><a class="toc-level-3" href="#functions">Functions</a><a class="toc-level-3" href="#multi-chip-project-manifest">Multi-chip project manifest</a><a class="toc-level-3" href="#15-8-specification-driven-risc-v-software-verification-loop-v1-0-0">15.8 Specification-driven RISC-V software verification loop (v1.0.0)</a><a class="toc-level-2" href="#16-board-maintenance">16. Board maintenance</a><a class="toc-level-3" href="#16-1-create-a-new-board">16.1 Create a new board</a><a class="toc-level-3" href="#16-2-import-a-board">16.2 Import a board</a><a class="toc-level-3" href="#16-3-board-designer">16.3 Board Designer</a><a class="toc-level-3" href="#16-4-view-the-current-manifest">16.4 View the current manifest</a><a class="toc-level-3" href="#16-5-validate-a-manifest">16.5 Validate a manifest</a><a class="toc-level-3" href="#16-6-browse-demos">16.6 Browse Demos</a><a class="toc-level-2" href="#17-ai-assisted-features">17. AI-assisted features</a><a class="toc-level-3" href="#17-1-ai-error-diagnosis">17.1 AI error diagnosis</a><a class="toc-level-3" href="#17-2-copilot-context-building">17.2 Copilot context building</a><a class="toc-level-3" href="#17-3-video-ip-assurance">17.3 Video IP Assurance</a><a class="toc-level-3" href="#17-4-rtl-dependency-tracking">17.4 RTL dependency tracking</a><a class="toc-level-2" href="#18-knowledge-base">18. Knowledge base</a><a class="toc-level-3" href="#18-1-view-the-knowledge-base">18.1 View the knowledge base</a><a class="toc-level-3" href="#18-2-capture-knowledge-entries">18.2 Capture knowledge entries</a><a class="toc-level-2" href="#19-cli-command-line-tool">19. CLI command-line tool</a><a class="toc-level-3" href="#19-1-query-commands">19.1 Query commands</a><a class="toc-level-3" href="#19-2-project-commands">19.2 Project commands</a><a class="toc-level-3" href="#19-3-ip-management">19.3 IP management</a><a class="toc-level-3" href="#19-4-video-ip-assurance">19.4 Video IP Assurance</a><a class="toc-level-3" href="#19-5-material-management">19.5 Material management</a><a class="toc-level-3" href="#19-6-metadata-tools">19.6 Metadata tools</a><a class="toc-level-3" href="#19-7-design-assurance-assurance">19.7 Design Assurance (assurance)</a><a class="toc-level-3" href="#19-8-help">19.8 Help</a><a class="toc-level-2" href="#20-mcp-server-and-agent-conversations">20. MCP Server and Agent conversations</a><a class="toc-level-3" href="#20-1-mcp-server-tools">20.1 MCP Server tools</a><a class="toc-level-3" href="#20-2-agent-slash-commands">20.2 Agent slash commands</a><a class="toc-level-2" href="#21-configuration-reference">21. Configuration reference</a><a class="toc-level-3" href="#21-1-core-settings">21.1 Core settings</a><a class="toc-level-3" href="#21-2-build-settings">21.2 Build settings</a><a class="toc-level-3" href="#21-3-timing-settings">21.3 Timing settings</a><a class="toc-level-3" href="#21-4-programming-settings">21.4 Programming settings</a><a class="toc-level-3" href="#21-5-debug-settings">21.5 Debug settings</a><a class="toc-level-3" href="#21-6-risc-v-settings">21.6 RISC-V settings</a><a class="toc-level-3" href="#21-7-ai-feature-settings">21.7 AI feature settings</a><a class="toc-level-2" href="#22-faq">22. FAQ</a><a class="toc-level-3" href="#q1-no-evoverse-icon-after-installation">Q1: No EvoVerse icon after installation?</a><a class="toc-level-3" href="#q2-the-build-reports-efinity-not-found">Q2: The build reports &quot;Efinity not found&quot;?</a><a class="toc-level-3" href="#q3-simulation-reports-iverilog-not-found">Q3: Simulation reports &quot;iverilog not found&quot;?</a><a class="toc-level-3" href="#q4-how-do-i-migrate-an-existing-efinity-project-to-evoverse">Q4: How do I migrate an existing Efinity project to EvoVerse?</a><a class="toc-level-3" href="#q5-the-workbench-ip-tab-shows-no-instances-found">Q5: The Workbench IP tab shows &quot;No instances found&quot;?</a><a class="toc-level-3" href="#q6-the-timing-diagnosis-panel-shows-no-timing-data">Q6: The timing diagnosis panel shows &quot;No timing data&quot;?</a><a class="toc-level-3" href="#q7-the-evoverse-cli-command-is-not-found">Q7: The evoverse CLI command is not found?</a><a class="toc-level-3" href="#q8-how-do-i-update-the-sdk-to-a-new-version">Q8: How do I update the SDK to a new version?</a><a class="toc-level-3" href="#q9-what-works-on-macos">Q9: What works on macOS?</a><a class="toc-level-3" href="#q10-how-does-a-team-sync-the-catalog">Q10: How does a team sync the Catalog?</a><a class="toc-level-3" href="#q11-can-multiple-intents-advance-at-the-same-time">Q11: Can multiple Intents advance at the same time?</a><a class="toc-level-3" href="#q12-can-i-skip-generating-a-git-project">Q12: Can I skip generating a Git project?</a><a class="toc-level-2" href="#appendix-a-version-evolution-history">Appendix A: Version evolution history</a><a class="toc-level-3" href="#a1-build-and-health-check-behavior-changes-v0-7-1">A1. Build and health-check behavior changes (v0.7.1)</a><a class="toc-level-3" href="#a2-ai-diagnosis-behavior-changes-v0-7-1">A2. AI diagnosis behavior changes (v0.7.1)</a><a class="toc-level-3" href="#a3-build-parameter-panel-introduced-in-v0-7-1-adjusted-in-v0-8-0">A3. Build parameter panel (introduced in v0.7.1, adjusted in v0.8.0)</a><a class="toc-level-3" href="#a4-hdl-watcher-behavior-changes-v0-7-1">A4. HDL watcher behavior changes (v0.7.1)</a><a class="toc-level-3" href="#a5-interface-design-paradigm-change-new-in-v0-7-2">A5. Interface design paradigm change (new in v0.7.2)</a></aside><div class="reading-content"><blockquote>
-<p>EvoVerse SDK v1.0.1 · 2026-11-28</p>
-<p><strong>Version</strong>: v1.0.1
-<strong>Last updated</strong>: 2026-09-30
-<strong>Applies to SDK version</strong>: v1.0.1
+</p>
+<h1>SDK Function Reference Manual</h1></header></div>
+<main class="article"><p class="reading-summary">Look things up by function once you know the main flow; not required onboarding reading.</p><div class="reading-layout"><aside class="reading-toc"><strong class="toc-label">On this page</strong><details class="toc-drawer" open><summary>On this page</summary><div class="toc-links"><a class="toc-level-2" href="#contents">Contents</a><a class="toc-level-2" href="#1-quick-start">1. Quick start</a><a class="toc-level-3" href="#1-1-the-fastest-path-30-minutes">1.1 The fastest path (30 minutes)</a><a class="toc-level-3" href="#1-2-the-full-learning-path">1.2 The full learning path</a><a class="toc-level-2" href="#2-system-architecture">2. System architecture</a><a class="toc-level-3" href="#2-1-layered-architecture">2.1 Layered architecture</a><a class="toc-level-3" href="#2-2-multi-chip-support">2.2 Multi-chip support</a><a class="toc-level-2" href="#3-installation-and-configuration">3. Installation and configuration</a><a class="toc-level-3" href="#3-1-install-the-extensions">3.1 Install the extensions</a><a class="toc-level-3" href="#3-1-1-workbench-adapter-plug-ins-v0-8-0">3.1.1 Workbench Adapter plug-ins (v0.8.0+)</a><a class="toc-level-3" href="#3-2-first-time-initialization-set-up">3.2 First-time initialization (Set Up)</a><a class="toc-level-3" href="#3-3-configure-toolchain-paths">3.3 Configure toolchain paths</a><a class="toc-level-3" href="#3-4-platform-differences">3.4 Platform differences</a><a class="toc-level-2" href="#4-ui-overview">4. UI overview</a><a class="toc-level-3" href="#4-1-view-containers">4.1 View containers</a><a class="toc-level-3" href="#4-2-the-welcome-main-entry">4.2 The Welcome main entry</a><a class="toc-level-3" href="#4-2-1-workspaces">4.2.1 Workspaces</a><a class="toc-level-3" href="#4-2-2-design-review">4.2.2 Design review</a><a class="toc-level-3" href="#4-3-workbench">4.3 Workbench</a><a class="toc-level-3" href="#4-4-catalog">4.4 Catalog</a><a class="toc-level-3" href="#4-5-the-project-explorer-view">4.5 The Project Explorer view</a><a class="toc-level-3" href="#4-6-webview-panels">4.6 Webview panels</a><a class="toc-level-3" href="#4-7-status-bar">4.7 Status bar</a><a class="toc-level-3" href="#4-8-editor-commands">4.8 Editor commands</a><a class="toc-level-2" href="#5-project-management">5. Project management</a><a class="toc-level-3" href="#5-1-create-a-project-with-natural-language">5.1 Create a project with natural language</a><a class="toc-level-3" href="#5-2-take-over-an-existing-project">5.2 Take over an existing project</a><a class="toc-level-3" href="#5-3-project-directory-layout">5.3 Project directory layout</a><a class="toc-level-3" href="#5-4-sync-project-files">5.4 Sync project files</a><a class="toc-level-2" href="#6-catalog-material-management">6. Catalog material management</a><a class="toc-level-3" href="#6-1-catalog-structure">6.1 Catalog structure</a><a class="toc-level-3" href="#6-2-sync-the-catalog">6.2 Sync the Catalog</a><a class="toc-level-3" href="#6-3-browse-and-query">6.3 Browse and query</a><a class="toc-level-3" href="#6-4-validate-materials">6.4 Validate materials</a><a class="toc-level-2" href="#7-building">7. Building</a><a class="toc-level-3" href="#7-1-build-command-overview">7.1 Build command overview</a><a class="toc-level-3" href="#7-2-build-modes">7.2 Build modes</a><a class="toc-level-3" href="#7-3-build-flow-details">7.3 Build flow details</a><a class="toc-level-3" href="#7-4-parallel-builds">7.4 Parallel builds</a><a class="toc-level-3" href="#7-5-sdc-pre-check">7.5 SDC pre-check</a><a class="toc-level-3" href="#7-6-build-parameter-panel">7.6 Build parameter panel</a><a class="toc-level-3" href="#7-7-open-in-the-efinity-gui">7.7 Open in the Efinity GUI</a><a class="toc-level-2" href="#8-build-report">8. Build report</a><a class="toc-level-3" href="#8-1-open-the-report">8.1 Open the report</a><a class="toc-level-3" href="#8-2-report-tabs">8.2 Report tabs</a><a class="toc-level-2" href="#9-simulation">9. Simulation</a><a class="toc-level-3" href="#9-1-run-a-simulation">9.1 Run a simulation</a><a class="toc-level-3" href="#9-2-view-waveforms">9.2 View waveforms</a><a class="toc-level-3" href="#9-3-pipeline-regression-simulation">9.3 Pipeline regression simulation</a><a class="toc-level-2" href="#10-timing-analysis-and-optimization">10. Timing analysis and optimization</a><a class="toc-level-3" href="#10-1-timing-diagnosis">10.1 Timing diagnosis</a><a class="toc-level-3" href="#10-2-tcl-console">10.2 Tcl console</a><a class="toc-level-3" href="#10-3-datapath-tracing">10.3 Datapath tracing</a><a class="toc-level-3" href="#10-4-pipeline-depth-analysis">10.4 Pipeline depth analysis</a><a class="toc-level-3" href="#10-5-build-strategy-suggestions-buildstrategyadvisor">10.5 Build strategy suggestions (BuildStrategyAdvisor)</a><a class="toc-level-3" href="#10-6-project-health-check">10.6 Project health check</a><a class="toc-level-2" href="#11-debug-and-programming">11. Debug and programming</a><a class="toc-level-3" href="#11-1-program-the-fpga">11.1 Program the FPGA</a><a class="toc-level-3" href="#11-2-on-chip-debug-redone-in-v0-9-0-pure-cli">11.2 On-chip debug (redone in v0.9.0, pure CLI)</a><a class="toc-level-3" href="#11-3-mark-debug-signals-editor-right-click">11.3 Mark debug signals (editor right-click)</a><a class="toc-level-3" href="#11-4-natural-language-debug-plans-debug-intent">11.4 Natural-language debug plans (Debug Intent)</a><a class="toc-level-2" href="#12-code-style-check">12. Code style check</a><a class="toc-level-3" href="#12-1-whole-project-check">12.1 Whole-project check</a><a class="toc-level-3" href="#12-2-single-file-check">12.2 Single-file check</a><a class="toc-level-3" href="#12-3-check-results">12.3 Check results</a><a class="toc-level-3" href="#12-4-rule-categories-21-rules">12.4 Rule categories (21 rules)</a><a class="toc-level-3" href="#12-5-design-assurance-and-rule-management">12.5 Design Assurance and rule management</a><a class="toc-level-2" href="#13-ip-management">13. IP management</a><a class="toc-level-3" href="#13-1-two-configuration-paths">13.1 Two configuration paths</a><a class="toc-level-3" href="#13-2-configure-complex-ip-in-efinity">13.2 Configure complex IP in Efinity</a><a class="toc-level-3" href="#13-3-browse-available-ip">13.3 Browse available IP</a><a class="toc-level-3" href="#13-4-view-ip-parameters">13.4 View IP parameters</a><a class="toc-level-3" href="#13-5-add-ip-to-a-project">13.5 Add IP to a project</a><a class="toc-level-3" href="#13-6-configure-ip-parameters-inside-vs-code">13.6 Configure IP parameters inside VS Code</a><a class="toc-level-3" href="#13-7-regenerate-an-ip">13.7 Regenerate an IP</a><a class="toc-level-2" href="#14-interface-design-designapi-new-in-v0-7-2">14. Interface design (DesignAPI, new in v0.7.2)</a><a class="toc-level-3" href="#14-1-how-the-three-interface-files-relate">14.1 How the three interface files relate</a><a class="toc-level-3" href="#14-2-open-the-native-design">14.2 Open the native design</a><a class="toc-level-3" href="#14-3-run-the-designapi-drc">14.3 Run the DesignAPI DRC</a><a class="toc-level-3" href="#14-4-add-and-remove-interface-blocks">14.4 Add and remove interface blocks</a><a class="toc-level-3" href="#14-5-edit-interface-properties">14.5 Edit interface properties</a><a class="toc-level-3" href="#14-6-preview-automatic-resource-assignment">14.6 Preview automatic resource assignment</a><a class="toc-level-3" href="#14-7-complete-list-of-cli-subcommands">14.7 Complete list of CLI subcommands</a><a class="toc-level-3" href="#14-8-common-issues">14.8 Common issues</a><a class="toc-level-2" href="#15-risc-v-software-development">15. RISC-V software development</a><a class="toc-level-3" href="#15-1-create-a-risc-v-soc-hardware-project">15.1 Create a RISC-V SoC hardware project</a><a class="toc-level-3" href="#15-2-configure-the-risc-v-toolchain">15.2 Configure the RISC-V toolchain</a><a class="toc-level-3" href="#15-3-create-a-software-application">15.3 Create a software application</a><a class="toc-level-3" href="#15-4-build-flash-software">15.4 Build/flash software</a><a class="toc-level-3" href="#15-5-regenerate-the-bsp">15.5 Regenerate the BSP</a><a class="toc-level-3" href="#15-6-rk3588-home">15.6 RK3588 Home</a><a class="toc-level-3" href="#15-7-system-workspace-multi-chip-topologies">15.7 System Workspace (multi-chip topologies)</a><a class="toc-level-3" href="#functions">Functions</a><a class="toc-level-3" href="#multi-chip-project-manifest">Multi-chip project manifest</a><a class="toc-level-3" href="#15-8-specification-driven-risc-v-software-verification-loop-v1-0-0">15.8 Specification-driven RISC-V software verification loop (v1.0.0)</a><a class="toc-level-2" href="#16-board-maintenance">16. Board maintenance</a><a class="toc-level-3" href="#16-1-create-a-new-board">16.1 Create a new board</a><a class="toc-level-3" href="#16-2-import-a-board">16.2 Import a board</a><a class="toc-level-3" href="#16-3-board-designer">16.3 Board Designer</a><a class="toc-level-3" href="#16-4-view-the-current-manifest">16.4 View the current manifest</a><a class="toc-level-3" href="#16-5-validate-a-manifest">16.5 Validate a manifest</a><a class="toc-level-3" href="#16-6-browse-demos">16.6 Browse Demos</a><a class="toc-level-2" href="#17-ai-assisted-features">17. AI-assisted features</a><a class="toc-level-3" href="#17-1-ai-error-diagnosis">17.1 AI error diagnosis</a><a class="toc-level-3" href="#17-2-copilot-context-building">17.2 Copilot context building</a><a class="toc-level-3" href="#17-3-video-ip-assurance">17.3 Video IP Assurance</a><a class="toc-level-3" href="#17-4-rtl-dependency-tracking">17.4 RTL dependency tracking</a><a class="toc-level-2" href="#18-knowledge-base">18. Knowledge base</a><a class="toc-level-3" href="#18-1-view-the-knowledge-base">18.1 View the knowledge base</a><a class="toc-level-3" href="#18-2-capture-knowledge-entries">18.2 Capture knowledge entries</a><a class="toc-level-2" href="#19-cli-command-line-tool">19. CLI command-line tool</a><a class="toc-level-3" href="#19-1-query-commands">19.1 Query commands</a><a class="toc-level-3" href="#19-2-project-commands">19.2 Project commands</a><a class="toc-level-3" href="#19-3-ip-management">19.3 IP management</a><a class="toc-level-3" href="#19-4-video-ip-assurance">19.4 Video IP Assurance</a><a class="toc-level-3" href="#19-5-material-management">19.5 Material management</a><a class="toc-level-3" href="#19-6-metadata-tools">19.6 Metadata tools</a><a class="toc-level-3" href="#19-7-design-assurance-assurance">19.7 Design Assurance (assurance)</a><a class="toc-level-3" href="#19-8-help">19.8 Help</a><a class="toc-level-2" href="#20-mcp-server-and-agent-conversations">20. MCP Server and Agent conversations</a><a class="toc-level-3" href="#20-1-mcp-server-tools">20.1 MCP Server tools</a><a class="toc-level-3" href="#20-2-agent-slash-commands">20.2 Agent slash commands</a><a class="toc-level-2" href="#21-configuration-reference">21. Configuration reference</a><a class="toc-level-3" href="#21-1-core-settings">21.1 Core settings</a><a class="toc-level-3" href="#21-2-build-settings">21.2 Build settings</a><a class="toc-level-3" href="#21-3-timing-settings">21.3 Timing settings</a><a class="toc-level-3" href="#21-4-programming-settings">21.4 Programming settings</a><a class="toc-level-3" href="#21-5-debug-settings">21.5 Debug settings</a><a class="toc-level-3" href="#21-6-risc-v-settings">21.6 RISC-V settings</a><a class="toc-level-3" href="#21-7-ai-feature-settings">21.7 AI feature settings</a><a class="toc-level-2" href="#22-faq">22. FAQ</a><a class="toc-level-3" href="#q1-no-evoverse-icon-after-installation">Q1: No EvoVerse icon after installation?</a><a class="toc-level-3" href="#q2-the-build-reports-efinity-not-found">Q2: The build reports &quot;Efinity not found&quot;?</a><a class="toc-level-3" href="#q3-simulation-reports-iverilog-not-found">Q3: Simulation reports &quot;iverilog not found&quot;?</a><a class="toc-level-3" href="#q4-how-do-i-migrate-an-existing-efinity-project-to-evoverse">Q4: How do I migrate an existing Efinity project to EvoVerse?</a><a class="toc-level-3" href="#q5-does-the-ip-catalog-list-project-instances">Q5. Does the IP catalog list project instances?</a><a class="toc-level-3" href="#q6-the-timing-diagnosis-panel-shows-no-timing-data">Q6: The timing diagnosis panel shows &quot;No timing data&quot;?</a><a class="toc-level-3" href="#q7-the-evoverse-cli-command-is-not-found">Q7: The evoverse CLI command is not found?</a><a class="toc-level-3" href="#q8-how-do-i-update-the-sdk-to-a-new-version">Q8: How do I update the SDK to a new version?</a><a class="toc-level-3" href="#q9-what-works-on-macos">Q9: What works on macOS?</a><a class="toc-level-3" href="#q10-how-does-a-team-sync-the-catalog">Q10: How does a team sync the Catalog?</a><a class="toc-level-3" href="#q11-can-multiple-intents-advance-at-the-same-time">Q11: Can multiple Intents advance at the same time?</a><a class="toc-level-3" href="#q12-can-i-skip-generating-a-git-project">Q12: Can I skip generating a Git project?</a><a class="toc-level-2" href="#appendix-a-version-evolution-history">Appendix A: Version evolution history</a><a class="toc-level-3" href="#a1-build-and-health-check-behavior-changes-v0-7-1">A1. Build and health-check behavior changes (v0.7.1)</a><a class="toc-level-3" href="#a2-ai-diagnosis-behavior-changes-v0-7-1">A2. AI diagnosis behavior changes (v0.7.1)</a><a class="toc-level-3" href="#a3-build-parameter-panel-introduced-in-v0-7-1-adjusted-in-v0-8-0">A3. Build parameter panel (introduced in v0.7.1, adjusted in v0.8.0)</a><a class="toc-level-3" href="#a4-hdl-watcher-behavior-changes-v0-7-1">A4. HDL watcher behavior changes (v0.7.1)</a><a class="toc-level-3" href="#a5-interface-design-paradigm-change-new-in-v0-7-2">A5. Interface design paradigm change (new in v0.7.2)</a></div></details></aside><div class="reading-content"><blockquote>
+<p>EvoVerse SDK v1.1.0 · 2026-12-30</p>
+<p><strong>Version</strong>: v1.1.0
+<strong>Last updated</strong>: 2026-12-30
+<strong>Applies to SDK version</strong>: v1.1.0
 <strong>Supported platforms</strong>: Trae IDE / VS Code 1.80+ · Windows · macOS · Linux</p>
 <p><strong>Agent entry</strong>: Trae uses <code>@evoverse</code>; VS Code describes the design directly in the native Agent without <code>@evoverse</code>. The embedded Runtime used by Timing Diagnosis, Build Report, and the compatibility participant is not the VS Code native Agent session.
 <strong>Prerequisites</strong>: Python 3.11+ (auto-detected), Efinity 2026.1+ (required for builds and programming), Icarus Verilog or QuestaSim (required for simulation)</p>
-<p><strong>Design-flow selection (2026-09-30)</strong>: Trae natural language and Workbench Control share the server-side current-action envelope. Reliable/free mode is stored per design iteration; it is not a project-wide switch. A new conversation restores the current revision, the recommended action, and the evidence boundary from <code>project_next</code>. Free mode does not block ordinary Builds, but controlled changes show <code>UNVERIFIED_CHANGES</code>; at any time you can choose "bring the current changes into the reliable flow" to incrementally re-run the affected gates.</p>
+<p><strong>Design-flow selection (2026-09-30)</strong>: Trae natural language and Workbench Home share the server-side current-action envelope. Reliable/free mode is stored per design iteration; it is not a project-wide switch. A new conversation restores the current revision, the recommended action, and the evidence boundary from <code>project_next</code>. Free mode does not block ordinary Builds, but controlled changes show <code>UNVERIFIED_CHANGES</code>; at any time you can choose "bring the current changes into the reliable flow" to incrementally re-run the affected gates.</p>
 </blockquote>
 <p>If the reliable flow hits an MCP transport interruption, it recovers automatically at most once and re-checks capabilities and server-side digests before continuing; when the state cannot be reconciled, it stops instead of falling back to running through the CLI. Assurance, simulation, Native Build, programming, and on-board results are reported separately—a PASS at one boundary never substitutes for another.</p>
 <p>If design, system integration, or project-file generation is interrupted, simply state in natural language "what to keep, what to replace, what to discard, and where you want to return to". The Agent shows the recovery description the server generated for the current revision; after you confirm, it executes one recovery step at a time and re-reads the state. If <code>project_next</code> returns <code>RECOVERY_REQUIRED</code> with <code>recovery.open</code>, the Agent must submit the action's <code>inputPreview</code> verbatim and must not edit the recovery scope; after the record is persisted, execute the server-provided <code>recovery.quarantine</code>. Quarantine preserves the trusted baseline, the facts, and the failure evidence and releases the affected scope, but it does not count as task success. Do not delete <code>.evoverse</code> state by hand. An initial design can also be safely abandoned and the Intent re-created.</p>
@@ -198,7 +368,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <h2 id="1-quick-start">1. Quick start</h2>
 <h3 id="1-1-the-fastest-path-30-minutes">1.1 The fastest path (30 minutes)</h3>
 <blockquote>
-<p><strong>If this is your first contact with the SDK</strong>, after completing 1.1 please walk the six-stage "Get Started" flow on the <a href="../../../site-en/customer-portal.html">customer documentation portal</a> end to end — 1.1 only verifies that "the toolchain is in place" and does not replace the engineering-contract awareness the tutorials build. The <a href="../learn/ws-e1-sd-ddr-csi2/README.html">WS-E1 SD→DDR→CSI-2 tutorial</a> is the hands-on part of the "walk through a complete tutorial" stage of that flow.</p>
+<p><strong>If this is your first contact with the SDK</strong>, after completing 1.1 please walk the six-stage "Get Started" flow on the <a href="../../customer-portal.html">customer documentation portal</a> end to end — 1.1 only verifies that "the toolchain is in place" and does not replace the engineering-contract awareness the tutorials build. The <a href="../learn/ws-e1-sd-ddr-csi2/README.html">WS-E1 SD→DDR→CSI-2 tutorial</a> is the hands-on part of the "walk through a complete tutorial" stage of that flow.</p>
 </blockquote>
 <pre><code>Install the extensions → Initialize → describe the intent in Trae natural language → confirm the plan and executable specification → the Agent generates and verifies RTL → Sim → Build → Program
 </code></pre>
@@ -258,14 +428,14 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <hr />
 <h2 id="2-system-architecture">2. System architecture</h2>
 <h3 id="2-1-layered-architecture">2.1 Layered architecture</h3>
-<p>EvoVerse SDK v1.0.1 adopts a layered <strong>SDK shell + Adapter</strong> architecture. The SDK keeps the Workbench shell and the System root; vendor-specific capabilities are provided by separate Adapter extensions, connected through the trusted headless adapter protocol:</p>
+<p>EvoVerse SDK v1.1.0 adopts a layered <strong>SDK shell + Adapter</strong> architecture. The SDK keeps the Workbench shell and the Catalog; vendor-specific capabilities are provided by separate Adapter extensions, connected through the trusted headless adapter protocol:</p>
 <pre class="mermaid">flowchart LR
     subgraph host[&quot;Host (Trae / VS Code)&quot;]
         nl[&quot;Trae: @evoverse / VS Code: native Agent&quot;]
-        wb[&quot;Workbench shell (six tabs)&quot;]
+        wb[&quot;Workbench shell (Home / Build / Timing / IP)&quot;]
     end
     subgraph sdk[&quot;EvoVerse SDK core&quot;]
-        sys[&quot;System root / project control plane&quot;]
+        sys[&quot;Catalog / project control plane&quot;]
         cli[&quot;CLI&quot;]
         mcp[&quot;MCP Server&quot;]
         reg[&quot;AdapterRegistry&quot;]
@@ -306,26 +476,22 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tr>
 <tr>
 <td><strong>SDK core</strong></td>
-<td>System root, project control plane, CLI, MCP Server, AdapterRegistry</td>
+<td>Catalog, project control plane, CLI, MCP Server, AdapterRegistry</td>
 <td>Command palette and Workbench shell</td>
 </tr>
 <tr>
 <td><strong>efinity-adapter</strong></td>
 <td>Six capabilities (build / timing / debug / program / software / IP), driving <code>efx_run --flow compile</code></td>
-<td>The Efinity Workspace in the Workbench (six tabs)</td>
+<td>The Efinity Workspace in the Workbench (Home / Build / Timing / IP)</td>
 </tr>
 <tr>
 <td><strong>rk3588-adapter</strong></td>
-<td>Four stages of RK3588 environment, project, build, and deployment</td>
-<td>The RK3588 Workspace in the Workbench</td>
-</tr>
-<tr>
-<td><strong>Vendor tools</strong></td>
-<td>Efinity toolchain, Icarus / Questa simulators, xPack RISC-V GCC</td>
-<td>Must be installed; Adapters can guide the setup</td>
+<td>Document approval, code delivery and board testing</td>
+<td>RK3588 → Home</td>
 </tr>
 </tbody>
 </table>
+<p>| <strong>Vendor tools</strong> | Efinity toolchain, Icarus / Questa simulators, xPack RISC-V GCC | Must be installed; Adapters can guide the setup |</p>
 <h3 id="2-2-multi-chip-support">2.2 Multi-chip support</h3>
 <p>The SDK supports the following system-level scenarios:</p>
 <table>
@@ -355,7 +521,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <h2 id="3-installation-and-configuration">3. Installation and configuration</h2>
 <h3 id="3-1-install-the-extensions">3.1 Install the extensions</h3>
 <ol>
-<li>Obtain the 3 v1.0.1 VSIXes: <code>evoverse-sdk-1.0.1.vsix</code>, <code>evoverse-efinity-adapter-1.0.1.vsix</code>, <code>evoverse-rk3588-adapter-1.0.1.vsix</code></li>
+<li>Obtain the 3 v1.1.0 VSIXes: <code>evoverse-sdk-1.1.0.vsix</code>, <code>evoverse-efinity-adapter-1.1.0.vsix</code>, <code>evoverse-rk3588-adapter-1.1.0.vsix</code></li>
 <li>Trae IDE or Visual Studio Code → the <code>Extensions</code> icon on the left → <code>...</code> at the top right → <code>Install from VSIX...</code></li>
 <li>Install in order: <code>evoverse-sdk</code> first, then the two Adapters (with the delivery package you can run <code>python deploy.py --host trae</code> for one-click install — see the <a href="../installation/deployment-guide.html">Deployment Guide</a>)</li>
 <li><strong>Reload Window</strong> (click it when the prompt appears)</li>
@@ -380,12 +546,12 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <tr>
 <td><code>evoverse-efinity-adapter-*.vsix</code></td>
 <td><code>evoverse-hw.evoverse-efinity-adapter</code></td>
-<td>Efinity Adapter (optional): provides the Efinity Workspace (6 tabs)</td>
+<td>Efinity Adapter (optional): provides the Efinity Workspace (4 tabs)</td>
 </tr>
 <tr>
 <td><code>evoverse-rk3588-adapter-*.vsix</code></td>
 <td><code>evoverse-hw.evoverse-rk3588-adapter</code></td>
-<td>RK3588 Adapter (optional): provides the RK3588 Workspace (8 tabs)</td>
+<td>RK3588 Adapter (optional): provides the RK3588 Workspace (Home)</td>
 </tr>
 </tbody>
 </table>
@@ -393,7 +559,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 - <strong>Core only</strong>: shows guidance for installing an Adapter; no fake vendor Workspace is displayed
 - <strong>Core + Efinity</strong>: hides the switcher and enters the Efinity Workspace directly
 - <strong>Core + RK3588</strong>: hides the switcher and enters the RK3588 Workspace directly
-- <strong>Core + both Adapters</strong>: shows the Workspace switcher and the System Workspace; the first entry opens System</p>
+- Switch between Catalog, Efinity and RK3588 at the top. Existing projects open their matching workspace first. Multi-chip projects also have System.</p>
 <p>Adapters must be installed after the core (<code>extensionDependencies</code> resolves the dependency automatically).</p>
 <p>For the capability boundaries and usage of each Adapter, see:
 - <a href="sdk-overview.html">SDK In Depth</a>
@@ -550,9 +716,9 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <td>Always visible</td>
 </tr>
 <tr>
-<td><strong>Board Catalog</strong></td>
+<td><strong>Catalog</strong></td>
 <td>Material browser</td>
-<td>Always visible</td>
+<td>Workbench</td>
 </tr>
 <tr>
 <td><strong>Project Explorer</strong></td>
@@ -584,7 +750,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <tbody>
 <tr>
 <td><strong>Open Workbench</strong></td>
-<td>View the Control / System / Adapter workspaces</td>
+<td>Catalog / Efinity / RK3588</td>
 </tr>
 <tr>
 <td><strong>Sync Catalog</strong></td>
@@ -632,280 +798,16 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <p>Shows recently opened projects with a status summary.</p>
 <h4 id="statistics-bar">Statistics bar</h4>
 <p>The bottom shows the local Catalog material counts: Boards / Carriers / Jackets / IPs / Demos</p>
-<h3 id="4-2-1-workspace-switching-with-multiple-adapters-installed">4.2.1 Workspace switching (with multiple Adapters installed)</h3>
-<p>With two or more Adapters installed, a Workspace switcher appears at the top of the Workbench:</p>
-<table>
-<thead>
-<tr>
-<th>Workspace</th>
-<th>Entry command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>System</strong></td>
-<td><code>EvoVerse: Open System Workspace</code></td>
-<td>Multi-chip topologies, bridges, joint builds</td>
-</tr>
-<tr>
-<td><strong>Efinity</strong></td>
-<td><code>EvoVerse: Open Efinity Workspace</code></td>
-<td>FPGA projects (6 tabs)</td>
-</tr>
-<tr>
-<td><strong>RK3588</strong></td>
-<td><code>EvoVerse: Open RK3588 Workspace</code></td>
-<td>SoC projects (8 tabs)</td>
-</tr>
-</tbody>
-</table>
-<p>With a single Adapter installed there is no switcher; you enter the corresponding Workspace directly.</p>
-<h3 id="4-2-2-the-control-page-lifecycle-projection-and-adoption-confirmation">4.2.2 The Control page: lifecycle projection and adoption confirmation</h3>
-<p>The Control page (SDK-owned) adds two read-only surfaces (v1.0.0):</p>
-<p><strong>Lifecycle stage strip</strong> — a pure projection of the most recent adapter lifecycle action envelope: the <code>INTENT → PLAN → GENERATE → VALIDATE → PREPARE → ADOPT → BUILD → PACKAGE → PROGRAM → EVIDENCE</code> strip shows the position of the last action (stages before it read done, stages after it wait), the current chip carries that action's four-value status (<code>PASS</code> / <code>FAIL</code> / <code>INCOMPLETE</code> / <code>NOT_RUN</code>), and the strip folds the envelope's five independent evidence levels. The SDK keeps no second state machine — the strip only mirrors what the adapter reported; domain inputs and previews always stay inside each adapter's own workspace pages.</p>
-<p><strong>Adoption confirmation</strong> — every candidate-scoped adoption (<code>asset.adopt</code> with candidateId) must receive an explicit user gesture on this surface:</p>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Identity binding</strong></td>
-<td>Candidate ID + spec/candidate digest prefixes + the confirmation validity window (default 10 minutes)</td>
-</tr>
-<tr>
-<td><strong>Changed files</strong></td>
-<td>The candidate diff path list</td>
-</tr>
-<tr>
-<td><strong>Five evidence levels</strong></td>
-<td>Folded independently at candidate scope: static / simulation model / native build / target write / hardware runtime — any level without a record renders honestly as <code>NOT_RUN</code>; no level is ever inferred from a lower one, and the project-level evidence vector is never consulted</td>
-</tr>
-<tr>
-<td><strong>Unknowns</strong></td>
-<td>All <code>NOT_RUN</code> levels plus caller-declared unknowns, fully visible before confirming</td>
-</tr>
-</tbody>
-</table>
-<p>Clicking <strong>Confirm adoption</strong> makes the host mint the <strong>one-use confirmation token</strong> through the command channel and spend it immediately on that <code>asset.adopt</code>; the token never enters the page render or any free text (chat/agent text is never an authorization source). <strong>Cancel</strong> closes the modal with no mint. Expired, replayed, forged, or mis-bound tokens are rejected before any write happens (zero writes).</p>
-<p><strong>Delivery boundary</strong> — the Workbench rendering layer and the confirmation gesture pipeline described above are delivered and covered by controller tests and the cross-product e2e (which drives them exactly the way the host would); their production entry points (command/activation wiring) are not wired yet, so these two surfaces do not appear in ordinary sessions until that wiring lands.</p>
-<h3 id="4-3-the-workbench-6-tabs">4.3 The Workbench (6 tabs)</h3>
-<p>Once a project is open, the Workbench becomes the main operations hub:</p>
-<table>
-<thead>
-<tr>
-<th>Tab</th>
-<th>Icon</th>
-<th>Function</th>
-<th>Quick actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Home</strong></td>
-<td>🏠</td>
-<td>Project dashboard</td>
-<td>Build / Report / Program / Sim / Debug / Diagnose</td>
-</tr>
-<tr>
-<td><strong>Build</strong></td>
-<td>🔨</td>
-<td>Build status and control</td>
-<td>Build / Open Report / Timing Diagnose / Tcl Console</td>
-</tr>
-<tr>
-<td><strong>Timing</strong></td>
-<td>⏱️</td>
-<td>Timing summary and critical paths</td>
-<td>Timing Diagnose / Tcl Console</td>
-</tr>
-<tr>
-<td><strong>Debug</strong></td>
-<td>🐛</td>
-<td>Hardware debug sessions</td>
-<td>Start / Reconnect</td>
-</tr>
-<tr>
-<td><strong>Software</strong></td>
-<td>💻</td>
-<td>RISC-V software development</td>
-<td>Build App / Flash App / GDB / Sync BSP</td>
-</tr>
-<tr>
-<td><strong>IP</strong></td>
-<td>📦</td>
-<td>IP instance management</td>
-<td>Add IP / IP List / Configure / Regenerate / Sync</td>
-</tr>
-</tbody>
-</table>
-<p>The tab bar shows the EVOVERSE brand logo and wordmark on the left; the active tab has an orange highlight line at the bottom.</p>
-<h4 id="home-tab-details">Home tab details</h4>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Project name</strong></td>
-<td>Current project ID and path</td>
-</tr>
-<tr>
-<td><strong>Device info</strong></td>
-<td>FPGA model, family, speed grade</td>
-</tr>
-<tr>
-<td><strong>Composition</strong></td>
-<td>Board / Carrier / Jacket / IP composition list</td>
-</tr>
-<tr>
-<td><strong>Quick Actions</strong></td>
-<td>One-click action row (Build / Report / Program / Sim / Debug / Diagnose)</td>
-</tr>
-<tr>
-<td><strong>Document list</strong></td>
-<td>The .md documents in the project</td>
-</tr>
-</tbody>
-</table>
-<h4 id="build-tab-details">Build tab details</h4>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Status badge</strong></td>
-<td>PASS (green) / FAIL (red) / IDLE (gray)</td>
-</tr>
-<tr>
-<td><strong>WNS/TNS</strong></td>
-<td>Worst negative slack / total negative slack</td>
-</tr>
-<tr>
-<td><strong>Device/Top</strong></td>
-<td>Target device name / top-level module name</td>
-</tr>
-<tr>
-<td><strong>Action buttons</strong></td>
-<td>Build / Open Report / Timing Diagnose / Tcl Console</td>
-</tr>
-</tbody>
-</table>
-<h4 id="timing-tab-details">Timing tab details</h4>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>KPI cards</strong></td>
-<td>WNS (three-color), TNS (three-color), Violated Clocks count</td>
-</tr>
-<tr>
-<td><strong>Top 5 critical paths</strong></td>
-<td>Slack / startpoint / endpoint / logic levels per path</td>
-</tr>
-<tr>
-<td><strong>Action buttons</strong></td>
-<td>Timing Diagnose / Tcl Console</td>
-</tr>
-</tbody>
-</table>
-<p>Color meaning: green = timing met, yellow = near critical (&lt; 1 ns), red = violation.</p>
-<h4 id="software-tab-details">Software tab details</h4>
-<p>The Software tab is organized as a three-step wizard (the same operations also work through natural language or the command palette):</p>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Step 1 Select app</strong></td>
-<td>App cards (name / RTOS / ELF badge); click to select</td>
-</tr>
-<tr>
-<td><strong>Step 2 Build</strong></td>
-<td>Builds the selected app and produces the <code>.elf</code> used for debugging</td>
-</tr>
-<tr>
-<td><strong>Step 3 DAP debug</strong></td>
-<td>Starts IDE-native debugging (the configuration is written into <code>.vscode/launch.json</code>; requires the cortex-debug extension, with one-click install guidance when missing)</td>
-</tr>
-<tr>
-<td><strong>Toolchain / BSP status</strong></td>
-<td>xPack RISC-V GCC detection and BSP readiness</td>
-</tr>
-<tr>
-<td><strong>Advanced (folded)</strong></td>
-<td>New Software App / New RISC-V Project / Regen BSP / Program board</td>
-</tr>
-</tbody>
-</table>
-<h4 id="ip-tab-details">IP tab details</h4>
-<p>The IP tab is a four-lane catalog page with a search box on top (filter by name / library / vendor / VLNV):</p>
-<table>
-<thead>
-<tr>
-<th>Lane</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Efinity soft IP</strong></td>
-<td>All IPs available in the Efinity IPM at runtime, grouped by library; <strong>Copy sentence</strong> goes to <code>@evoverse</code> in Trae or the native Agent in VS Code</td>
-</tr>
-<tr>
-<td><strong>Catalog Verified IP</strong></td>
-<td>Verified catalog IPs registered in the project baseline (<code>baseline.manifest.json</code>); an empty lane offers one-click baseline ips-only registration</td>
-</tr>
-<tr>
-<td><strong>Workspace instances</strong></td>
-<td>Obtained by scanning the XML <code>&lt;efx:ip_info&gt;</code> and the <code>ip/</code> directory; per-instance actions <strong>Efinity</strong> (SoC-class) / <strong>Config</strong> / <strong>Regen</strong></td>
-</tr>
-<tr>
-<td><strong>Hard IP (ISF channel)</strong></td>
-<td>PLL / DDR / LVDS / D-PHY / OSC guidance cards — ISF API hints and reference docs only, no add buttons (hard IP flows through <code>constraints/*.isf</code> + <code>import_gpio --dry-run</code>)</td>
-</tr>
-</tbody>
-</table>
-<p>Cards for SoC/IP-class IP (<code>kind</code> containing sapphire/riscv/soc) show a <strong>CPU</strong> icon and an orange <strong>Efinity</strong> button; clicking it opens Efinity's native multi-tab IP Configuration Wizard in the Efinity GUI for the complex parameter setup. After configuring, use <strong>Sync from Efinity</strong> to sync the changes back into the project and regenerate. Global actions (Add IP / IP List / Open in Efinity IP Manager / Sync from Efinity / Sync Project Files) live in the folded "Advanced" area; the command palette and natural-language entries stay unchanged.</p>
-<h3 id="4-4-the-board-catalog-view">4.4 The Board Catalog view</h3>
-<p>All Catalog materials are shown in a tree:</p>
-<pre><code>📦 Boards
-  ├── 📦 ws-e1 (TJ180A484S, C4)
-  │   └── 📦 ws-e1-base
-  │       ├── 📦 verified-reference
-  │       ├── 📦 sensor-fusion
-  │       └── 📦 stage0
-  └── ...
-📦 IPs
-  ├── 📦 evoverse-dma
-  └── 📦 mipi-rx
-</code></pre>
-<p>Every material entry (Board / Carrier / Jacket / Demo / IP) has a <strong>Files</strong> child node; expand it to browse the full contents of the material directory (documents, pin tables, RTL—every file); clicking a file opens it directly in the editor.</p>
-<p><strong>View title-bar buttons</strong>:
-- <strong>Sync Catalog</strong> (<code>EvoVerse: Sync Catalog</code>) — refresh local materials
-- Project creation and takeover go through Trae natural language into Workbench Control; the Catalog view no longer duplicates the project-status entry</p>
-<p><strong>Context menu</strong>:
-- <code>.md</code> / <code>.yaml</code> files → <code>Validate Manifest</code></p>
+<h3 id="4-2-1-workspaces">4.2.1 Workspaces</h3>
+<p>Choose Catalog, Efinity or RK3588. Empty folders open Catalog. A bound project opens its adapter. Multi-chip projects also expose System.</p>
+<h3 id="4-2-2-design-review">4.2.2 Design review</h3>
+<p>Expand sections on Home or open the full reader and jump to a chapter. Press Esc to return. Check the task and revision before approving. Chat and Home use the same control plane. Document approval, code delivery and hardware tests are recorded separately.</p>
+<h3 id="4-3-workbench">4.3 Workbench</h3>
+<p>Efinity Home shows the design, module interfaces, simulation plan and Runtime. Planned cases are not results. Open Build for compilation and resource reports or Timing for timing analysis.</p>
+<p>Search official Efinity IP by name, function or category. Expand entries for features and interfaces. Configure project instances through chat or commands. Catalog presence does not establish device compatibility.</p>
+<p>RK3588 has one Home page. Review the application, entry point, dependencies, tests and acceptance criteria. Approve the current revision here or in chat. Changes require another review. Home shows environment status and checks board dependencies on demand. After delivering code, confirm the board and steps separately. Check each execution receipt for actual results.</p>
+<h3 id="4-4-catalog">4.4 Catalog</h3>
+<p>Filter by category or search for boards, demos and IP. Expand a board for details and files, or start a project conversation.</p>
 <h3 id="4-5-the-project-explorer-view">4.5 The Project Explorer view</h3>
 <p>Shown only after an EvoVerse project is opened; it displays the project files as a tree. With a single project under the workspace root, the groups are shown flat; when the main directory contains multiple project subdirectories (one project per subdirectory), each project appears as its own root node:</p>
 <pre><code>📁 my-project                (with multiple projects: one root node per project)
@@ -920,73 +822,7 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </code></pre>
 <p>After a successful build, a <strong>Design Hierarchy</strong> node is attached to the top of the file tree (showing the module hierarchy expanded from the top-level module); the original file tree is always kept.</p>
 <p><strong>Multi-project workspaces</strong>: run <code>Efinity: Select Project</code> or <code>RK3588: Select Project</code> from the command palette to choose the active project from all projects discovered recursively under the workspace (the choice is written to <code>.evoverse/active-project.json</code>; the Workbench and the SDK-side build / diagnosis commands switch together).</p>
-<p><strong>View title-bar buttons</strong> (left to right):</p>
-<table>
-<thead>
-<tr>
-<th>Button</th>
-<th>Command</th>
-<th>Function</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>▶️ Build</td>
-<td><code>Toolchain: Build</code></td>
-<td>Build the project</td>
-</tr>
-<tr>
-<td>📊 Report</td>
-<td><code>Toolchain: Open Build Report</code></td>
-<td>Open the build report</td>
-</tr>
-<tr>
-<td>🔍 Diagnose</td>
-<td><code>Toolchain: Diagnose Timing Violations</code></td>
-<td>Timing diagnosis</td>
-</tr>
-<tr>
-<td>💻 Tcl Console</td>
-<td><code>Toolchain: Open Timing Tcl Console</code></td>
-<td>Tcl console</td>
-</tr>
-<tr>
-<td>🧪 Simulate</td>
-<td><code>Toolchain: Simulate</code></td>
-<td>Run simulation</td>
-</tr>
-<tr>
-<td>🐛 Debug</td>
-<td><code>Toolchain: Debug</code></td>
-<td>Start debugging</td>
-</tr>
-<tr>
-<td>⚡ Program</td>
-<td><code>Toolchain: Program FPGA</code></td>
-<td>Program the FPGA</td>
-</tr>
-<tr>
-<td>📝 Software</td>
-<td><code>EvoVerse: New Software App…</code></td>
-<td>New software app</td>
-</tr>
-<tr>
-<td>🖥️ Efinity GUI</td>
-<td><code>Efinity: Open Project in Efinity GUI</code></td>
-<td>Open in Efinity</td>
-</tr>
-<tr>
-<td>🔄 Refresh</td>
-<td><code>Refresh Project Explorer</code></td>
-<td>Refresh the file tree</td>
-</tr>
-<tr>
-<td>✓ Check</td>
-<td><code>Toolchain: Check RTL Code Style</code></td>
-<td>Code style check</td>
-</tr>
-</tbody>
-</table>
+<p>Use the command palette for <code>Toolchain: Build</code>, <code>Toolchain: Simulate</code> or <code>Efinity: Open Debug Workspace</code>.</p>
 <h3 id="4-6-webview-panels">4.6 Webview panels</h3>
 <p>The SDK provides the following main webviews and workspace entries; the Workbench lives in the sidebar and the others open on demand:</p>
 <table>
@@ -1009,9 +845,9 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 <td>Shown automatically / <code>Open Workbench</code></td>
 </tr>
 <tr>
-<td><strong>Project Home</strong></td>
-<td>Project dashboard (large buttons + metadata)</td>
-<td>Embedded in the Home tab</td>
+<td><strong>Home</strong></td>
+<td>Document review, approval and delivery status</td>
+<td>Efinity or RK3588</td>
 </tr>
 <tr>
 <td><strong>Build Report</strong></td>
@@ -1067,40 +903,8 @@ header,main,footer{max-width:1180px;margin:auto;padding:24px}header{padding-top:
 </tr>
 </tbody>
 </table>
-<h3 id="4-8-editor-title-bar-buttons">4.8 Editor title-bar buttons</h3>
-<p>When an RTL/SDC file is open inside an EvoVerse project, quick-action buttons appear on the right of the editor title bar:</p>
-<table>
-<thead>
-<tr>
-<th>Button</th>
-<th>Command</th>
-<th>Function</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>▶️ Build</td>
-<td><code>Toolchain: Build</code></td>
-<td>Build</td>
-</tr>
-<tr>
-<td>🧪 Sim</td>
-<td><code>Toolchain: Simulate</code></td>
-<td>Simulate</td>
-</tr>
-<tr>
-<td>🐛 Debug</td>
-<td><code>Toolchain: Debug</code></td>
-<td>Debug</td>
-</tr>
-<tr>
-<td>⚡ Program</td>
-<td><code>Toolchain: Program FPGA</code></td>
-<td>Program</td>
-</tr>
-</tbody>
-</table>
-<hr />
+<h3 id="4-8-editor-commands">4.8 Editor commands</h3>
+<p>Right-click a selected RTL signal to mark it for debug. See the build, simulation and programming commands below.</p>
 <h2 id="5-project-management">5. Project management</h2>
 <h3 id="5-1-create-a-project-with-natural-language">5.1 Create a project with natural language</h3>
 <p>State the goal, the board, the carrier, and the Catalog materials you need in Trae Chat. The Agent first calls <code>project_status</code> and <code>project_next</code> and shows only the recommended action, the required user decisions, and the evidence boundary from the server envelope. Only after you confirm does it submit <code>project_execute</code> with the envelope's <code>actionId</code> and <code>expectedRevision</code>.</p>
@@ -1383,7 +1187,7 @@ evoverse tree ws-e1          # a specific board
 <p><strong>Command</strong>: <code>Toolchain: Open Build Report</code></p>
 <p>Pops up automatically when the build finishes (disable it via <code>evoverse.build.autoOpenReport</code>); it can also be opened manually.</p>
 <h3 id="8-2-report-tabs">8.2 Report tabs</h3>
-<p>The Build Report contains <strong>6 tabs</strong>:</p>
+<p>The Build Report contains <strong>4 tabs</strong>:</p>
 <h4 id="overview">Overview</h4>
 <table>
 <thead>
@@ -1831,49 +1635,7 @@ report_timing -from [get_ports clk] -to * # paths starting from clk
 <li>Programming progress is shown live</li>
 </ul>
 <h3 id="11-2-on-chip-debug-redone-in-v0-9-0-pure-cli">11.2 On-chip debug (redone in v0.9.0, pure CLI)</h3>
-<p><strong>Entry point</strong>: Workbench → Debug tab, or the command <code>Efinity: Open Debug Workspace</code></p>
-<p>Since v0.9.0, debugging has been done entirely through the CLI (<code>evoverse_dbg.py</code> → the Efinity <code>efx_dbg</code> API); the Efinity GUI debugger is never launched. The Debug tab provides the complete 6-step workflow:</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Section</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><strong>Debug Profile</strong></td>
-<td>Shows the profile status and auto-instantiation; Build / Program FPGA buttons</td>
-</tr>
-<tr>
-<td>2</td>
-<td><strong>Device Connection</strong></td>
-<td>Scan Device scans FTDI/JTAG and shows the number of connected cores</td>
-</tr>
-<tr>
-<td>3</td>
-<td><strong>Debug Cores</strong></td>
-<td>Probe table (name / width / core / LA or VIO / probe type)</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>Logic Analyzer Capture</strong></td>
-<td>Per-probe trigger configuration (compare mode / pattern / mask); Trigger Capture or Immediate</td>
-</tr>
-<tr>
-<td>5</td>
-<td><strong>Virtual I/O</strong></td>
-<td>Read VIO values; output probes can be safely written (confirmation receipt required)</td>
-</tr>
-<tr>
-<td>6</td>
-<td><strong>Results</strong></td>
-<td>Sample count, VCD path (click to open)</td>
-</tr>
-</tbody>
-</table>
+<p>Describe the signals to observe in chat or use commands to scan, capture and read VIO. Open captured VCD files in the editor. Changes and hardware operations retain separate authorization.</p>
 <p><strong>Command overview</strong>:</p>
 <table>
 <thead>
@@ -1885,7 +1647,7 @@ report_timing -from [get_ports clk] -to * # paths starting from clk
 <tbody>
 <tr>
 <td><code>Efinity: Open Debug Workspace</code></td>
-<td>Opens the Debug tab</td>
+<td>Choose a debug action</td>
 </tr>
 <tr>
 <td><code>Efinity: Scan Debug Device</code></td>
@@ -1925,19 +1687,13 @@ report_timing -from [get_ports clk] -to * # paths starting from clk
 </tr>
 <tr>
 <td><strong>Prepare Selection for Efinity Debug</strong></td>
-<td>Marks it and opens the Debug tab directly</td>
+<td>Mark signals and choose a debug action</td>
 </tr>
 </tbody>
 </table>
 <p>After marking, enable auto-instantiation in the Build tab and rebuild; Efinity then generates the debug cores (.dbg.vdb) automatically.</p>
 <h3 id="11-4-natural-language-debug-plans-debug-intent">11.4 Natural-language debug plans (Debug Intent)</h3>
-<p>The "Debug Assist · Natural Language" area of the Debug tab lets you describe debug intent in natural language (for example, "trigger when the data bus equals 0x1FF and valid is high"):</p>
-<ol>
-<li><strong>Generate Plan</strong> — generates a structured operation plan (mark signals / change triggers / update settings)</li>
-<li><strong>Preview Selected Operations</strong> — per-file diff preview with checkboxes for the operations to apply</li>
-<li><strong>Confirm and Apply Preview</strong> — applies transactionally after confirmation; never auto-Builds/Programs/Captures</li>
-</ol>
-<p>In Trae prepared mode you can paste an externally generated JSON plan and validate it with <strong>Validate Pasted JSON</strong> (a snapshot hash guards against tampering).</p>
+<p>Describe expected and observed behavior. Check the proposed signals, sampling clock and trigger before previewing changes.</p>
 <p><strong>Safety boundary</strong>: every write operation (VIO writes, plan application) requires explicit confirmation; applying a plan only changes files and never triggers compilation or hardware operations.</p>
 <hr />
 <h2 id="12-code-style-check">12. Code style check</h2>
@@ -2028,7 +1784,7 @@ evoverse assurance check ./my-project --include-glob 'rtl/*.sv'
 # View the rule catalog and switch states
 evoverse assurance rules --format text
 </code></pre>
-<p><code>rtl-baseline@1</code> analyzes only the synthesizable subset; testbench files (initial/$task/#delay/@event etc.) are out of scope, and auto-discovery skips them by default via <code>**/sim/**</code>, <code>**/testbench/**</code>, <code>**/tb/**</code>, <code>tb_*.*</code>, <code>*_tb.*</code>, <code>sim_*</code>, <code>test_*</code>; internally the scanner skips whole <code>initial ... end</code> blocks as testbench code (recorded as info, not counted as unverified). MCP <code>assurance_check</code> likewise supports the three inputs <code>include_testbench</code> / <code>include_glob</code> / <code>exclude_glob</code>.</p>
+<p><code>rtl-baseline@1</code> analyzes only the synthesizable subset; testbench files (initial/$task/#delay/@event etc.) are out of scope, and auto-discovery skips them by default via <code>**/sim/**</code>, <code>**/testbench/**</code>, <code>**/tb/**</code>, <code>tb_*.*</code>, <code>*_tb.*</code>, <code>sim_*</code>, <code>test_*</code>; internally the scanner skips whole <code>initial ... end</code> blocks as testbench code (recorded as info, not counted as unverified). The CLI inputs <code>include_testbench</code> / <code>include_glob</code> / <code>exclude_glob</code> likewise apply to both rule packs.</p>
 <p>Exit codes: 0=pass, 1=fail, 2=incomplete, 64=usage/configuration error. For the detailed contract (request JSON, evidence, exceptions) see <code>docs-en/design-assurance/README.md</code>.</p>
 <h4 id="rule-manager-rule-manager-ui">Rule manager (Rule Manager UI)</h4>
 <p><strong>Entry point</strong>: Welcome page → <strong>Assure</strong> card → <strong>Rule Manager</strong> (or the command <code>EvoVerse: Assurance Rules</code>).</p>
@@ -2071,33 +1827,10 @@ evoverse assurance rules --format text
 <hr />
 <h2 id="13-ip-management">13. IP management</h2>
 <h3 id="13-1-two-configuration-paths">13.1 Two configuration paths</h3>
-<p>The EvoVerse SDK provides two ways to configure IP:</p>
-<table>
-<thead>
-<tr>
-<th>Path</th>
-<th>When to use</th>
-<th>Entry point</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Config inside VS Code</strong></td>
-<td>Simple IP (FIFO, GPIO, and other low-parameter modules)</td>
-<td>IP tab → <strong>Config</strong> button</td>
-</tr>
-<tr>
-<td><strong>Efinity native IP Configuration Wizard</strong></td>
-<td>Complex IP (RISC-V Sapphire SoC, DDR controllers, etc.—many parameters, many tabs)</td>
-<td>IP tab → orange <strong>Efinity</strong> button (shown only for SoC-class IP)</td>
-</tr>
-</tbody>
-</table>
+<p>Search official Efinity IP by name, function or category. Expand entries for features and interfaces. Configure project instances through chat or commands. Catalog presence does not establish device compatibility.</p>
 <h3 id="13-2-configure-complex-ip-in-efinity">13.2 Configure complex IP in Efinity</h3>
 <p>For IP like the RISC-V Sapphire SoC with dozens of parameters spread over multiple configuration tabs, use Efinity's native IP Configuration Wizard:</p>
 <h4 id="open-the-efinity-ip-manager">Open the Efinity IP Manager</h4>
-<p><strong>Option 1</strong>: IP tab → click the orange <strong>Efinity</strong> button on a SoC-class IP card</p>
-<p><strong>Option 2</strong>: IP tab → the <strong>Open in Efinity IP Manager</strong> button at the bottom</p>
 <p><strong>Command</strong>: <code>Efinity: Open IP in Efinity IP Manager (native GUI wizard)</code></p>
 <h4 id="the-efinity-configuration-wizard">The Efinity configuration wizard</h4>
 <p>It loads the current project automatically and switches to the Efinity GUI. In Efinity:
@@ -2108,7 +1841,6 @@ evoverse assurance rules --format text
 <h4 id="sync-back-into-the-project">Sync back into the project</h4>
 <p>After configuring and generating the IP in Efinity, return to VS Code:</p>
 <p><strong>Command</strong>: <code>Efinity: Sync IP Changes from Efinity GUI</code></p>
-<p>Or click the <strong>Sync from Efinity</strong> button at the bottom of the IP tab.</p>
 <p>Sync flow:
 1. Scans every <code>settings.json</code> under <code>ip/</code> and shows modification times
 2. Check the IP you changed in Efinity
@@ -2349,33 +2081,7 @@ evoverse new-software my-rtos --type freertos
         └── evoverse-software.md
 </code></pre>
 <h3 id="15-4-build-flash-software">15.4 Build/flash software</h3>
-<p>Operate from the Workbench <strong>Software tab</strong> three-step wizard:</p>
-<table>
-<thead>
-<tr>
-<th>Step / button</th>
-<th>Function</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Step 2 Build</strong></td>
-<td>Compiles the selected firmware (<code>make</code>) → produces <code>.elf</code> / <code>.hex</code> / <code>.bin</code></td>
-</tr>
-<tr>
-<td><strong>Step 3 DAP debug</strong></td>
-<td>Writes <code>.vscode/launch.json</code> and starts the IDE-native OpenOCD + GDB debug session</td>
-</tr>
-<tr>
-<td><strong>Advanced → Program board</strong></td>
-<td>Flashes to the FPGA over JTAG and runs</td>
-</tr>
-<tr>
-<td><strong>Advanced → Regen BSP</strong></td>
-<td>Re-syncs the BSP headers</td>
-</tr>
-</tbody>
-</table>
+<p>Describe the application, processor and build in chat. Commands remain available for app creation, BSP sync, builds, programming and software debugging.</p>
 <h3 id="15-5-regenerate-the-bsp">15.5 Regenerate the BSP</h3>
 <p><strong>Command</strong>: <code>EvoVerse: Regenerate BSP from Regmaps</code></p>
 <p>Generates the C header <code>bsp/ws_bsp.h</code> automatically from the IP register maps (regmap.md) referenced by the project:</p>
@@ -2389,81 +2095,10 @@ evoverse gen-bsp ~/evoverse-sdk/projects/my-project
 #define MY_DMA_CTRL_BIT (1u &lt;&lt; 0)
 </code></pre>
 <hr />
-<h3 id="15-6-rk3588-soc-workspace-v0-8-0">15.6 RK3588 SoC Workspace (v0.8.0+)</h3>
-<p>After installing the RK3588 Adapter, <code>EvoVerse: Open RK3588 Workspace</code> opens a dedicated panel with 8 tabs:</p>
-<table>
-<thead>
-<tr>
-<th>Tab</th>
-<th>Function</th>
-<th>First-release status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Overview</strong></td>
-<td>Build-flow chain, G0/G1 gating, blockers, recent builds</td>
-<td>✅ Available</td>
-</tr>
-<tr>
-<td><strong>Board</strong></td>
-<td>BSP manifest/commit, container/toolchain digests, SHA-256</td>
-<td>✅ Read-only</td>
-</tr>
-<tr>
-<td><strong>Build</strong></td>
-<td>U-Boot/Kernel/Rootfs/Package four-stage builds, live output, cancel</td>
-<td>✅ Available</td>
-</tr>
-<tr>
-<td><strong>Firmware</strong></td>
-<td>Package manifest, file sizes/SHA-256</td>
-<td>✅ Read-only</td>
-</tr>
-<tr>
-<td><strong>Boot Chain</strong></td>
-<td>Read-only view of the bootloader configuration</td>
-<td>✅ Read-only</td>
-</tr>
-<tr>
-<td><strong>Device Tree</strong></td>
-<td>Device Tree file browsing</td>
-<td>✅ Read-only</td>
-</tr>
-<tr>
-<td><strong>Software</strong></td>
-<td>Applications</td>
-<td>Empty state</td>
-</tr>
-<tr>
-<td><strong>Debug</strong></td>
-<td>Serial/ADB/SSH/HIL</td>
-<td>❌ Not supported (reason shown only)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="build-flow">Build flow</h3>
-<p>RK3588 uses a four-stage build:</p>
-<pre><code>G0 Preflight (hash locking + path safety)
-  ↓
-U-Boot → Kernel → Rootfs → Package
-  ↓
-build-report.json + artifact SHA-256
-</code></pre>
-<ul>
-<li>Each stage can run independently or as a full build</li>
-<li>A build in progress can be canceled (a new runId is issued; old runs are not polluted)</li>
-<li>After a refresh, the state is restored from build-report.json + events.jsonl</li>
-</ul>
-<h3 id="profile-discovery">Profile discovery</h3>
-<p>The RK3588 Adapter detects the BSP profile in this priority order:
-1. <code>&lt;workspace&gt;/evoverse-rk3588-profile.json</code>
-2. <code>&lt;workspace&gt;/.evoverse/rk3588-profile.json</code>
-3. <code>&lt;workspace&gt;/profile.json</code> (requires schemaVersion='1')</p>
-<h3 id="flash-debug-notes">Flash/Debug notes</h3>
-<p>The first RK3588 release <strong>does not support Flash or Debug</strong> (serial/ADB/SSH/HIL are all disabled). The related tabs only show the reason and provide no actionable buttons.</p>
+<h3 id="15-6-rk3588-home">15.6 RK3588 Home</h3>
+<p>RK3588 has one Home page. Review the application, entry point, dependencies, tests and acceptance criteria. Approve the current revision here or in chat. Changes require another review. Home shows environment status and checks board dependencies on demand. After delivering code, confirm the board and steps separately. Check each execution receipt for actual results.</p>
 <h3 id="15-7-system-workspace-multi-chip-topologies">15.7 System Workspace (multi-chip topologies)</h3>
-<p>With two or more Adapters installed, the System Workspace appears automatically. It manages multi-chip projects (FPGA + SoC, etc.).</p>
+<p>Multi-chip projects can use the System Workspace. It manages multi-chip projects (FPGA + SoC, etc.).</p>
 <h3 id="functions">Functions</h3>
 <table>
 <thead>
@@ -2794,7 +2429,7 @@ evoverse import-local ./datasheet.pdf --id ref-board
 </ul>
 <p>This lets the AI assistant give precise advice for the current project.</p>
 <h3 id="17-3-video-ip-assurance">17.3 Video IP Assurance</h3>
-<p>Video IP RTL is written by the designer or an Agent. The controlled flow declares the <code>evoverse.video@1</code> module, image width, pixel bit width, parallelism, and line-buffer depth in the frozen specification's <code>assurance.contracts</code>, then validates the register interface, port-group order, and BRAM budget with <code>evoverse assurance</code> or MCP <code>assurance_check</code>. Port names are never inferred automatically; missing parameters must go back to specification decisions.</p>
+<p>Video IP RTL is written by the designer or an Agent. The controlled flow declares the <code>evoverse.video@1</code> module, image width, pixel bit width, parallelism, and line-buffer depth in the frozen specification's <code>assurance.contracts</code>, then validates the register interface, port-group order, and BRAM budget with <code>evoverse assurance</code>. Port names are never inferred automatically; missing parameters must go back to specification decisions.</p>
 <h3 id="17-4-rtl-dependency-tracking">17.4 RTL dependency tracking</h3>
 <p><strong>CLI command</strong>:</p>
 <pre><code class="language-bash"># Analyze module dependencies across the whole rtl/ directory
@@ -2950,69 +2585,141 @@ evoverse --help           # shows the CLI version banner and the currently avail
 </thead>
 <tbody>
 <tr>
-<td><code>list_boards</code></td>
-<td>List all core boards</td>
+<td><code>catalog_status</code></td>
+<td>Report whether the verified Catalog is installed; the returned location is the only trusted material root, or read the workspace .evoverse/catalog.json catalogRoot in one step. Never search the disk or reference dev-tree copies.</td>
 </tr>
 <tr>
-<td><code>list_ecosystem</code></td>
-<td>List a board's carriers/jackets/Demos</td>
+<td><code>search_knowledge_base</code></td>
+<td>Search the Efinity knowledge base (docs/efinity/*.md) and return matching sections with relevance scores; the only authoritative reference for Efinity topics.</td>
 </tr>
 <tr>
-<td><code>list_ips</code></td>
-<td>List all IP cores</td>
+<td><code>project_status</code></td>
+<td>First step for new and incremental FPGA work: read-only project state, revision, and evidence.</td>
 </tr>
 <tr>
-<td><code>info</code></td>
-<td>View material details</td>
+<td><code>project_next</code></td>
+<td>Read-only. Use compact=true to get the recommended action, recovery info, and legal action IDs; catalogGuidance is the first material entry for code generation.</td>
 </tr>
 <tr>
-<td><code>tree</code></td>
-<td>View the ecosystem tree</td>
+<td><code>project_execute</code></td>
+<td>Execute with compact=true and get the next step directly; refuses on revision mismatch, requestId is idempotent.</td>
 </tr>
 <tr>
-<td><code>validate_manifest</code></td>
-<td>Validate the directory structure</td>
+<td><code>evoverse_health</code></td>
+<td>Check whether the EvoVerse MCP and the loaded control engine are available or need a reconnect; reads or modifies no project.</td>
 </tr>
 <tr>
-<td><code>new_project</code></td>
-<td>Create an FPGA project</td>
+<td><code>lifecycle_invoke</code></td>
+<td>Dispatch a lifecycle action over protocol 1.1; long actions return RUNNING. Repeated requestId replays the receipt; use lifecycle_status for the terminal state.</td>
 </tr>
 <tr>
-<td><code>new_software</code></td>
-<td>Create a software application</td>
+<td><code>lifecycle_status</code></td>
+<td>Read the persisted receipt by requestId; a restart does not mean the task ended.</td>
 </tr>
 <tr>
-<td><code>regenerate_bsp</code></td>
-<td>Regenerate the BSP</td>
+<td><code>lifecycle_cancel</code></td>
+<td>Cooperatively cancel this session's task; a forced stop requires a recovery check. Cancellation is not a pass.</td>
 </tr>
 <tr>
-<td><code>sync_catalog</code></td>
-<td>Sync the Catalog</td>
+<td><code>doctor</code></td>
+<td>Three-layer Doctor aggregate (SDK / Environment / Project) sharing the same JSON contract as the SDK extension UI.</td>
 </tr>
 <tr>
-<td><code>read_manifest_prose</code></td>
-<td>Read manifest prose</td>
+<td><code>efinity_review_collect</code></td>
+<td>Collect deterministic Build Review evidence for a user-selected native Efinity XML; the formal first step of a review.</td>
 </tr>
 <tr>
-<td><code>save_extracted_metadata</code></td>
-<td>Save AI-extracted metadata</td>
+<td><code>efinity_review_validate</code></td>
+<td>Diagnose schema and evidence-reference errors in a closed AIReviewDocument.</td>
 </tr>
 <tr>
-<td><code>import_local_board</code></td>
-<td>Import a board from a local folder</td>
+<td><code>efinity_review_render</code></td>
+<td>Final validation, then atomically generate review.json, evidence.json, and report.html/report.md (with English mirrors).</td>
 </tr>
 <tr>
-<td><code>check_rtl_code_style</code></td>
-<td>Check RTL code style</td>
+<td><code>rk3588_environment_status</code></td>
+<td>Read-only RK3588 host / toolchain / BSP / install-receipt status.</td>
 </tr>
 <tr>
-<td><code>check_sdc_constraints</code></td>
-<td>Check SDC constraint completeness</td>
+<td><code>rk3588_environment_prepare</code></td>
+<td>The single environment entry: Manager lifecycle phase=catalog→plan→install→status; ready is decided only by the Manager receipt + verify PASS.</td>
+</tr>
+<tr>
+<td><code>rk3588_project_generate</code></td>
+<td>Generate a bound RK3588 minimal Linux project from verified WS-E2 Catalog material and the deployed BSP.</td>
+</tr>
+<tr>
+<td><code>rk3588_project_preflight</code></td>
+<td>Re-verify the current RK3588 project's BSP, profile, DTS, and build inputs.</td>
+</tr>
+<tr>
+<td><code>rk3588_project_build</code></td>
+<td>Build the current project in the fixed U-Boot, kernel/DTB, rootfs, package stages.</td>
+</tr>
+<tr>
+<td><code>rk3588_project_status</code></td>
+<td>Read and re-verify the current RK3588 project's readiness, stages, and artifact evidence.</td>
+</tr>
+<tr>
+<td><code>rk3588_board_survey</code></td>
+<td>Read-only on-board survey (step 1 of the on-board route) over the project-bound SSH channel; never installs, writes, or flashes.</td>
+</tr>
+<tr>
+<td><code>rk3588_app_journey</code></td>
+<td>RK3588 on-board application journey (three gates, one tool): status / spec.draft → spec.approve → candidate.deliver → env.plan → hardware.confirm → run.</td>
+</tr>
+<tr>
+<td><code>rk3588_model_toolkit</code></td>
+<td>Probe the host's official RKNN-Toolkit2 version (the SDK ships no converter).</td>
+</tr>
+<tr>
+<td><code>rk3588_model_convert</code></td>
+<td>Convert ONNX→RKNN on the host with the official RKNN-Toolkit2; paths are project-relative; int8 needs a quantization calibration set.</td>
+</tr>
+<tr>
+<td><code>rk3588_platform_environment_status</code></td>
+<td>Read the host's global Platform environment registry and all installed environments; accepts no caller paths.</td>
+</tr>
+<tr>
+<td><code>rk3588_platform_status</code></td>
+<td>First step for WS-E2/RK3588 applications, read-only: the on-board journey projection, or the firmware-package status for platform-locked projects.</td>
+</tr>
+<tr>
+<td><code>efinity_debug_intent_create</code></td>
+<td>Create the authoritative Debug Intent (DRAFT) from a natural-language observation goal; signals are discovered by the Adapter.</td>
+</tr>
+<tr>
+<td><code>efinity_debug_intent_revise</code></td>
+<td>Revise the observation goal: void candidates and receipts and return to DRAFT.</td>
+</tr>
+<tr>
+<td><code>efinity_debug_intent_read</code></td>
+<td>Read the current authoritative Intent state (revision/status/candidates/receipts).</td>
+</tr>
+<tr>
+<td><code>efinity_debug_signals_discover</code></td>
+<td>Discover real netlist candidates from the current compile database; returns BASELINE_BUILD_REQUIRED with no current baseline.</td>
+</tr>
+<tr>
+<td><code>efinity_debug_selection_preview</code></td>
+<td>Produce the native profile preview and one-time receipt for a structured selection; fails closed when the clock domain is unproven.</td>
+</tr>
+<tr>
+<td><code>efinity_debug_selection_apply</code></td>
+<td>Consume the one-time preview receipt: generate the profile/debug core RTL and publish atomically (PROFILE_READY); needs a Workbench-minted APPLY confirmation.</td>
+</tr>
+<tr>
+<td><code>efinity_debug_build</code></td>
+<td>Run the unified Debug Build after PROFILE_READY (READY_TO_PROGRAM); needs a separately minted BUILD confirmation.</td>
+</tr>
+<tr>
+<td><code>efinity_ip</code></td>
+<td>Soft IP for an existing project: list by filter, describe by vlnv, generate with a new module and params, inspect an existing instance read-only.</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>The MCP Server actually exposes <strong>97 tools</strong> grouped by domain: Catalog and knowledge base / reliable design and evidence / projects and code generation / build, software, and IP / debug, programming, and timing, etc. The complete list with per-tool required/optional parameters is on the "MCP Tool Reference" page of the documentation portal. <code>new_riscv_project</code>, <code>ip list</code>, <code>ip add</code>, and <code>sync_sources</code> are CLI subcommands, not MCP tools.</p>
+<p>The MCP Server actually exposes <strong>33 tools</strong> (the table above is the complete list, grouped by domain: Catalog and knowledge base / control plane and lifecycle / RK3588 / Efinity review and debug / soft IP). with per-tool required/optional parameters is on the "MCP Tool Reference" page of the documentation portal. <code>new_riscv_project</code>, <code>ip list</code>, <code>ip add</code>, and <code>sync_sources</code> are CLI subcommands, not MCP tools.</p>
 </blockquote>
 <p>The "reliable design and evidence" domain is the core capability for reliable code generation: the control plane keeps only 4 stable interfaces—<code>project_status</code> / <code>project_next</code> / <code>project_execute</code> / <code>evoverse_health</code>. <code>project_next</code> returns the current action envelope (recommended action, user decisions, evidence boundary, recovery info, and <code>terminalState</code>); exactly one action advances at a time: read the current <code>revision</code> → verify the envelope's <code>{actionId, intentId, expectedRevision}</code> → submit <code>project_execute</code> → re-read <code>project_next</code> and the new revision. If a response is lost, first verify the receipt, then decide whether to retry with the same identity; advancing from memory is not allowed.</p>
 <p>Outside the control plane there is a separate <strong>generic lifecycle execution face</strong> (MCP tools <code>lifecycle_invoke</code> / <code>lifecycle_status</code> / <code>lifecycle_cancel</code>, protocol-1.1 adapters only): long actions (for example <code>project.generateCandidate</code>, <code>build.native</code>, <code>target.deploy</code>) are routed with a stable <code>requestId</code> through Protocol 1.1 negotiation — never through hard-coded adapter IDs. Cancellation first sends a cooperative notice (the adapter stopping itself records <code>CANCELLED</code>); only an ignored notice or a deadline expiry escalates to a hard kill, recorded as <code>RECOVERY_REQUIRED</code> (a recovery check is required). Status queries rebuild purely from persisted receipts inside the project (<code>.evoverse/lifecycle/requests/</code>), so a host/MCP process restart never changes the facts — closing the process is neither success nor cancellation. This execution face takes no part in control-plane envelope advancement; adoption confirmation tokens can still be minted only by the trusted host UI, and the agent/MCP face rejects <code>adoption.confirm</code>-style actions outright.</p>
@@ -3044,7 +2751,7 @@ evoverse --help           # shows the CLI version banner and the currently avail
 </tr>
 <tr>
 <td><code>/evoverse debug</code></td>
-<td>Open the Debug Workspace (Workbench Debug tab)</td>
+<td>Debug actions</td>
 </tr>
 <tr>
 <td><code>/evoverse timing-diagnose</code></td>
@@ -3146,15 +2853,9 @@ evoverse --help           # shows the CLI version banner and the currently avail
 <td><code>reliable</code></td>
 <td>Default flow policy for new project Intents (reliable design flow / free development); display/session default only — the actual policy is recorded per Intent by the control plane and never advanced from Welcome</td>
 </tr>
-<tr>
-<td><code>evoverse.engineering.serviceUrl</code></td>
-<td>string</td>
-<td>—</td>
-<td>URL of the local engineering toolchain service (<code>evoverse-engineering serve</code>); falls back to <code>http://127.0.0.1:8765</code> when empty</td>
-</tr>
 </tbody>
 </table>
-<p>Configure executable paths and the service URL in user settings. Run the matching service on 127.0.0.1 under the same OS account. Refresh after restarting. To enable Workbench builds, put <code>--build-command</code> and the approved command last on the service command line.</p>
+<p>Configure executable paths in user settings.</p>
 <blockquote>
 <p>Project review has no independent switch: when the default design flow is "reliable design flow", review guidance is injected automatically into the project's <code>AGENTS.md</code>, and the Agent invokes the <code>evoverse-project-review</code> skill at milestones/pauses/completion to record into <code>project-review/</code>; switching to "free-form development" removes it automatically. Nothing is ever uploaded automatically.</p>
 </blockquote>
@@ -3356,8 +3057,8 @@ evoverse --help           # shows the CLI version banner and the currently avail
 <p><strong>A</strong>: Set <code>evoverse.iverilogPath</code>. On Windows, download the precompiled package from the <a href="https://github.com/steveicarus/iverilog">Icarus website</a> or install via <code>scoop install iverilog</code> / <code>choco install iverilog</code>.</p>
 <h3 id="q4-how-do-i-migrate-an-existing-efinity-project-to-evoverse">Q4: How do I migrate an existing Efinity project to EvoVerse?</h3>
 <p><strong>A</strong>: Open the project directory and run <code>EvoVerse: Adopt Project (upgrade native Efinity)</code>. The SDK generates <code>evoverse-project.md</code> automatically and registers it with the IDE. You can also just open it directly—as long as the directory contains <code>&lt;project&gt;.xml</code>, Build/Report/Diagnose/Program all work normally.</p>
-<h3 id="q5-the-workbench-ip-tab-shows-no-instances-found">Q5: The Workbench IP tab shows "No instances found"?</h3>
-<p><strong>A</strong>: IP instances are discovered in two ways: (1) the <code>&lt;efx:ip_info&gt;</code> tags in the project XML; (2) subdirectories under <code>ip/</code>. If you added an IP but it does not show up, click <strong>Sync Project Files</strong>.</p>
+<h3 id="q5-does-the-ip-catalog-list-project-instances">Q5. Does the IP catalog list project instances?</h3>
+<p>Search official Efinity IP by name, function or category. Expand entries for features and interfaces. Configure project instances through chat or commands. Catalog presence does not establish device compatibility.</p>
 <h3 id="q6-the-timing-diagnosis-panel-shows-no-timing-data">Q6: The timing diagnosis panel shows "No timing data"?</h3>
 <p><strong>A</strong>: Timing diagnosis requires one complete build first. After the build, the SDK parses the timing report in <code>outflow/</code>. If the build failed or P&amp;R never ran, there is no data to analyze.</p>
 <h3 id="q7-the-evoverse-cli-command-is-not-found">Q7: The <code>evoverse</code> CLI command is not found?</h3>
@@ -3457,4 +3158,133 @@ Choose the current tutorial or reference material you need from the <a href="../
 <footer>Advanced references are for on-demand lookup; design records, release procedures, audit reports and future plans are not customer entry points.</footer>
 
 <script src="../../assets/vendor/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,securityLevel:"strict",theme:"base",themeVariables:{primaryColor:"#FDF1E8",primaryBorderColor:"#E8580C",primaryTextColor:"#1C2437",lineColor:"#64748B",secondaryColor:"#EFF2F7",tertiaryColor:"#F8FAFD",fontFamily:"'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif",fontSize:"14px"},flowchart:{curve:"basis"}});</script>
+<button type="button" class="back-top" id="back-top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
+<script>
+(function(){
+  var bar=document.getElementById('topbar'),navBtn=document.getElementById('nav-toggle'),nav=document.getElementById('pnav');
+  if(bar&&navBtn&&nav){
+    function setNav(open){bar.classList.toggle('nav-open',open);navBtn.setAttribute('aria-expanded',open?'true':'false');}
+    navBtn.addEventListener('click',function(e){e.stopPropagation();setNav(!bar.classList.contains('nav-open'));});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false);});
+    document.addEventListener('click',function(e){if(bar.classList.contains('nav-open')&&!bar.contains(e.target))setNav(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+  }
+  var themeBtn=document.getElementById('theme-toggle');
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try{localStorage.setItem('evoverse-theme',next);}catch(e){}
+    });
+  }
+  var prog=document.getElementById('read-progress'),backTop=document.getElementById('back-top');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.width=(h>0?Math.min(100,Math.max(0,(y/h)*100)):0)+'%';
+    if(backTop)backTop.classList.toggle('show',y>360);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  onScroll();
+  if(backTop)backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var mq=window.matchMedia?window.matchMedia('(max-width:860px)'):null;
+  var drawers=document.querySelectorAll('details.toc-drawer');
+  function syncDrawers(){if(!mq)return;drawers.forEach(function(d){d.open=!mq.matches;});}
+  syncDrawers();
+  if(mq){if(mq.addEventListener)mq.addEventListener('change',syncDrawers);else if(mq.addListener)mq.addListener(syncDrawers);}
+  drawers.forEach(function(d){
+    d.addEventListener('click',function(e){if(mq&&mq.matches&&e.target.closest('a'))d.open=false;});
+  });
+  document.querySelectorAll('.article table, .doc-body table').forEach(function(tbl){
+    if(tbl.parentElement&&tbl.parentElement.classList.contains('table-wrap'))return;
+    var wrap=document.createElement('div');wrap.className='table-wrap';
+    tbl.parentNode.insertBefore(wrap,tbl);wrap.appendChild(tbl);
+  });
+  var COPY="Copy",COPIED="Copied",FAILED="Failed";
+  document.querySelectorAll('.article pre, .doc-body pre, .entry pre').forEach(function(pre){
+    if(pre.classList.contains('mermaid')||pre.closest('.trae-prompt')||pre.parentElement.classList.contains('code-wrap'))return;
+    var wrap=document.createElement('div');wrap.className='code-wrap';
+    var btn=document.createElement('button');btn.type='button';btn.className='code-copy';btn.textContent=COPY;
+    btn.addEventListener('click',async function(){
+      var code=pre.querySelector('code');var txt=code?code.textContent:pre.textContent;
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);}
+        else{var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+        btn.textContent=COPIED;btn.classList.add('ok');
+      }catch(_){btn.textContent=FAILED;}
+      setTimeout(function(){btn.textContent=COPY;btn.classList.remove('ok');},1400);
+    });
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(pre);wrap.appendChild(btn);
+  });
+  var tocLinks=Array.from(document.querySelectorAll('.reading-toc a[href^="#"], .book-toc a[href^="#"]'));
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    var targets=tocLinks.map(function(a){var id=decodeURIComponent(a.getAttribute('href').slice(1));return{a:a,el:document.getElementById(id)};}).filter(function(x){return x.el;});
+    var activeId=null;
+    function setActive(id){
+      if(id===activeId)return;activeId=id;
+      targets.forEach(function(x){x.a.classList.toggle('is-active',x.el.id===id);});
+    }
+    var obs=new IntersectionObserver(function(entries){
+      var visible=entries.filter(function(en){return en.isIntersecting;}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top;});
+      if(visible.length)setActive(visible[0].target.id);
+    },{rootMargin:'-72px 0px -65% 0px',threshold:[0,1]});
+    targets.forEach(function(x){obs.observe(x.el);});
+  }
+  var input=document.getElementById('search');
+  if(input){
+    var clearBtn=document.getElementById('search-clear');
+    var statusEl=document.getElementById('search-status');
+    var emptyEl=document.getElementById('search-empty');
+    var indexDetails=document.querySelector('.document-index details');
+    var prevOpen=indexDetails?indexDetails.open:false;
+    var wasSearching=false;
+    var COUNT_TPL="{count} matching results";
+    function applySearch(){
+      var q=input.value.trim().toLowerCase();
+      if(clearBtn)clearBtn.classList.toggle('show',!!q);
+      var items=document.querySelectorAll('[data-search]');
+      var matches=0;
+      items.forEach(function(el){
+        var hit=!q||el.dataset.search.toLowerCase().includes(q);
+        el.classList.toggle('hidden',!hit);
+        if(q&&hit&&!el.classList.contains('sect')&&!el.classList.contains('stats')&&!el.classList.contains('hero')&&!el.classList.contains('flow-hero'))matches++;
+      });
+      if(indexDetails){
+        if(q&&!wasSearching){prevOpen=indexDetails.open;indexDetails.open=true;}
+        else if(!q&&wasSearching){indexDetails.open=prevOpen;}
+        wasSearching=!!q;
+      }
+      document.querySelectorAll('main .group').forEach(function(sec){
+        var scoped=sec.querySelectorAll('[data-search]');
+        if(!scoped.length)return;
+        var any=Array.from(scoped).some(function(el){return !el.classList.contains('hidden');});
+        sec.classList.toggle('search-group-empty',!!q&&!any);
+      });
+      document.querySelectorAll('main .flagship, main .journey').forEach(function(sec){
+        var scoped=sec.querySelectorAll('[data-search]');
+        if(!scoped.length)return;
+        var any=Array.from(scoped).some(function(el){return !el.classList.contains('hidden');});
+        sec.classList.toggle('search-group-empty',!!q&&!any);
+      });
+      if(statusEl){
+        if(q){statusEl.textContent=COUNT_TPL.replace('{count}',String(matches));statusEl.classList.add('show');}
+        else{statusEl.textContent='';statusEl.classList.remove('show');}
+      }
+      if(emptyEl)emptyEl.classList.toggle('show',!!q&&matches===0);
+    }
+    input.addEventListener('input',applySearch);
+    if(clearBtn)clearBtn.addEventListener('click',function(){input.value='';applySearch();input.focus();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        var tag=(document.activeElement&&document.activeElement.tagName)||'';
+        if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){e.preventDefault();input.focus();input.select();}
+      }else if(e.key==='Escape'&&document.activeElement===input&&input.value){
+        input.value='';applySearch();
+      }
+    });
+  }
+})();
+</script>
 </body></html>

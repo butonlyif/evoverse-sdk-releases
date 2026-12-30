@@ -179,7 +179,7 @@
     {
       "id": "efinity-adapter-guide",
       "title": "Efinity Adapter Guide",
-      "summary": "The six Workbench tabs, the build flow, the pure-CLI debug loop and the command list.",
+      "summary": "The four Efinity tabs, the build flow, the pure-CLI debug loop and the command list.",
       "product": "efinity-adapter",
       "type": "reference",
       "task": "adapter",
@@ -258,8 +258,8 @@
     },
     {
       "id": "engineering-workbench-guide",
-      "title": "Engineering Workbench guide",
-      "summary": "Review board material, derive an environment and recover an application from saved evidence.",
+      "title": "Engineering toolchain CLI guide",
+      "summary": "Use evoverse-engineering to review board schematics, approve an environment design and build an application.",
       "product": "sdk",
       "type": "reference",
       "task": "sdk",
