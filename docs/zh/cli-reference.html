@@ -491,16 +491,33 @@ positional arguments:
     doctor       报告过期或无效的适配器描述符
 
 options:
-  -h, --help     show this help message and exit</pre></section><h2 class="entry-group">Catalog 同步与物料</h2><section class="entry" id="cli-sync" data-search="sync 安装经过验证的 EvoVerse 官方 Catalog 发布版（默认公开仓库，无需 GitHub 账号；GitHub 网络不可达时自动改用 Gitee 镜像）"><h3><code>evoverse sync</code></h3><p>安装经过验证的 EvoVerse 官方 Catalog 发布版（默认公开仓库，无需 GitHub 账号；GitHub 网络不可达时自动改用 Gitee 镜像）</p><pre>usage: evoverse sync [-h] [--channel {stable,preview}]
+  -h, --help     show this help message and exit</pre></section><h2 class="entry-group">Catalog 同步与物料</h2><section class="entry" id="cli-sync" data-search="sync 安装 EvoVerse 官方 Catalog（默认公开 release 仓库在线下载，无需 GitHub 账号；GitHub 网络不可达时自动改用 Gitee 镜像）"><h3><code>evoverse sync</code></h3><p>安装 EvoVerse 官方 Catalog（默认公开 release 仓库在线下载，无需 GitHub 账号；GitHub 网络不可达时自动改用 Gitee 镜像）</p><pre>usage: evoverse sync [-h] [--channel {stable,preview}]
                      [--repository REPOSITORY] [--json]
+                     [--index CATALOG_INDEX_JSON] [--directory ZIP]
+                     [--board ID] [--installed] [--dry-run]
+                     [--packages-dir DIR] [--manifest YAML] [--progress-jsonl]
 
 options:
   -h, --help            show this help message and exit
   --channel {stable,preview}
   --repository REPOSITORY
-                        覆盖 Catalog 仓库 URL（默认公开 release 仓库；也可用环境变量
+                        覆盖 Catalog 发布仓库 URL（默认公开 release 仓库；也可用环境变量
                         EVOVERSE_CATALOG_REPOSITORY；显式覆盖不参与 Gitee 兜底）
-  --json</pre></section><section class="entry" id="cli-catalog" data-search="catalog 检查或同步 Catalog"><h3><code>evoverse catalog</code></h3><p>检查或同步 Catalog</p><pre>usage: evoverse catalog [-h] {status,search} ...
+  --json
+  --index CATALOG_INDEX_JSON
+                        离线模式：本地 catalog-index.json（只刷新展示目录 /
+                        计算下载计划，不写安装回执、不动工作区指针）
+  --directory ZIP       随 --index 提供的 catalog-directory-&lt;v&gt;.zip；缺省时目录有变化只报告不写入
+  --board ID            按板选择性同步（可重复）：从最新 release 在线下载并安装所选板（含共享依赖）。配合 --index
+                        只输出下载计划（dry-run）；配合 --index 与 --packages-dir 改为安装本地
+                        ZIP
+  --installed           更新已安装集合（与 --board 互斥）；需要分包级回执
+  --dry-run             在线取最新索引并刷新展示目录，只输出下载计划，不安装任何物料
+  --packages-dir DIR    离线安装：存放 catalog-index.json 中各包 ZIP 的本地目录（需同时提供
+                        --index）
+  --manifest YAML       该批次 catalog.yaml（提取清单条目用）；缺省读 catalog-
+                        directory/catalog.yaml
+  --progress-jsonl      stderr 每行一个 JSON 进度事件；stdout 仍只有最终结果</pre></section><section class="entry" id="cli-catalog" data-search="catalog 检查或同步 Catalog"><h3><code>evoverse catalog</code></h3><p>检查或同步 Catalog</p><pre>usage: evoverse catalog [-h] {status,search} ...
 
 positional arguments:
   {status,search}
